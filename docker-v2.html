@@ -121,6 +121,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .qa-item summary{cursor:pointer;font-size:14.2px}
 .qa-ans{margin-top:8px;padding-top:8px;border-top:1px solid #1d274c;font-size:13.8px;color:#cfd8fa}
 </style>
+<style id="sd-prelock">html:not(.sd-auth-ok){background:#0b1020!important}html:not(.sd-auth-ok),html:not(.sd-auth-ok) body{overflow:hidden!important}html:not(.sd-auth-ok) body>*:not(#sd-auth-gate){visibility:hidden!important;pointer-events:none!important}</style>
 </head>
 <body>
 
@@ -625,6 +626,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderLayerSim('bad', 'code');
 });
 </script>
-<script src="auth-sync.js"></script>
+<script src="auth-sync.js?v=2"></script>
 </body>
 </html>

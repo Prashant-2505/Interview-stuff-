@@ -390,6 +390,7 @@ th{background:var(--card2);color:var(--acc);font-weight:700}
   text-transform:uppercase;color:var(--acc2);margin-bottom:4px;
 }
 </style>
+<style id="sd-prelock">html:not(.sd-auth-ok){background:#0b1020!important}html:not(.sd-auth-ok),html:not(.sd-auth-ok) body{overflow:hidden!important}html:not(.sd-auth-ok) body>*:not(#sd-auth-gate){visibility:hidden!important;pointer-events:none!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -4335,6 +4336,6 @@ function lquizNext(){ lqi=(lqi+1)%LLD_QUIZ.length; lquizRender(); document.getEl
 function lquizReset(){ lqi=0; lqc=0; lqa=0; lquizRender(); }
 lquizRender();
 </script>
-<script src="auth-sync.js"></script>
+<script src="auth-sync.js?v=2"></script>
 </body>
 </html>

@@ -223,6 +223,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.8vw,48px);letter-spacing:-1px;
 
 .note{margin-top:12px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.8}
 </style>
+<style id="sd-prelock">html:not(.sd-auth-ok){background:#0b1020!important}html:not(.sd-auth-ok),html:not(.sd-auth-ok) body{overflow:hidden!important}html:not(.sd-auth-ok) body>*:not(#sd-auth-gate){visibility:hidden!important;pointer-events:none!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -552,6 +553,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeProfileDrawer();
 });
 </script>
-<script src="auth-sync.js"></script>
+<script src="auth-sync.js?v=2"></script>
 </body>
 </html>

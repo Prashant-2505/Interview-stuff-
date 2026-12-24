@@ -146,6 +146,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.68 ui-sans-ser
 .quiz-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .quiz-score{font-weight:800;color:var(--good);font-size:14.5px}
 </style>
+<style id="sd-prelock">html:not(.sd-auth-ok){background:#0b1020!important}html:not(.sd-auth-ok),html:not(.sd-auth-ok) body{overflow:hidden!important}html:not(.sd-auth-ok) body>*:not(#sd-auth-gate){visibility:hidden!important;pointer-events:none!important}</style>
 </head>
 <body>
 
@@ -2061,6 +2062,6 @@ function resetQuiz() {
 }
 renderQuiz();
 </script>
-<script src="auth-sync.js"></script>
+<script src="auth-sync.js?v=2"></script>
 </body>
 </html>
