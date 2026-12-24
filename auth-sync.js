@@ -21,7 +21,7 @@
     { href: 'lld-v2.html',         key: 'lld-course-v2-progress', icon: '📐', short: 'LLD v2',         title: 'LLD v2 — Tutor Edition',          group: 'v2', total: 56 },
     { href: 'java-oops-v2.html',   key: 'joop-v2-progress',       icon: '☕', short: 'Java OOP v2',    title: 'Java OOP v2 — Tutor Edition',     group: 'v2', total: 20 },
     { href: 'java-spring-v2.html', key: 'jsb-v2-progress',        icon: '🌱', short: 'Spring Boot v2', title: 'Java + Spring Boot v2',           group: 'v2', total: 30 },
-    { href: 'dsa-v2.html',         key: 'dsa-v2-progress',        icon: '🧠', short: 'DSA v2 (C++)',   title: 'DSA v2 — Full C++ Sheet',         group: 'v2', total: 595 },
+    { href: 'dsa-v2.html',         key: 'dsa-v2-progress',        icon: '🧠', short: 'DSA v2 (C++)',   title: 'DSA v2 — Full C++ Sheet',         group: 'v2', total: 604 },
     { href: 'ai-v2.html',          key: 'ai-v2-progress',         icon: '🤖', short: 'AI v2',          title: 'AI Engineering v2 — Scratch→Int', group: 'v2', total: 38 },
     { href: 'hld-interviews-v2.html', key: 'hld-iv-v2-progress',  icon: '🎯', short: 'HLD Interviews v2', title: 'HLD Interviews v2 — Interactive', group: 'v2', total: 18 },
     { href: 'docker-v2.html',      key: 'docker-v2-progress',     icon: '🐳', short: 'Docker v2',      title: 'Docker v2 — Basic to Advanced',   group: 'v2', total: 30 },
@@ -309,7 +309,7 @@
     const title = currentCourseMeta ? 'Sign in to unlock this course' : 'Sign in to access the hub';
     const sub = currentCourseMeta
       ? 'This course is protected. Sign in with Google to view all chapters, labs, and sync your daily progress.'
-      : 'All 15 courses, 1,284 topics, interactive labs, and your Daily Target Calendar are locked until you sign in with Google.';
+      : 'All 15 courses, 1,293 topics, interactive labs, and your Daily Target Calendar are locked until you sign in with Google.';
     const courseBadge = currentCourseMeta
       ? `<div class="sd-gate-course"><span>${currentCourseMeta.icon}</span><span>${escapeHtml(currentCourseMeta.title)}</span></div>`
       : '';
