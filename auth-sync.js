@@ -300,6 +300,7 @@
   function lockPage(mode, fb, message) {
     if (fb) gateFbRef = fb;
     const el = ensureGateElement();
+    document.documentElement.classList.remove('sd-auth-ok');
     document.documentElement.classList.add('sd-locked');
     setDrawerClosedIfPresent();
     setSiblingsInert(true);
@@ -353,6 +354,7 @@
   }
 
   function unlockPage() {
+    document.documentElement.classList.add('sd-auth-ok');
     document.documentElement.classList.remove('sd-locked');
     setSiblingsInert(false);
     if (gateEl) gateEl.classList.add('sd-gate-hidden');
