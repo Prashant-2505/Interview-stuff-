@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Design, Java, DSA &amp; AI Mastery Hub</title>
+<style>
+:root{
+  --bg:#0b1020;--card:#151d3b;--card2:#1b2450;--ink:#e8ecff;--muted:#9aa6d6;--line:#26305c;
+  --acc:#6ee7ff;--acc2:#a78bfa;--good:#34d399;--warn:#fbbf24;--bad:#f87171;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:20px 24px 56px;
+  background:radial-gradient(1200px 700px at 15% -10%,#1b2450 0%,transparent 60%),
+             radial-gradient(900px 600px at 90% 110%,#2a1b47 0%,transparent 55%),var(--bg);
+  color:var(--ink);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+.wrap{max-width:980px;width:100%;margin:0 auto}
+
+/* Top Navbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 26px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.3px;color:var(--ink)}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(120deg,var(--acc),var(--acc2));box-shadow:0 0 12px var(--acc)}
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.today-pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--acc);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;
+  font:700 13px/1.2 inherit;transition:.2s;text-decoration:none}
+.today-pill:hover{border-color:var(--acc);transform:translateY(-1px)}
+.today-pill.hit{background:#12291f;color:var(--good);border-color:#1f5340}
+.profile-btn{display:inline-flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;cursor:pointer;
+  font:600 13.5px/1.2 inherit;transition:.2s}
+.profile-btn:hover{border-color:var(--acc);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.profile-btn img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--acc)}
+.profile-btn .p-ic{width:28px;height:28px;border-radius:50%;background:var(--card2);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.profile-btn .p-pct{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:#12291f;color:var(--good);border:1px solid #1f5340}
+
+/* Hero */
+.hero{text-align:center;margin-bottom:30px}
+h1{margin:0 0 10px;font-size:clamp(30px,5.8vw,48px);letter-spacing:-1px;
+  background:linear-gradient(120deg,var(--acc),var(--acc2));-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent}
+.tag{display:inline-block;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);padding:5px 14px;border-radius:99px;margin-bottom:14px}
+.sub{color:var(--muted);margin:0 auto;max-width:620px;font-size:15.5px}
+
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 18px;text-align:center;min-width:104px}
+.stat b{display:block;font-size:21px;color:var(--acc);line-height:1.2}
+.stat span{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+
+/* 2 Clickable Parent Resource Cards */
+.pick{text-align:center;color:var(--muted);font-size:12.5px;letter-spacing:2px;text-transform:uppercase;margin:26px 0 16px}
+.parent-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:26px}
+@media(max-width:720px){.parent-grid{grid-template-columns:1fr}}
+.parent-card{width:100%;text-align:left;background:var(--card);color:inherit;border:1.5px solid var(--line);
+  border-radius:22px;padding:28px;cursor:pointer;transition:.25s;position:relative;overflow:hidden;font:inherit}
+.parent-card:before{content:"";position:absolute;inset:0;opacity:0;transition:.25s;
+  background:linear-gradient(135deg,#6ee7ff16,#a78bfa18)}
+.parent-card:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.parent-card:hover:before,.parent-card.active:before{opacity:1}
+.parent-card.active{border-color:var(--acc);box-shadow:0 0 0 2px #6ee7ff44,0 16px 42px rgba(0,0,0,.45)}
+.parent-card>*{position:relative}
+.pc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.pc-icon{font-size:38px;line-height:1}
+.pc-pill{font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+.pc-pill.v2{background:linear-gradient(120deg,#6ee7ff24,#a78bfa28);color:var(--acc);border:1px solid #6ee7ff55}
+.pc-pill.v1{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.parent-card h2{margin:0 0 6px;font-size:25px;letter-spacing:-.3px}
+.parent-card p{margin:0 0 16px;color:var(--muted);font-size:14.5px;min-height:44px}
+.pc-cta{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-weight:700;color:var(--acc);font-size:14px}
+.pc-chev{display:inline-block;transition:transform .25s}
+.parent-card.active .pc-chev{transform:rotate(180deg)}
+
+/* Collapsible Course Panels */
+.version-panel{background:rgba(21,29,59,.48);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:26px;animation:fadeSlide .25s ease}
+.version-panel.hidden{display:none}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.vp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.vp-head h3{margin:0;font-size:20px}
+.vp-close{background:var(--card2);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 13px;font:600 12.5px/1.2 inherit;cursor:pointer}
+.vp-close:hover{color:var(--ink);border-color:var(--acc)}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}.version-panel{padding:16px}}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:24px;transition:.25s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;opacity:0;transition:.25s;
+  background:linear-gradient(135deg,#6ee7ff14,#a78bfa14)}
+.card:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 14px 36px #0006}
+.card:hover:before{opacity:1}
+.card>*{position:relative}
+.flag{font-size:34px;line-height:1;display:block;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:20px;line-height:1.3}
+.card p{margin:0 0 14px;color:var(--muted);font-size:14px;min-height:42px}
+.badge{display:inline-block;font-size:11.5px;padding:4px 11px;border-radius:99px;font-weight:700;letter-spacing:.4px}
+.full{background:#12291f;color:var(--good);border:1px solid #1f5340}
+.partial{background:#2a2312;color:#fcd34d;border:1px solid #574517}
+.go{margin-top:14px;font-weight:700;color:var(--acc);font-size:14px}
+
+.sd-card-prog{margin-top:12px}
+.sd-card-prog-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px}
+.sd-card-prog-top b{color:var(--good)}
+.sd-card-prog-bar{height:5px;background:#0e1429;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.sd-card-prog-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--good));border-radius:99px;transition:width .35s ease}
+
+/* Daily Study Target & Course-Wise Calendar Section */
+.cal-section{background:linear-gradient(180deg,rgba(21,29,59,.95),rgba(16,22,45,.96));border:1px solid var(--line);border-radius:24px;padding:24px;margin:28px 0 22px;box-shadow:0 16px 40px rgba(0,0,0,.32)}
+.cal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.cal-top h2{margin:0 0 4px;font-size:22px;letter-spacing:-.2px}
+.cal-top p{margin:0;color:var(--muted);font-size:13.6px;max-width:560px}
+.cal-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cal-target-box{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);padding:7px 13px;border-radius:12px;font-size:13px;font-weight:700}
+.cal-target-box input{width:52px;background:var(--card2);color:var(--acc);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:800 14.5px inherit;text-align:center}
+.cal-target-box input:focus{outline:none;border-color:var(--acc)}
+
+.cal-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+@media(max-width:640px){.cal-kpis{grid-template-columns:1fr}}
+.cal-kpi{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cal-kpi .ck-lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;font-weight:700}
+.cal-kpi .ck-val{font-size:21px;font-weight:800;color:var(--acc)}
+
+.cal-split{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+@media(max-width:840px){.cal-split{grid-template-columns:1fr}}
+.cal-panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px}
+.cal-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cal-panel-head h3{margin:0;font-size:15.5px;font-weight:700}
+.cd-pill{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px}
+.cd-pill.hit{background:#12291f;color:var(--good);border:1px solid #1f5340}
+.cd-pill.partial{background:#2b2210;color:var(--warn);border:1px solid #5c4614}
+.cd-pill.miss{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+
+/* Course-wise daily tracker rows */
+.cw-list{display:flex;flex-direction:column;gap:10px}
+.cw-row{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 13px;transition:.2s}
+.cw-row:hover{border-color:#3a4a8a}
+.cw-row.hit{background:rgba(18,41,31,.65);border-color:#1f5340}
+.cw-row.partial{border-color:#5c4614}
+.cw-row.untracked{opacity:.52}
+.cw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.cw-left{display:flex;align-items:center;gap:9px;min-width:0}
+.cw-chk{width:16px;height:16px;accent-color:var(--acc);cursor:pointer;flex-shrink:0}
+.cw-name{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-name:hover{color:var(--acc);text-decoration:underline}
+.cw-right{display:flex;align-items:center;gap:6px}
+.cw-pill{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.cw-pill.hit{background:#12291f;color:var(--good);border:1px solid #1f5340}
+.cw-pill.partial{background:#2b2210;color:var(--warn);border:1px solid #5c4614}
+.cw-pill.pend{background:#231a2b;color:#fda4af;border:1px solid #5a2b3f}
+.cw-pill.off{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.cw-bar{height:5px;background:#0b1020;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.cw-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--good));border-radius:99px;transition:width .3s ease}
+.cw-row.partial .cw-bar i{background:linear-gradient(90deg,var(--warn),var(--acc))}
+.cw-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.cw-chip{font-size:11px;color:#b8f3da;background:#10251c;border:1px solid #1d4a38;padding:2px 8px;border-radius:99px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-hint{margin-top:10px;font-size:12px;color:var(--muted)}
+
+/* Compact monthly calendar */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cal-nav h3{margin:0;font-size:15.5px;font-weight:700}
+.cal-nav-btns{display:flex;gap:5px}
+.cal-nav-btns .sd-btn{padding:5px 10px;font-size:12px}
+.cal-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:5px;text-align:center;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-cell{min-height:46px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;color:var(--ink);font:inherit;transition:.15s}
+.cal-cell:hover{border-color:var(--acc);transform:translateY(-1px)}
+.cal-cell.empty{background:transparent;border-color:transparent;cursor:default;pointer-events:none}
+.cal-cell.hit{background:#12291f;border-color:#1f5340}
+.cal-cell.hit .cd-val{color:var(--good)}
+.cal-cell.partial{background:#2b2210;border-color:#5c4614}
+.cal-cell.partial .cd-val{color:var(--warn)}
+.cal-cell.miss{opacity:.58;border-style:dashed}
+.cal-cell.today{box-shadow:0 0 0 2px var(--acc)}
+.cal-cell.sel{outline:2px solid var(--acc2);outline-offset:1px}
+.cd-num{font-size:12.5px;font-weight:700;line-height:1.1}
+.cd-val{font-size:10px;font-weight:800;color:var(--muted);line-height:1.1}
+.cal-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.cal-legend span{display:inline-flex;align-items:center;gap:5px}
+.leg-dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.leg-dot.hit{background:var(--good)} .leg-dot.partial{background:var(--warn)} .leg-dot.miss{border:1px dashed var(--muted)}
+
+/* Profile Slide-Over Drawer */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(4,8,20,.72);backdrop-filter:blur(4px);z-index:1000;opacity:0;pointer-events:none;transition:opacity .22s}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.profile-drawer{position:fixed;top:0;right:0;height:100vh;width:min(440px,94vw);background:#101730;
+  border-left:1px solid var(--line);z-index:1001;transform:translateX(100%);transition:transform .25s ease;
+  display:flex;flex-direction:column;box-shadow:-16px 0 48px rgba(0,0,0,.55)}
+.profile-drawer.open{transform:translateX(0)}
+.pd-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+.pd-head h2{margin:0;font-size:18px}
+.pd-close{background:var(--card2);color:var(--ink);border:1px solid var(--line);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px}
+.pd-close:hover{border-color:var(--acc);color:var(--acc)}
+.pd-body{padding:18px 22px 28px;overflow-y:auto;flex:1}
+
+.sd-auth-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+.sd-user{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sd-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);flex-shrink:0}
+.sd-avatar-fb{display:flex;align-items:center;justify-content:center;background:var(--card2);font-size:20px;border-color:var(--line)}
+.sd-uname{font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sd-uemail{color:var(--muted);font-size:12.8px;margin-top:2px}
+.sd-auth-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sd-btn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font:600 12.8px/1.2 inherit;cursor:pointer;transition:.2s}
+.sd-btn:hover{border-color:var(--acc);color:var(--acc)}
+.sd-btn.ghost{background:transparent;color:var(--muted)}
+.sd-sync-badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:#12291f;color:var(--good);border:1px solid #1f5340}
+.sd-sync-badge.busy{background:#2a2312;color:#fcd34d;border-color:#574517}
+.sd-sync-badge.warn{background:#2e161b;color:#fca5a5;border-color:#6b2633}
+.sd-hint{font-size:12.5px;color:var(--muted);line-height:1.5}
+.sd-hint code{background:var(--card2);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--acc);font-size:12px}
+.sd-ov-wrap{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.sd-ov-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.sd-ov-head b{color:var(--acc);font-size:13.5px}
+.sd-ov-track{height:7px;background:#0b1020;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.sd-ov-track i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--good));border-radius:99px;transition:width .35s ease}
+
+.pd-sec-title{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;font-weight:700}
+.pd-course-item{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:10px 13px;margin-bottom:8px;transition:.2s}
+.pd-course-item:hover{border-color:var(--acc)}
+.pd-ci-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.pd-ci-top span{color:var(--muted);font-size:12px;font-weight:500}
+
+.note{margin-top:12px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Top Navbar -->
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span> System Design, Java, DSA &amp; AI Hub</div>
+    <div class="top-right">
+      <a class="today-pill" id="sd-today-pill" href="#daily-calendar"><span>📅</span><span>Today 0/3</span></a>
+      <button type="button" class="profile-btn" id="sd-profile-trigger" onclick="openProfileDrawer()">
+        <span class="p-ic">👤</span>
+        <span>Profile</span>
+        <span class="p-pct" id="sd-top-pct">0%</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <span class="tag">Interactive Learning Hub</span>
+    <h1>System Design, Java, DSA &amp; AI Mastery</h1>
+    <p class="sub">All courses are open to read <b style="color:var(--ink)">without login</b>. Check off topics in any course to auto-track your <b style="color:var(--ink)">Daily Target Calendar</b>, and open <b style="color:var(--ink)">Profile</b> anytime to sync across devices.</p>
+    <div class="stats">
+      <div class="stat"><b>15</b><span>Courses</span></div>
+      <div class="stat"><b>1,284</b><span>Topics</span></div>
+      <div class="stat"><b>714+</b><span>Interactive Labs</span></div>
+      <div class="stat"><b>100%</b><span>Open Access</span></div>
+    </div>
+  </div>
+
+  <div class="pick">Choose a Resource Collection</div>
+
+  <!-- 2 Clickable Parent Resource Cards -->
+  <div class="parent-grid">
+    <button type="button" class="parent-card v2" id="btn-v2" onclick="toggleVersion('v2')">
+      <div class="pc-top">
+        <span class="pc-icon">🚀</span>
+        <span class="pc-pill v2">8 Courses · Recommended</span>
+      </div>
+      <h2>V2 Resources</h2>
+      <p>Zero-to-Master Tutor Editions — HLD, LLD, Java, Spring Boot, Complete C++ DSA Sheet &amp; AI (Scratch to Intermediate) with 672+ interactive labs &amp; dry runs.</p>
+      <div class="sd-card-prog" id="v2-prog"></div>
+      <div class="pc-cta">
+        <span id="v2-cta-text">Click to view V2 courses</span>
+        <span class="pc-chev">▼</span>
+      </div>
+    </button>
+
+    <button type="button" class="parent-card v1" id="btn-v1" onclick="toggleVersion('v1')">
+      <div class="pc-top">
+        <span class="pc-icon">📚</span>
+        <span class="pc-pill v1">7 Courses · Classic</span>
+      </div>
+      <h2>V1 Resources</h2>
+      <p>Original v1 reference courses, Hinglish HLD edition, and standalone HLD, LLD, and Java interview question banks.</p>
+      <div class="sd-card-prog" id="v1-prog"></div>
+      <div class="pc-cta">
+        <span id="v1-cta-text">Click to view V1 courses</span>
+        <span class="pc-chev">▼</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- ================= V2 COURSES PANEL (Opens on Click) ================= -->
+  <section class="version-panel hidden" id="panel-v2">
+    <div class="vp-head">
+      <h3>🚀 V2 Resources — Tutor Editions</h3>
+      <button type="button" class="vp-close" onclick="toggleVersion('v2')">Hide ✕</button>
+    </div>
+    <div class="cards">
+      <a class="card" href="english-v2.html">
+        <span class="flag">🚀</span>
+        <h3>HLD v2 — Tutor Edition</h3>
+        <p>The complete Zero-to-Master HLD Bible — all 176 topics, Big-Tech war stories, capacity calculator, decision quiz, and 40 interactive animations.</p>
+        <span class="badge full">👑 Complete · 18 chapters · 176 topics · 40 animations</span>
+        <div class="go">Start learning →</div>
+      </a>
+
+      <a class="card" href="lld-v2.html">
+        <span class="flag">📐</span>
+        <h3>LLD v2 — Tutor Edition</h3>
+        <p>Zero-to-Master LLD in plain English — OOP, SOLID, all GoF Design Patterns, concurrency, 12 full blueprints, and 16 interactive animations.</p>
+        <span class="badge full">✨ Complete · 11 chapters · 56 topics · 16 animations</span>
+        <div class="go">Start learning →</div>
+      </a>
+
+      <a class="card" href="java-oops-v2.html">
+        <span class="flag">☕</span>
+        <h3>Java OOP v2 — Tutor Edition</h3>
+        <p>Java OOP from zero to master — Stack vs Heap, all 4 pillars, equals/hashCode contract, immutability, SOLID, Records &amp; Sealed classes, and 4 interactive labs.</p>
+        <span class="badge full">✨ Complete · 8 chapters · 20 topics · 4 animations</span>
+        <div class="go">Start learning →</div>
+      </a>
+
+      <a class="card" href="java-spring-v2.html">
+        <span class="flag">🌱</span>
+        <h3>Java + Spring Boot v2 — Tutor &amp; Interview Edition</h3>
+        <p>Core Java, Collections, Streams, JVM/GC, Concurrency, Virtual Threads, Spring Boot, JPA N+1, @Transactional traps, 11 interactive labs &amp; Top 30 Interview Q&amp;A.</p>
+        <span class="badge full">🔥 Complete · 9 chapters · 30 topics · 11 labs · Top 30 Q&amp;A</span>
+        <div class="go">Start learning →</div>
+      </a>
+
+      <a class="card" href="dsa-v2.html">
+        <span class="flag">🧠</span>
+        <h3>DSA v2 — Complete C++ Sheet (Striver A2Z + AlgoMaster 300)</h3>
+        <p>All problems from Striver A2Z + AlgoMaster 300 + Blind 75 deduplicated into 595 unique problems sorted Easy → Hard — 100% C++17/20 code and 595 animated dry runs.</p>
+        <span class="badge full">🔥 Complete · 18 patterns · 595 problems · C++ · 595 dry runs</span>
+        <div class="go">Start practicing →</div>
+      </a>
+
+      <a class="card" href="ai-v2.html">
+        <span class="flag">🤖</span>
+        <h3>AI Engineering &amp; ML v2 — Scratch to Intermediate</h3>
+        <p>From zero to production AI — Math intuition, Classical ML, Neural Nets, Transformers, Post-Training, Hybrid RAG, Agents &amp; MCP, Evals, 6 interactive labs, best free internet courses &amp; Top 25 Q&amp;A.</p>
+        <span class="badge full">✨ New · 11 chapters · 38 topics · 6 labs · Top 25 Q&amp;A</span>
+        <div class="go">Start learning AI →</div>
+      </a>
+
+      <a class="card" href="hld-interviews-v2.html">
+        <span class="flag">🎯</span>
+        <h3>HLD Interviews v2 — Interactive Deep-Dive Edition</h3>
+        <p>18 flagship Big-Tech design interviews (WhatsApp, Uber, Instagram, Stripe, BookMyShow, Hotstar Live, Flash Sale, Dropbox, Distributed Cache, Spotify, Swiggy, Booking.com &amp; Job Scheduler) with Candidate↔Interviewer discussions, BOTE math, APIs, schemas &amp; 36 playable animations.</p>
+        <span class="badge full">🔥 Complete · 18 systems · 36 playable animations · Quick Revision</span>
+        <div class="go">Practice interviews →</div>
+      </a>
+
+      <a class="card" href="docker-v2.html">
+        <span class="flag">🐳</span>
+        <h3>Docker v2 — Basic to Advanced Tutor Edition</h3>
+        <p>From zero to production containers — VMs vs Containers, CLI lifecycle, Dockerfile caching, Multi-Stage Builds, OverlayFS &amp; Volumes, Bridge DNS Networking, Docker Compose, Linux Namespaces/cgroups, Security, Buildx &amp; Top 20 Q&amp;A.</p>
+        <span class="badge full">✨ New · 10 chapters · 30 topics · 6 labs · Top 20 Q&amp;A</span>
+        <div class="go">Start learning Docker →</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= V1 COURSES PANEL (Opens on Click) ================= -->
+  <section class="version-panel hidden" id="panel-v1">
+    <div class="vp-head">
+      <h3>📚 V1 Resources — Classic Courses &amp; Interview Banks</h3>
+      <button type="button" class="vp-close" onclick="toggleVersion('v1')">Hide ✕</button>
+    </div>
+    <div class="cards">
+      <a class="card" href="english.html">
+        <span class="flag">🇬🇧</span>
+        <h3>HLD English (v1)</h3>
+        <p>The original complete HLD course — plain English, one worked example per concept.</p>
+        <span class="badge full">✓ All 15 chapters ready</span>
+        <div class="go">Start reading →</div>
+      </a>
+
+      <a class="card" href="hinglish.html">
+        <span class="flag">🇮🇳</span>
+        <h3>HLD Hinglish (v1)</h3>
+        <p>Wahi course, bilkul simple Hinglish mein — jaise koi dost samjha raha ho.</p>
+        <span class="badge full">✓ Saare 12 chapters ready</span>
+        <div class="go">Padhna shuru karo →</div>
+      </a>
+
+      <a class="card" href="lld.html">
+        <span class="flag">📐</span>
+        <h3>LLD &amp; Design Patterns (v1)</h3>
+        <p>Low-Level Design — relationships, design principles, SOLID, patterns.</p>
+        <span class="badge partial">6 chapters · 26 topics</span>
+        <div class="go">Start reading →</div>
+      </a>
+
+      <a class="card" href="java-oops.html">
+        <span class="flag">☕</span>
+        <h3>Java OOP (v1)</h3>
+        <p>OOP from zero — the four pillars, Object methods, immutability, good design.</p>
+        <span class="badge">7 chapters · 13 topics</span>
+        <div class="go">Start reading →</div>
+      </a>
+
+      <a class="card" href="java-interview.html">
+        <span class="flag">⚡</span>
+        <h3>Java + Spring Boot — Interview (v1)</h3>
+        <p>Core Java, collections, multithreading, concurrency and Spring Boot — only the things interviews ask about.</p>
+        <span class="badge partial">4 chapters · 20 topics</span>
+        <div class="go">Start reading →</div>
+      </a>
+
+      <a class="card" href="hld-interviews.html">
+        <span class="flag">🎯</span>
+        <h3>HLD Interview Questions (v1)</h3>
+        <p>24 real HLD questions. 14 full designs with scale math, APIs, schemas, DB choices and architecture diagrams.</p>
+        <span class="badge">3 rounds · 24 questions</span>
+        <div class="go">Start reading →</div>
+      </a>
+
+      <a class="card" href="lld-interviews.html">
+        <span class="flag">🧩</span>
+        <h3>LLD Interview Questions (v1)</h3>
+        <p>20 real low-level design questions — object design, patterns, concurrency and how to run the 45 minutes.</p>
+        <span class="badge">4 rounds · 20 questions</span>
+        <div class="go">Start reading →</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= DAILY COURSE TARGET & STREAK CALENDAR ================= -->
+  <section class="cal-section" id="daily-calendar">
+    <div class="cal-top">
+      <div>
+        <h2>📅 Daily Course Target &amp; Streak Calendar</h2>
+        <p>Mark any individual <b style="color:var(--ink)">topic checkbox</b> inside a chapter on any course page — it automatically counts toward that course's daily target and updates live.</p>
+      </div>
+      <div class="cal-controls">
+        <label class="cal-target-box">
+          <span>🎯 Target:</span>
+          <input type="number" id="cal-target-input" min="1" max="50" value="3" onchange="window.SDDailyTracker && window.SDDailyTracker.setTarget(this.value)">
+          <span>topics / course</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="cal-kpis">
+      <div class="cal-kpi">
+        <span class="ck-lbl">🎯 Today's Courses Hit</span>
+        <span class="ck-val" id="cal-courses-hit">0 / 6</span>
+      </div>
+      <div class="cal-kpi">
+        <span class="ck-lbl">🔥 Current Streak</span>
+        <span class="ck-val" id="cal-streak-cur">0d</span>
+      </div>
+      <div class="cal-kpi">
+        <span class="ck-lbl">🏆 Best Streak</span>
+        <span class="ck-val" id="cal-streak-best">0d</span>
+      </div>
+    </div>
+
+    <div class="cal-split">
+      <!-- Left Column: Course-Wise Done / Pending Tracker for Selected Day -->
+      <div class="cal-panel">
+        <div class="cal-panel-head">
+          <h3 id="cal-sel-title">Today</h3>
+          <span class="cd-pill miss" id="cal-sel-badge">0/6 courses done</span>
+        </div>
+        <div class="cw-list" id="cal-course-list"></div>
+        <div class="cw-hint">Tip: Uncheck a course on the left to pause it from today's streak requirement. Click any course name to jump in and mark topics done.</div>
+      </div>
+
+      <!-- Right Column: Compact Monthly Calendar -->
+      <div class="cal-panel">
+        <div class="cal-nav">
+          <h3 id="cal-month-title">Month</h3>
+          <div class="cal-nav-btns">
+            <button type="button" class="sd-btn" onclick="window.SDDailyTracker && window.SDDailyTracker.prevMonth()">◀</button>
+            <button type="button" class="sd-btn" onclick="window.SDDailyTracker && window.SDDailyTracker.goToday()">Today</button>
+            <button type="button" class="sd-btn" onclick="window.SDDailyTracker && window.SDDailyTracker.nextMonth()">▶</button>
+          </div>
+        </div>
+
+        <div class="cal-wk">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+
+        <div class="cal-legend">
+          <span><i class="leg-dot hit"></i> All Courses Hit</span>
+          <span><i class="leg-dot partial"></i> Partial Progress</span>
+          <span><i class="leg-dot miss"></i> Missed Day</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="note">
+    Click <b>V2 Resources</b> or <b>V1 Resources</b> above to explore courses. Progress &amp; daily calendar save automatically in your browser — use <b>Profile</b> (top right) for Google Sign-In &amp; cloud sync.
+  </p>
+
+</div>
+
+<!-- ================= PROFILE & PROGRESS DRAWER ================= -->
+<div class="drawer-backdrop" id="sd-profile-backdrop" onclick="closeProfileDrawer()"></div>
+<aside class="profile-drawer" id="sd-profile-drawer" aria-label="Profile and Progress">
+  <div class="pd-head">
+    <h2>👤 Profile &amp; Progress</h2>
+    <button type="button" class="pd-close" onclick="closeProfileDrawer()" aria-label="Close">✕</button>
+  </div>
+  <div class="pd-body">
+    <div id="sd-auth-panel" class="sd-auth-panel"></div>
+    <div id="sd-profile-courses"></div>
+  </div>
+</aside>
+
+<script>
+let activeVersion = null;
+function toggleVersion(ver) {
+  const pV2 = document.getElementById('panel-v2');
+  const pV1 = document.getElementById('panel-v1');
+  const bV2 = document.getElementById('btn-v2');
+  const bV1 = document.getElementById('btn-v1');
+
+  if (activeVersion === ver) {
+    activeVersion = null;
+    pV2.classList.add('hidden');
+    pV1.classList.add('hidden');
+    bV2.classList.remove('active');
+    bV1.classList.remove('active');
+    document.getElementById('v2-cta-text').textContent = 'Click to view V2 courses';
+    document.getElementById('v1-cta-text').textContent = 'Click to view V1 courses';
+    return;
+  }
+
+  activeVersion = ver;
+  pV2.classList.toggle('hidden', ver !== 'v2');
+  pV1.classList.toggle('hidden', ver !== 'v1');
+  bV2.classList.toggle('active', ver === 'v2');
+  bV1.classList.toggle('active', ver === 'v1');
+  document.getElementById('v2-cta-text').textContent = ver === 'v2' ? 'Showing V2 courses (click to hide)' : 'Click to view V2 courses';
+  document.getElementById('v1-cta-text').textContent = ver === 'v1' ? 'Showing V1 courses (click to hide)' : 'Click to view V1 courses';
+
+  const target = ver === 'v2' ? pV2 : pV1;
+  setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 40);
+}
+
+function openProfileDrawer() {
+  document.getElementById('sd-profile-backdrop').classList.add('open');
+  document.getElementById('sd-profile-drawer').classList.add('open');
+}
+function closeProfileDrawer() {
+  document.getElementById('sd-profile-backdrop').classList.remove('open');
+  document.getElementById('sd-profile-drawer').classList.remove('open');
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeProfileDrawer();
+});
+</script>
+<script src="auth-sync.js"></script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker v2 — Basic to Advanced Tutor Edition</title>
+<style>
+:root{
+  --bg:#0b1020;--card:#131b36;--card2:#1b2449;--ink:#e8ecff;--muted:#9aa6d6;--line:#26305c;
+  --acc:#38bdf8;--acc2:#818cf8;--good:#34d399;--warn:#fbbf24;--bad:#f87171;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15.5px/1.68 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+
+.layout{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+@media(max-width:960px){.layout{grid-template-columns:1fr}}
+
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:#0e152c;border-right:1px solid var(--line);padding:18px 14px 30px;display:flex;flex-direction:column;gap:12px}
+@media(max-width:960px){
+  .sidebar{position:fixed;left:0;top:0;width:290px;z-index:100;transform:translateX(-100%);transition:transform .25s ease}
+  .sidebar.open{transform:translateX(0)}
+}
+.back-home{display:inline-flex;align-items:center;gap:6px;color:var(--acc);text-decoration:none;font-weight:700;font-size:13px;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.sb-title{font-size:16.5px;font-weight:800}
+.sb-sub{font-size:12px;color:var(--muted)}
+.prog-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.prog-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.prog-top b{color:var(--good)}
+.prog-track{height:6px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.prog-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--acc),var(--good));transition:width .3s}
+.sb-search{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font:inherit;font-size:13.5px}
+.sb-search:focus{outline:none;border-color:var(--acc)}
+
+.nav-ch{margin-bottom:8px}
+.nav-ch-h{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--acc);margin:8px 4px 4px}
+.nav-t{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:12.6px;transition:.15s}
+.nav-t:hover{background:var(--card);color:var(--ink)}
+.nav-t.done{color:var(--good);background:rgba(18,41,31,.4)}
+.nt-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt-chk{opacity:0;font-weight:800;color:var(--good)}
+.nav-t.done .nt-chk{opacity:1}
+
+.mob-bar{display:none;position:sticky;top:0;z-index:90;background:#0e152c;border-bottom:1px solid var(--line);padding:10px 14px;align-items:center;justify-content:space-between}
+@media(max-width:960px){.mob-bar{display:flex}}
+.mob-btn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font:700 13px inherit;cursor:pointer}
+
+.main{padding:28px clamp(16px,4vw,44px) 90px;max-width:1000px;width:100%;margin:0 auto}
+.hero{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(129,140,248,.14));border:1px solid var(--line);border-radius:22px;padding:26px 28px;margin-bottom:28px}
+.hero-tag{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);border:1px solid #38bdf855;padding:3px 11px;border-radius:99px;margin-bottom:10px;font-weight:700}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,36px);letter-spacing:-.5px;background:linear-gradient(120deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{margin:0;color:var(--muted);max-width:740px}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hpill{font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+
+.chapter-sec{margin-bottom:36px}
+.ch-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:1.5px solid var(--line)}
+.ch-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.4px;color:var(--acc)}
+.ch-banner h2{margin:2px 0 0;font-size:22px}
+.lvl-pill{font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:99px}
+.lvl-pill.beginner{background:#12291f;color:var(--good);border:1px solid #1f5340}
+.lvl-pill.intermediate{background:#2b2210;color:var(--warn);border:1px solid #5c4614}
+.lvl-pill.advanced{background:#2e1625;color:#f472b6;border:1px solid #6b264d}
+
+.topic-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:14px}
+.tc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.t-title{margin:0;font-size:18px;line-height:1.35}
+.done-toggle{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);padding:5px 11px;border-radius:99px;cursor:pointer;font-size:12.5px;font-weight:700;flex-shrink:0}
+.done-toggle:hover{border-color:var(--good)}
+.done-toggle input{width:15px;height:15px;accent-color:var(--good);cursor:pointer}
+.tc-sum{margin:0 0 12px;color:#d6defc;font-size:14.6px}
+.code-wrap{background:#080c18;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.code-hdr{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:#101730;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
+.copy-btn{background:var(--card2);color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:2px 9px;font:700 11.5px inherit;cursor:pointer}
+.code-wrap pre{margin:0;padding:12px 14px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#bae6fd}
+.takeaway{background:#141f42;border:1px solid #2b3c75;border-left:4px solid var(--acc);border-radius:10px;padding:9px 13px;font-size:13.5px;color:#dbeafe}
+
+/* Interactive Labs */
+.lab-box{background:#0a1024;border:1.5px solid #2b4178;border-radius:18px;padding:16px 18px;margin:16px 0 6px}
+.lab-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-weight:800;font-size:14.5px;color:var(--acc)}
+.lab-btns{display:flex;gap:7px;flex-wrap:wrap}
+.lbtn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font:700 12.2px inherit;cursor:pointer;transition:.15s}
+.lbtn:hover{border-color:var(--acc);color:var(--acc)}
+.lbtn.active{background:linear-gradient(120deg,#0284c7,#4f46e5);border-color:#38bdf8;color:#fff}
+.lbtn.warn{border-color:#7f1d1d;color:#fca5a5}
+.lab-pill{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:#12291f;color:var(--good);border:1px solid #1f5340}
+.lab-note{margin-top:10px;font-size:13.2px;color:#cbd5f7;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+
+.vm-stage{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+@media(max-width:680px){.vm-stage{grid-template-columns:1fr}}
+.vm-stack{display:flex;flex-direction:column;gap:6px}
+.vm-row{padding:9px 12px;border-radius:9px;text-align:center;font-weight:700;font-size:13px;border:1px solid var(--line)}
+.vm-metrics{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.2px;display:flex;flex-direction:column;gap:8px}
+
+.lc-nodes,.dns-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lc-node,.dns-box{background:var(--card);border:1.5px solid var(--line);border-radius:11px;padding:8px 13px;font-weight:700;font-size:13px;transition:.2s}
+.lc-node.active,.dns-box.active{border-color:var(--acc);background:#162a52;box-shadow:0 0 14px rgba(56,189,248,.35)}
+.dns-box span{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.lc-arr,.dns-arr{color:var(--muted);font-weight:800}
+
+.layer-list{display:flex;flex-direction:column;gap:6px}
+.ly-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:9px;font-size:13px;font-family:ui-monospace,monospace;border:1px solid var(--line)}
+.ly-row.hit{background:#10251c;border-color:#1f5340;color:#bbf7d0}
+.ly-row.miss{background:#2e161b;border-color:#6b2633;color:#fecaca}
+
+.st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:720px){.st-grid{grid-template-columns:1fr 1fr}}
+.st-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:12.8px;transition:.25s}
+.st-card.wiped{opacity:.45;border-color:#7f1d1d}
+.st-val{color:var(--muted);font-size:11.8px;margin:4px 0 8px}
+.st-tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px}
+.st-tag.ok{background:#12291f;color:var(--good)}
+.st-tag.dead{background:#2e161b;color:var(--bad)}
+
+.cg-bar-wrap{position:relative;height:20px;background:var(--card);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.cg-bar{height:100%;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width .15s,background .2s}
+.cg-lim{position:absolute;left:85.3%;top:0;bottom:0;width:3px;background:#f87171}
+
+.qa-item{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 15px;margin-bottom:9px}
+.qa-item summary{cursor:pointer;font-size:14.2px}
+.qa-ans{margin-top:8px;padding-top:8px;border-top:1px solid #1d274c;font-size:13.8px;color:#cfd8fa}
+</style>
+</head>
+<body>
+
+<div class="mob-bar">
+  <button type="button" class="mob-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Chapters (10)</button>
+  <a href="index.html" style="color:var(--acc);text-decoration:none;font-weight:700;font-size:13.5px">← Home Hub</a>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="back-home" href="index.html">← Back to Learning Hub</a>
+    <div>
+      <div class="sb-title">🐳 Docker v2 — Basic to Advanced</div>
+      <div class="sb-sub">10 Chapters · 30 Topics · 6 Labs · Top 20 Q&amp;A</div>
+    </div>
+    <div class="prog-box">
+      <div class="prog-top"><span id="pcount">0 / 30 topics</span><b id="ppct">0%</b></div>
+      <div class="prog-track"><i id="pbar"></i></div>
+    </div>
+    <input type="search" class="sb-search" placeholder="Search Docker topics..." oninput="filterTopics(this.value)">
+    <nav><div class="nav-ch">  <div class="nav-ch-h">Ch 1: Docker Basics &amp; Core Mental Model</div>  <a class="nav-t" id="nav-dk-01" href="#topic-dk-01" onclick="closeMobileNav()">  <span class="nt-txt">Why Docker? VMs vs Containers</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-02" href="#topic-dk-02" onclick="closeMobileNav()">  <span class="nt-txt">Docker Architecture: Client, dockerd, containerd &amp; runc</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-03" href="#topic-dk-03" onclick="closeMobileNav()">  <span class="nt-txt">Images vs Containers vs Registries</span><span class="nt-chk">✓</span></a></div><div class="nav-ch">  <div class="nav-ch-h">Ch 2: Essential Docker CLI &amp; Container Lifecycle</div>  <a class="nav-t" id="nav-dk-04" href="#topic-dk-04" onclick="closeMobileNav()">  <span class="nt-txt">Daily Driver CLI Commands (run, ps, logs, exec, stats)</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-05" href="#topic-dk-05" onclick="closeMobileNav()">  <span class="nt-txt">Container Lifecycle &amp; Exit Codes (0, 1, 137, 143)</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-06" href="#topic-dk-06" onclick="closeMobileNav()">  <span class="nt-txt">Port Mapping, Env Vars &amp; Restart Policies</span><span class="nt-chk">✓</span></a></div><div class="nav-ch">  <div class="nav-ch-h">Ch 3: Dockerfile Mastery &amp; Layer Caching</div>  <a class="nav-t" id="nav-dk-07" href="#topic-dk-07" onclick="closeMobileNav()">  <span class="nt-txt">Dockerfile Instructions &amp; COPY vs ADD</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-08" href="#topic-dk-08" onclick="closeMobileNav()">  <span class="nt-txt">CMD vs ENTRYPOINT &amp; The PID 1 Shell Trap</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-09" href="#topic-dk-09" onclick="closeMobileNav()">  <span class="nt-txt">Layer Caching Order, .dockerignore &amp; BuildKit Cache Mounts</span><span class="nt-chk">✓</span></a></div><div class="nav-ch">  <div class="nav-ch-h">Ch 4: Multi-Stage Builds &amp; Production Image Optimization</div>  <a class="nav-t" id="nav-dk-10" href="#topic-dk-10" onclick="closeMobileNav()">  <span class="nt-txt">Multi-Stage Builds (Shrinking 900 MB → 25 MB)</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-11" href="#topic-dk-11" onclick="closeMobileNav()">  <span class="nt-txt">Base Image Showdown: Debian vs Alpine vs Distroless vs Scratch</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-12" href="#topic-dk-12" onclick="closeMobileNav()">  <span class="nt-txt">HEALTHCHECK, Graceful Shutdown &amp; Zombie Processes (tini)</span><span class="nt-chk">✓</span></a></div><div class="nav-ch">  <div class="nav-ch-h">Ch 5: Storage, OverlayFS, Volumes &amp; Bind Mounts</div>  <a class="nav-t" id="nav-dk-13" href="#topic-dk-13" onclick="closeMobileNav()">  <span class="nt-txt">OverlayFS Under the Hood (lowerdir, upperdir, Copy-on-Write)</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-14" href="#topic-dk-14" onclick="closeMobileNav()">  <span class="nt-txt">Named Volumes vs Bind Mounts vs tmpfs</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-15" href="#topic-dk-15" onclick="closeMobileNav()">  <span class="nt-txt">Backing Up Volumes &amp; Fixing UID/GID File Permissions</span><span class="nt-chk">✓</span></a></div><div class="nav-ch">  <div class="nav-ch-h">Ch 6: Docker Networking Deep Dive</div>  <a class="nav-t" id="nav-dk-16" href="#topic-dk-16" onclick="closeMobileNav()">  <span class="nt-txt">Network Drivers: Bridge, Host, None &amp; Macvlan</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-17" href="#topic-dk-17" onclick="closeMobileNav()">  <span class="nt-txt">Embedded DNS (`127.0.0.11`) &amp; Service Discovery</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-18" href="#topic-dk-18" onclick="closeMobileNav()">  <span class="nt-txt">Connecting to Host Services &amp; Reverse Proxy Routing</span><span class="nt-chk">✓</span></a></div><div class="nav-ch">  <div class="nav-ch-h">Ch 7: Docker Compose (Multi-Container Stacks)</div>  <a class="nav-t" id="nav-dk-19" href="#topic-dk-19" onclick="closeMobileNav()">  <span class="nt-txt">compose.yaml Mastery &amp; `service_healthy` Startup Order</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-20" href="#topic-dk-20" onclick="closeMobileNav()">  <span class="nt-txt">Compose Profiles, Overrides &amp; `compose watch`</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-21" href="#topic-dk-21" onclick="closeMobileNav()">  <span class="nt-txt">Zero-Downtime Local Scaling &amp; Nginx Upstream</span><span class="nt-chk">✓</span></a></div><div class="nav-ch">  <div class="nav-ch-h">Ch 8: Under the Hood — Linux Kernel Primitives</div>  <a class="nav-t" id="nav-dk-22" href="#topic-dk-22" onclick="closeMobileNav()">  <span class="nt-txt">Linux Namespaces (How Isolation Actually Works)</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-23" href="#topic-dk-23" onclick="closeMobileNav()">  <span class="nt-txt">cgroups v2 — CPU Throttling, Memory Limits &amp; OOMKilled (137)</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-24" href="#topic-dk-24" onclick="closeMobileNav()">  <span class="nt-txt">Linux Capabilities, seccomp &amp; Rootless Docker</span><span class="nt-chk">✓</span></a></div><div class="nav-ch">  <div class="nav-ch-h">Ch 9: Container Security, Scanning &amp; Supply Chain</div>  <a class="nav-t" id="nav-dk-25" href="#topic-dk-25" onclick="closeMobileNav()">  <span class="nt-txt">Non-Root Users &amp; Read-Only Root Filesystem</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-26" href="#topic-dk-26" onclick="closeMobileNav()">  <span class="nt-txt">Image Vulnerability Scanning (Trivy), SBOMs &amp; Digest Pinning</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-27" href="#topic-dk-27" onclick="closeMobileNav()">  <span class="nt-txt">BuildKit Secrets (Zero Leaked Credentials in Layers)</span><span class="nt-chk">✓</span></a></div><div class="nav-ch">  <div class="nav-ch-h">Ch 10: Advanced CI/CD, Multi-Arch &amp; Bridge to Kubernetes</div>  <a class="nav-t" id="nav-dk-28" href="#topic-dk-28" onclick="closeMobileNav()">  <span class="nt-txt">Multi-Arch Builds with `docker buildx` (ARM64 + AMD64)</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-29" href="#topic-dk-29" onclick="closeMobileNav()">  <span class="nt-txt">Debugging Distroless Containers &amp; Log Rotation</span><span class="nt-chk">✓</span></a><a class="nav-t" id="nav-dk-30" href="#topic-dk-30" onclick="closeMobileNav()">  <span class="nt-txt">Docker Compose vs Swarm vs Kubernetes (When to Upgrade)</span><span class="nt-chk">✓</span></a></div></nav>
+    <a class="nav-t" href="#interview-qa" style="color:var(--acc);font-weight:700;margin-top:6px">🔥 Top 20 Docker Interview Q&amp;A</a>
+  </aside>
+
+  <main class="main">
+    <section class="hero">
+      <span class="hero-tag">V2 Zero-to-Production Tutor Edition</span>
+      <h1>Docker Mastery: Basic to Advanced</h1>
+      <p>From your very first <code>docker run</code> to Multi-Stage Builds, OverlayFS, Embedded DNS Networking, Docker Compose, Linux Kernel Namespaces &amp; cgroups v2, Container Security, Multi-Arch Buildx, and the bridge to Kubernetes.</p>
+      <div class="hero-pills">
+        <span class="hpill">🐳 10 Chapters · 30 Topics</span>
+        <span class="hpill">🧪 6 Interactive Labs</span>
+        <span class="hpill">🔒 Production Security &amp; Linux Internals</span>
+        <span class="hpill">🔥 Top 20 Interview Q&amp;A</span>
+      </div>
+    </section>
+
+    <section class="chapter-sec" id="ch-1">  <div class="ch-banner">    <div><span class="ch-num">Chapter 1</span><h2>Docker Basics &amp; Core Mental Model</h2></div>    <span class="lvl-pill beginner">Beginner</span>  </div>  <article class="topic-card" id="topic-dk-01" data-search="docker basics &amp; core mental model why docker? vms vs containers before docker, apps broke between dev laptops and production servers due to mismatched os libraries, java/python versions, and system configs. virtual machines solved isolation by virtualizing an entire hardware stack + guest os (gigabytes of ram, 30–60s boot). docker containers share the host linux kernel and isolate only the process, filesystem, and network—starting in milliseconds with megabytes of overhead.">  <div class="tc-top">    <h3 class="t-title">Why Docker? VMs vs Containers</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-01" onchange="toggleDone('dk-01', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Before Docker, apps broke between dev laptops and production servers due to mismatched OS libraries, Java/Python versions, and system configs. Virtual Machines solved isolation by virtualizing an entire hardware stack + Guest OS (gigabytes of RAM, 30–60s boot). Docker containers share the host Linux kernel and isolate ONLY the process, filesystem, and network—starting in milliseconds with megabytes of overhead.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Key Mental Model: VM vs Container</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>Virtual Machine (Hypervisor):
+  [App A + Libs] [App B + Libs]
+  [Guest OS 2GB] [Guest OS 2GB]   &lt;-- Full OS kernel per VM!
+  [     Hypervisor (VMware)   ]
+  [      Host OS + Hardware   ]
+
+Docker Container (Shared Kernel):
+  [App A + Libs] [App B + Libs]   &lt;-- Only app + minimal binaries
+  [  containerd / runc Engine ]   &lt;-- Thin isolation layer
+  [   Host Linux Kernel + HW  ]   &lt;-- Shared kernel, &lt;1s boot!</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> A container is NOT a mini-VM—it is just an isolated Linux process running directly on the host kernel using Namespaces and cgroups.</div></article><article class="topic-card" id="topic-dk-02" data-search="docker basics &amp; core mental model docker architecture: client, dockerd, containerd &amp; runc when you type `docker run nginx`, the docker cli sends a rest api request over `/var/run/docker.sock` to the docker daemon (`dockerd`). `dockerd` delegates lifecycle management to `containerd`, which invokes the oci runtime `runc` to create the linux namespaces/cgroups and fork the actual container process—then `runc` exits, leaving a tiny `containerd-shim` as parent.">  <div class="tc-top">    <h3 class="t-title">Docker Architecture: Client, dockerd, containerd &amp; runc</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-02" onchange="toggleDone('dk-02', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">When you type `docker run nginx`, the Docker CLI sends a REST API request over `/var/run/docker.sock` to the Docker Daemon (`dockerd`). `dockerd` delegates lifecycle management to `containerd`, which invokes the OCI runtime `runc` to create the Linux namespaces/cgroups and fork the actual container process—then `runc` exits, leaving a tiny `containerd-shim` as parent.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Execution Chain (OCI Standard)</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker CLI  --(REST over docker.sock)--&gt;  dockerd
+   --&gt; containerd (pulls image, manages lifecycle)
+   --&gt; containerd-shim (keeps STDIN/STDOUT open if daemon restarts)
+   --&gt; runc (creates Linux namespaces + cgroups, spawns PID 1, exits)</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Because `containerd-shim` owns the container process, upgrading or restarting `dockerd` doesn&#x27;t have to kill your running containers (when `live-restore` is enabled).</div></article><article class="topic-card" id="topic-dk-03" data-search="docker basics &amp; core mental model images vs containers vs registries an image is a read-only, immutable blueprint made of stacked filesystem layers (like a class in oop). a container is a runnable instance of an image with one thin writable layer mounted on top (like an object). a registry (docker hub, aws ecr, ghcr) stores and distributes versioned images by tag (`nginx:1.27-alpine`) or immutable digest (`@sha256:...`).">  <div class="tc-top">    <h3 class="t-title">Images vs Containers vs Registries</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-03" onchange="toggleDone('dk-03', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">An Image is a read-only, immutable blueprint made of stacked filesystem layers (like a class in OOP). A Container is a runnable instance of an image with one thin writable layer mounted on top (like an object). A Registry (Docker Hub, AWS ECR, GHCR) stores and distributes versioned images by tag (`nginx:1.27-alpine`) or immutable digest (`@sha256:...`).</p>  <div class="code-wrap">    <div class="code-hdr"><span>Pull, Inspect &amp; Run</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker pull postgres:16-alpine
+docker images                        # List local immutable images
+docker history postgres:16-alpine    # Inspect stacked read-only layers
+docker run --name pg1 -e POSTGRES_PASSWORD=secret -d postgres:16-alpine</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> 10 containers launched from the same 200 MB image share the exact same 200 MB read-only layers on disk—each container only consumes space for its tiny writable diff!</div></article>  
+    <div class="lab-box">
+      <div class="lab-head">
+        <span>🧪 Interactive Lab 1: Virtual Machines vs Docker Containers</span>
+        <div class="lab-btns">
+          <button type="button" class="lbtn active" id="vm-btn-vm" onclick="setVmMode('vm')">🖥️ Virtual Machines</button>
+          <button type="button" class="lbtn" id="vm-btn-dk" onclick="setVmMode('dk')">🐳 Docker Containers</button>
+        </div>
+      </div>
+      <div id="vm-stage" class="vm-stage"></div>
+    </div></section><section class="chapter-sec" id="ch-2">  <div class="ch-banner">    <div><span class="ch-num">Chapter 2</span><h2>Essential Docker CLI &amp; Container Lifecycle</h2></div>    <span class="lvl-pill beginner">Beginner</span>  </div>  <article class="topic-card" id="topic-dk-04" data-search="essential docker cli &amp; container lifecycle daily driver cli commands (run, ps, logs, exec, stats) mastering 8 core cli commands covers 90% of day-to-day debugging. use `exec -it` to open an interactive shell inside a running container without starting a new one, `logs -f --tail 100` to stream stdout/stderr, and `stats` to watch live cpu/ram usage.">  <div class="tc-top">    <h3 class="t-title">Daily Driver CLI Commands (run, ps, logs, exec, stats)</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-04" onchange="toggleDone('dk-04', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Mastering 8 core CLI commands covers 90% of day-to-day debugging. Use `exec -it` to open an interactive shell inside a running container without starting a new one, `logs -f --tail 100` to stream stdout/stderr, and `stats` to watch live CPU/RAM usage.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Essential Container Operations</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker run -d --name api -p 8080:8080 my-app:1.0   # Detached + port map
+docker ps -a                                       # All containers (incl. stopped)
+docker logs -f --tail 100 api                      # Stream live logs
+docker exec -it api /bin/sh                        # Interactive shell inside
+docker stats --no-stream                           # Live CPU / Mem / Net I/O
+docker inspect --format &#x27;{{.State.ExitCode}}&#x27; api  # JSON metadata query</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Always log to `stdout`/`stderr` inside containers (never to local log files inside `/var/log`) so `docker logs` and log shippers (Fluent Bit/Datadog) capture everything automatically.</div></article><article class="topic-card" id="topic-dk-05" data-search="essential docker cli &amp; container lifecycle container lifecycle &amp; exit codes (0, 1, 137, 143) a container stays alive only as long as its pid 1 foreground process is running. the moment pid 1 exits, the container stops. knowing exit codes saves hours in production: `0` = clean exit, `1` = app error, `137` = killed by `sigkill` (usually oomkilled by kernel!), `143` = graceful `sigterm`.">  <div class="tc-top">    <h3 class="t-title">Container Lifecycle &amp; Exit Codes (0, 1, 137, 143)</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-05" onchange="toggleDone('dk-05', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">A container stays alive ONLY as long as its PID 1 foreground process is running. The moment PID 1 exits, the container stops. Knowing exit codes saves hours in production: `0` = clean exit, `1` = app error, `137` = killed by `SIGKILL` (usually OOMKilled by kernel!), `143` = graceful `SIGTERM`.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Lifecycle Transitions</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker create  --&gt;  [Created]
+docker start   --&gt;  [Running]  &lt;--&gt;  docker pause/unpause [Paused]
+docker stop    --&gt;  Sends SIGTERM (waits 10s) --&gt; SIGKILL --&gt; [Stopped]
+docker rm      --&gt;  [Removed]  (use `docker run --rm` for one-off tasks)</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> If your container dies immediately with `Exit Code 137`, run `docker inspect &lt;id&gt; | grep OOMKilled`—your JVM or Node heap exceeded the container&#x27;s cgroup memory limit!</div></article><article class="topic-card" id="topic-dk-06" data-search="essential docker cli &amp; container lifecycle port mapping, env vars &amp; restart policies containers are isolated by default. publish ports with `-p host:container` (bind to `127.0.0.1:5432:5432` to avoid exposing dbs to the public internet!). pass runtime config via `-e` or `--env-file`, and set `--restart unless-stopped` so containers auto-recover after crashes or host reboots.">  <div class="tc-top">    <h3 class="t-title">Port Mapping, Env Vars &amp; Restart Policies</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-06" onchange="toggleDone('dk-06', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Containers are isolated by default. Publish ports with `-p HOST:CONTAINER` (bind to `127.0.0.1:5432:5432` to avoid exposing DBs to the public internet!). Pass runtime config via `-e` or `--env-file`, and set `--restart unless-stopped` so containers auto-recover after crashes or host reboots.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Safe Production Run Flags</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker run -d \
+  --name redis-cache \
+  -p 127.0.0.1:6379:6379 \
+  --env-file ./prod.env \
+  --restart unless-stopped \
+  --memory=512m --cpus=1.0 \
+  redis:7-alpine</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Always specify `-p 127.0.0.1:PORT:PORT` for databases on a VM—Docker modifies `iptables` directly and can bypass UFW firewalls if you bind to `0.0.0.0`!</div></article>  
+    <div class="lab-box">
+      <div class="lab-head">
+        <span>🧪 Interactive Lab 2: Container Lifecycle &amp; Exit Codes Simulator</span>
+        <span class="lab-pill" id="lc-code">Exit Code: —</span>
+      </div>
+      <div class="lc-nodes" id="lc-nodes">
+        <div class="lc-node active" data-st="CREATED">Created</div>
+        <div class="lc-arr">→</div>
+        <div class="lc-node" data-st="RUNNING">Running (PID 1)</div>
+        <div class="lc-arr">↔</div>
+        <div class="lc-node" data-st="PAUSED">Paused</div>
+        <div class="lc-arr">→</div>
+        <div class="lc-node" data-st="STOPPED">Stopped</div>
+        <div class="lc-arr">→</div>
+        <div class="lc-node" data-st="REMOVED">Removed</div>
+      </div>
+      <div class="lab-btns" style="margin-top:10px">
+        <button type="button" class="lbtn" onclick="lcStep('CREATED','—','docker create: Writable OverlayFS layer prepared, PID 1 not started yet.')">create</button>
+        <button type="button" class="lbtn" onclick="lcStep('RUNNING','—','docker start: PID 1 running inside Linux namespaces.')">start</button>
+        <button type="button" class="lbtn" onclick="lcStep('PAUSED','—','docker pause: cgroups freezer suspends CPU scheduling (RAM preserved).')">pause</button>
+        <button type="button" class="lbtn" onclick="lcStep('STOPPED','143 (SIGTERM)','docker stop: Sent SIGTERM -> app closed DB pools cleanly -> exited gracefully.')">stop (graceful)</button>
+        <button type="button" class="lbtn warn" onclick="lcStep('STOPPED','137 (OOMKilled!)','Kernel OOM Killer fired SIGKILL (128+9=137) because app exceeded --memory cgroup!')">simulate OOM</button>
+        <button type="button" class="lbtn" onclick="lcStep('REMOVED','—','docker rm: Writable layer deleted (Named Volumes still survive!).')">rm</button>
+      </div>
+      <div class="lab-note" id="lc-note">State: <b>CREATED</b> — Click any lifecycle command above to trace signals &amp; exit codes.</div>
+    </div></section><section class="chapter-sec" id="ch-3">  <div class="ch-banner">    <div><span class="ch-num">Chapter 3</span><h2>Dockerfile Mastery &amp; Layer Caching</h2></div>    <span class="lvl-pill intermediate">Intermediate</span>  </div>  <article class="topic-card" id="topic-dk-07" data-search="dockerfile mastery &amp; layer caching dockerfile instructions &amp; copy vs add every `run`, `copy`, and `add` instruction creates a new read-only image layer. prefer `copy` over `add` because `copy` is explicit and predictable (`add` secretly auto-extracts tarballs and fetches remote urls). use `arg` for build-time variables and `env` for variables that persist at container runtime.">  <div class="tc-top">    <h3 class="t-title">Dockerfile Instructions &amp; COPY vs ADD</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-07" onchange="toggleDone('dk-07', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Every `RUN`, `COPY`, and `ADD` instruction creates a new read-only image layer. Prefer `COPY` over `ADD` because `COPY` is explicit and predictable (`ADD` secretly auto-extracts tarballs and fetches remote URLs). Use `ARG` for build-time variables and `ENV` for variables that persist at container runtime.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Clean Dockerfile Basics</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app                     # Always use WORKDIR instead of RUN cd
+ARG APP_VERSION=1.0.0            # Build-time only
+ENV SPRING_PROFILES_ACTIVE=prod  # Persists at runtime
+COPY target/app.jar ./app.jar
+EXPOSE 8080                      # Documentation metadata only (does NOT publish!)
+ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;/app/app.jar&quot;]</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> `EXPOSE 8080` is pure documentation—it does NOT open any port on the host until you pass `-p 8080:8080` at `docker run`.</div></article><article class="topic-card" id="topic-dk-08" data-search="dockerfile mastery &amp; layer caching cmd vs entrypoint &amp; the pid 1 shell trap `entrypoint` defines the fixed executable; `cmd` provides default arguments that `docker run &lt;img ...&gt;` can easily override. always use json **exec form** (`[&quot;java&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]`), never shell form (`java -jar app.jar`), because shell form wraps your app inside `/bin/sh -c` as pid 1—and `/bin/sh` swallows `sigterm`, causing 10-second hard kills!">  <div class="tc-top">    <h3 class="t-title">CMD vs ENTRYPOINT &amp; The PID 1 Shell Trap</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-08" onchange="toggleDone('dk-08', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">`ENTRYPOINT` defines the fixed executable; `CMD` provides default arguments that `docker run &lt;img ...&gt;` can easily override. ALWAYS use JSON **Exec Form** (`[&quot;java&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]`), NEVER Shell Form (`java -jar app.jar`), because Shell Form wraps your app inside `/bin/sh -c` as PID 1—and `/bin/sh` swallows `SIGTERM`, causing 10-second hard kills!</p>  <div class="code-wrap">    <div class="code-hdr"><span>Exec Form vs Shell Form</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code># BAD (Shell Form): PID 1 is /bin/sh -c -&gt; ignores SIGTERM!
+ENTRYPOINT java -jar app.jar
+
+# GOOD (Exec Form): PID 1 is java directly -&gt; receives SIGTERM cleanly!
+ENTRYPOINT [&quot;java&quot;, &quot;-XX:MaxRAMPercentage=75.0&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]
+CMD [&quot;--server.port=8080&quot;]   # Overridable default args</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> In Java/Spring Boot containers, always pass `-XX:MaxRAMPercentage=75.0` so the JVM respects container cgroup memory limits instead of sizing heap from the host machine&#x27;s RAM.</div></article><article class="topic-card" id="topic-dk-09" data-search="dockerfile mastery &amp; layer caching layer caching order, .dockerignore &amp; buildkit cache mounts docker caches each layer and invalidates a layer (plus every layer below it!) the moment an input changes. put rarely-changing dependency manifests (`pom.xml`, `package.json`, `requirements.txt`) before `copy . .` so editing source code skips re-downloading dependencies. use `.dockerignore` to exclude `.git/`, `node_modules/`, and `target/` from the build context.">  <div class="tc-top">    <h3 class="t-title">Layer Caching Order, .dockerignore &amp; BuildKit Cache Mounts</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-09" onchange="toggleDone('dk-09', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Docker caches each layer and invalidates a layer (plus EVERY layer below it!) the moment an input changes. Put rarely-changing dependency manifests (`pom.xml`, `package.json`, `requirements.txt`) BEFORE `COPY . .` so editing source code skips re-downloading dependencies. Use `.dockerignore` to exclude `.git/`, `node_modules/`, and `target/` from the build context.</p>  <div class="code-wrap">    <div class="code-hdr"><span>10× Faster Builds with Dependency Caching + BuildKit</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code># syntax=docker/dockerfile:1
+FROM node:22-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+# BuildKit cache mount keeps npm cache across builds without bloating image!
+RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev
+COPY src/ ./src/
+CMD [&quot;node&quot;, &quot;src/server.js&quot;]</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Order Dockerfile instructions from **least frequently changed** (base OS, dependencies) to **most frequently changed** (application source code).</div></article>  
+    <div class="lab-box">
+      <div class="lab-head">
+        <span>🧪 Interactive Lab 3: Dockerfile Layer Cache Hit/Miss Simulator</span>
+        <div class="lab-btns">
+          <button type="button" class="lbtn active" id="ly-bad" onclick="renderLayerSim('bad','code')">❌ Bad Order + Edit Code</button>
+          <button type="button" class="lbtn" id="ly-good" onclick="renderLayerSim('good','code')">✅ Good Order + Edit Code</button>
+          <button type="button" class="lbtn" id="ly-dep" onclick="renderLayerSim('good','dep')">📦 Good Order + Edit pom.xml</button>
+        </div>
+      </div>
+      <div id="layer-list" class="layer-list"></div>
+      <div class="lab-note" id="layer-note"></div>
+    </div></section><section class="chapter-sec" id="ch-4">  <div class="ch-banner">    <div><span class="ch-num">Chapter 4</span><h2>Multi-Stage Builds &amp; Production Image Optimization</h2></div>    <span class="lvl-pill intermediate">Intermediate</span>  </div>  <article class="topic-card" id="topic-dk-10" data-search="multi-stage builds &amp; production image optimization multi-stage builds (shrinking 900 mb → 25 mb) never ship maven, gradle, gcc, or typescript compilers to production! multi-stage builds use a heavy `builder` stage (`from maven:3.9-eclipse-temurin-21 as builder`) to compile the artifact, then copy only the compiled `.jar` or static binary into a razor-thin runtime image.">  <div class="tc-top">    <h3 class="t-title">Multi-Stage Builds (Shrinking 900 MB → 25 MB)</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-10" onchange="toggleDone('dk-10', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Never ship Maven, Gradle, GCC, or TypeScript compilers to production! Multi-Stage Builds use a heavy `builder` stage (`FROM maven:3.9-eclipse-temurin-21 AS builder`) to compile the artifact, then copy ONLY the compiled `.jar` or static binary into a razor-thin runtime image.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Production Multi-Stage Dockerfile (Spring Boot)</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code># Stage 1: Build (Full JDK + Maven ~600 MB)
+FROM maven:3.9-eclipse-temurin-21 AS builder
+WORKDIR /build
+COPY pom.xml .
+RUN --mount=type=cache,target=/root/.m2 mvn dependency:go-offline
+COPY src ./src
+RUN --mount=type=cache,target=/root/.m2 mvn package -DskipTests
+
+# Stage 2: Runtime (Slim JRE only ~160 MB, zero build tools!)
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+RUN addgroup -S app &amp;&amp; adduser -S app -G app
+COPY --from=builder /build/target/*.jar app.jar
+USER app
+ENTRYPOINT [&quot;java&quot;, &quot;-XX:MaxRAMPercentage=75.0&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Multi-stage builds slash image size by 70–95%, speed up Kubernetes pod pulls, and eliminate compilers/shells that attackers could abuse.</div></article><article class="topic-card" id="topic-dk-11" data-search="multi-stage builds &amp; production image optimization base image showdown: debian vs alpine vs distroless vs scratch debian-slim (~80 mb) uses standard `glibc` (zero compatibility surprises). alpine (~7 mb) uses `musl libc` (tiny, great for go/java, occasionally tricky for python c-extensions like numpy). google distroless (~20 mb) removes `sh`, `bash`, `curl`, and `apt` completely for maximum security. `scratch` (0 mb) is an empty image for statically linked go/rust/c++ binaries.">  <div class="tc-top">    <h3 class="t-title">Base Image Showdown: Debian vs Alpine vs Distroless vs Scratch</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-11" onchange="toggleDone('dk-11', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Debian-slim (~80 MB) uses standard `glibc` (zero compatibility surprises). Alpine (~7 MB) uses `musl libc` (tiny, great for Go/Java, occasionally tricky for Python C-extensions like NumPy). Google Distroless (~20 MB) removes `sh`, `bash`, `curl`, and `apt` completely for maximum security. `scratch` (0 MB) is an empty image for statically linked Go/Rust/C++ binaries.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Size &amp; Attack Surface Comparison</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>ubuntu:24.04                 ~78 MB   (glibc, full shell + apt)
+python:3.12-slim             ~130 MB  (glibc, recommended for Python/ML)
+alpine:3.20                  ~7 MB    (musl libc, apk, tiny)
+gcr.io/distroless/java21     ~125 MB  (NO shell, NO package manager!)
+scratch (Go CGO_ENABLED=0)   ~12 MB   (ONLY your static binary!)</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> For Python/AI workloads, prefer `-slim` (Debian/glibc) over Alpine so pre-built manylinux wheels install in seconds instead of compiling C++ from source.</div></article><article class="topic-card" id="topic-dk-12" data-search="multi-stage builds &amp; production image optimization healthcheck, graceful shutdown &amp; zombie processes (tini) a container being `up` doesn&#x27;t mean the app inside is ready to serve traffic! add a `healthcheck` so compose/swarm waits until `/actuator/health` returns 200. also handle `sigterm` gracefully (finish in-flight http requests, close db pools) and use `--init` (which injects `tini` as pid 1) if your app spawns child processes so zombie processes get reaped.">  <div class="tc-top">    <h3 class="t-title">HEALTHCHECK, Graceful Shutdown &amp; Zombie Processes (tini)</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-12" onchange="toggleDone('dk-12', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">A container being `Up` doesn&#x27;t mean the app inside is ready to serve traffic! Add a `HEALTHCHECK` so Compose/Swarm waits until `/actuator/health` returns 200. Also handle `SIGTERM` gracefully (finish in-flight HTTP requests, close DB pools) and use `--init` (which injects `tini` as PID 1) if your app spawns child processes so zombie processes get reaped.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Production Healthcheck</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3 \
+  CMD wget -qO- http://localhost:8080/actuator/health || exit 1</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Set `--start-period` high enough for Spring Boot/JVM startup so the orchestrator doesn&#x27;t kill a healthy container while it&#x27;s still warming up.</div></article>  </section><section class="chapter-sec" id="ch-5">  <div class="ch-banner">    <div><span class="ch-num">Chapter 5</span><h2>Storage, OverlayFS, Volumes &amp; Bind Mounts</h2></div>    <span class="lvl-pill intermediate">Intermediate</span>  </div>  <article class="topic-card" id="topic-dk-13" data-search="storage, overlayfs, volumes &amp; bind mounts overlayfs under the hood (lowerdir, upperdir, copy-on-write) docker uses linux overlayfs to stack multiple read-only image layers (`lowerdir`) underneath one container-specific writable layer (`upperdir`), presenting a unified `merged` view. modifying a file from a lower layer triggers copy-on-write (cow): the file is copied up to `upperdir` before writing. deleting a file creates a &#x27;whiteout&#x27; marker in `upperdir`—it never shrinks the underlying image!">  <div class="tc-top">    <h3 class="t-title">OverlayFS Under the Hood (lowerdir, upperdir, Copy-on-Write)</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-13" onchange="toggleDone('dk-13', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Docker uses Linux OverlayFS to stack multiple read-only image layers (`lowerdir`) underneath one container-specific writable layer (`upperdir`), presenting a unified `merged` view. Modifying a file from a lower layer triggers Copy-on-Write (CoW): the file is copied up to `upperdir` before writing. Deleting a file creates a &#x27;whiteout&#x27; marker in `upperdir`—it never shrinks the underlying image!</p>  <div class="code-wrap">    <div class="code-hdr"><span>Why You Must Chain `apt-get` + Cleanup in ONE RUN</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code># BAD: rm -rf in a separate RUN only adds a whiteout; layer 1 stays 200 MB!
+RUN apt-get update &amp;&amp; apt-get install -y curl
+RUN rm -rf /var/lib/apt/lists/*
+
+# GOOD: Cleanup in the SAME RUN layer -&gt; image stays lean!
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends curl \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Never run `rm` in a later `RUN` layer expecting to reduce image size—or remove a secret! Every earlier layer remains readable in the image tarball.</div></article><article class="topic-card" id="topic-dk-14" data-search="storage, overlayfs, volumes &amp; bind mounts named volumes vs bind mounts vs tmpfs data written inside a container&#x27;s `upperdir` is destroyed when the container is removed. use **named volumes** (managed by docker in `/var/lib/docker/volumes/`) for databases and persistent app data; **bind mounts** (`-v ./src:/app/src`) for local hot-reload development; and **tmpfs** (ram-only) for short-lived secrets or high-speed scratch files.">  <div class="tc-top">    <h3 class="t-title">Named Volumes vs Bind Mounts vs tmpfs</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-14" onchange="toggleDone('dk-14', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Data written inside a container&#x27;s `upperdir` is destroyed when the container is removed. Use **Named Volumes** (managed by Docker in `/var/lib/docker/volumes/`) for databases and persistent app data; **Bind Mounts** (`-v ./src:/app/src`) for local hot-reload development; and **tmpfs** (RAM-only) for short-lived secrets or high-speed scratch files.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Mounting All Three Storage Types</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code># 1. Named Volume (Best for DBs &amp; Prod persistence)
+docker run -v pg_data:/var/lib/postgresql/data postgres:16
+
+# 2. Bind Mount (Best for local dev hot-reload; :ro = read-only)
+docker run -v $(pwd)/nginx.conf:/etc/nginx/nginx.conf:ro nginx
+
+# 3. tmpfs (In-RAM only, vanishes on stop, never hits disk)
+docker run --mount type=tmpfs,destination=/app/tmp,tmpfs-size=64m my-app</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> On macOS (Docker Desktop), Named Volumes are significantly faster than Bind Mounts for I/O-heavy databases or `node_modules` because they live inside the Linux VM filesystem.</div></article><article class="topic-card" id="topic-dk-15" data-search="storage, overlayfs, volumes &amp; bind mounts backing up volumes &amp; fixing uid/gid file permissions you can back up any named volume cleanly without installing tools on the host by mounting the volume read-only into a temporary alpine container and tarring it out. watch out for bind-mount permission errors when the container runs as non-root `uid=1000` while host files belong to another uid.">  <div class="tc-top">    <h3 class="t-title">Backing Up Volumes &amp; Fixing UID/GID File Permissions</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-15" onchange="toggleDone('dk-15', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">You can back up any named volume cleanly without installing tools on the host by mounting the volume read-only into a temporary Alpine container and tarring it out. Watch out for bind-mount permission errors when the container runs as non-root `uid=1000` while host files belong to another UID.</p>  <div class="code-wrap">    <div class="code-hdr"><span>One-Liner Named Volume Backup</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker run --rm \
+  -v pg_data:/data:ro \
+  -v $(pwd):/backup \
+  alpine tar czf /backup/pg_backup_$(date +%F).tar.gz -C /data .</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Always mount config files and backup source volumes with `:ro` (read-only) so a compromised or buggy container cannot corrupt host files.</div></article>  
+    <div class="lab-box">
+      <div class="lab-head">
+        <span>🧪 Interactive Lab 4: Storage Persistence Simulator (Survives `docker rm`?)</span>
+        <div class="lab-btns">
+          <button type="button" class="lbtn" onclick="runStorageRm()">🗑️ Run `docker rm -f db`</button>
+          <button type="button" class="lbtn" onclick="resetStorage()">↺ Restart Container</button>
+        </div>
+      </div>
+      <div class="st-grid" id="st-grid">
+        <div class="st-card" id="st-upper"><b>Container Upperdir</b><div class="st-val">App logs &amp; temp files</div><span class="st-tag ok">Alive</span></div>
+        <div class="st-card" id="st-vol"><b>Named Volume (pg_data)</b><div class="st-val">/var/lib/docker/volumes/</div><span class="st-tag ok">Alive</span></div>
+        <div class="st-card" id="st-bind"><b>Bind Mount (./src)</b><div class="st-val">Host filesystem path</div><span class="st-tag ok">Alive</span></div>
+        <div class="st-card" id="st-tmpfs"><b>tmpfs (/app/tmp)</b><div class="st-val">Host RAM only</div><span class="st-tag ok">Alive</span></div>
+      </div>
+      <div class="lab-note" id="st-note">Click <b>Run `docker rm -f db`</b> to see which storage layers survive container deletion.</div>
+    </div></section><section class="chapter-sec" id="ch-6">  <div class="ch-banner">    <div><span class="ch-num">Chapter 6</span><h2>Docker Networking Deep Dive</h2></div>    <span class="lvl-pill intermediate">Intermediate</span>  </div>  <article class="topic-card" id="topic-dk-16" data-search="docker networking deep dive network drivers: bridge, host, none &amp; macvlan docker creates a virtual ethernet pair (`veth`) connecting each container&#x27;s network namespace to a linux bridge (`docker0`). **user-defined bridge** is the default best choice (isolation + automatic dns). **host** removes network isolation for max performance (linux only). **none** disables networking completely (ideal for air-gapped batch/untrusted jobs).">  <div class="tc-top">    <h3 class="t-title">Network Drivers: Bridge, Host, None &amp; Macvlan</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-16" onchange="toggleDone('dk-16', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Docker creates a virtual Ethernet pair (`veth`) connecting each container&#x27;s network namespace to a Linux bridge (`docker0`). **User-Defined Bridge** is the default best choice (isolation + automatic DNS). **Host** removes network isolation for max performance (Linux only). **None** disables networking completely (ideal for air-gapped batch/untrusted jobs).</p>  <div class="code-wrap">    <div class="code-hdr"><span>Creating Isolated User-Defined Networks</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker network create --driver bridge app-net
+docker run -d --name db --network app-net postgres:16-alpine
+docker run -d --name api --network app-net -p 8080:8080 my-api:1.0
+# `api` reaches `db` via hostname `db:5432` — NO port exposed on host!</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> NEVER rely on the legacy default `bridge` (`docker0`)—it lacks automatic container-name DNS resolution! Always create a user-defined bridge network.</div></article><article class="topic-card" id="topic-dk-17" data-search="docker networking deep dive embedded dns (`127.0.0.11`) &amp; service discovery on any user-defined bridge network, docker runs an embedded dns server at `127.0.0.11` inside every container. when your spring boot container connects to `jdbc:postgresql://db:5432/app`, docker&#x27;s embedded dns resolves `db` to the current internal ip (`172.18.0.2`), even if the `db` container restarts and gets a new ip.">  <div class="tc-top">    <h3 class="t-title">Embedded DNS (`127.0.0.11`) &amp; Service Discovery</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-17" onchange="toggleDone('dk-17', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">On any user-defined bridge network, Docker runs an embedded DNS server at `127.0.0.11` inside every container. When your Spring Boot container connects to `jdbc:postgresql://db:5432/app`, Docker&#x27;s embedded DNS resolves `db` to the current internal IP (`172.18.0.2`), even if the `db` container restarts and gets a new IP.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Multi-Network Isolation (Frontend vs Backend)</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code># Public Nginx sits on BOTH `frontend-net` and `backend-net`
+# Postgres sits ONLY on `backend-net` (unreachable from frontend!)
+docker network create frontend-net
+docker network create --internal backend-net  # No external internet!</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Adding `--internal` to a database network blocks containers on that network from even making outbound internet calls—a great defense against data exfiltration.</div></article><article class="topic-card" id="topic-dk-18" data-search="docker networking deep dive connecting to host services &amp; reverse proxy routing inside a container, `localhost` refers to the container itself, not your mac/linux host! to reach a database or api running directly on your host machine, use `host.docker.internal` (built-in on mac/windows; add `--add-host=host.docker.internal:host-gateway` on linux).">  <div class="tc-top">    <h3 class="t-title">Connecting to Host Services &amp; Reverse Proxy Routing</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-18" onchange="toggleDone('dk-18', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Inside a container, `localhost` refers to the CONTAINER itself, NOT your Mac/Linux host! To reach a database or API running directly on your host machine, use `host.docker.internal` (built-in on Mac/Windows; add `--add-host=host.docker.internal:host-gateway` on Linux).</p>  <div class="code-wrap">    <div class="code-hdr"><span>Reaching Host Machine from Inside Container</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker run --rm \
+  --add-host=host.docker.internal:host-gateway \
+  curlimages/curl http://host.docker.internal:8000/health</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> 90% of beginner &#x27;Connection Refused&#x27; bugs happen because an app inside Docker tries to connect to `localhost:5432` instead of the Postgres container&#x27;s service name (`db:5432`).</div></article>  
+    <div class="lab-box">
+      <div class="lab-head">
+        <span>🧪 Interactive Lab 5: User-Defined Bridge &amp; Embedded DNS (`127.0.0.11`)</span>
+        <button type="button" class="lbtn active" onclick="runDnsTrace()">▶ Trace `api` → `db:5432`</button>
+      </div>
+      <div class="dns-flow" id="dns-flow">
+        <div class="dns-box" id="dn-1"><b>api container</b><span>172.18.0.3</span></div>
+        <div class="dns-arr">→</div>
+        <div class="dns-box" id="dn-2"><b>Docker DNS</b><span>127.0.0.11</span></div>
+        <div class="dns-arr">→</div>
+        <div class="dns-box" id="dn-3"><b>app-net Bridge</b><span>veth pair</span></div>
+        <div class="dns-arr">→</div>
+        <div class="dns-box" id="dn-4"><b>db container</b><span>172.18.0.2:5432</span></div>
+      </div>
+      <div class="lab-note" id="dns-note">Click <b>Trace</b> to see how containers discover each other by name with zero exposed host ports.</div>
+    </div></section><section class="chapter-sec" id="ch-7">  <div class="ch-banner">    <div><span class="ch-num">Chapter 7</span><h2>Docker Compose (Multi-Container Stacks)</h2></div>    <span class="lvl-pill intermediate">Intermediate</span>  </div>  <article class="topic-card" id="topic-dk-19" data-search="docker compose (multi-container stacks) compose.yaml mastery &amp; `service_healthy` startup order `depends_on: [db]` only waits for the postgres container to start—not for postgres to finish booting and accept tcp connections! combine a `healthcheck` on `db` with `condition: service_healthy` so your backend api starts only when postgres and redis are truly ready.">  <div class="tc-top">    <h3 class="t-title">compose.yaml Mastery &amp; `service_healthy` Startup Order</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-19" onchange="toggleDone('dk-19', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">`depends_on: [db]` only waits for the Postgres container to START—not for Postgres to finish booting and accept TCP connections! Combine a `healthcheck` on `db` with `condition: service_healthy` so your backend API starts only when Postgres and Redis are truly ready.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Production-Grade Full-Stack compose.yaml</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>services:
+  api:
+    build: { context: ., dockerfile: Dockerfile }
+    ports: [&quot;8080:8080&quot;]
+    env_file: [.env]
+    depends_on:
+      db:    { condition: service_healthy }
+      redis: { condition: service_healthy }
+    deploy:
+      resources:
+        limits: { cpus: &quot;1.0&quot;, memory: 512M }
+    networks: [app-net]
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_pass
+    secrets: [db_pass]
+    volumes: [pg_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [&quot;CMD-SHELL&quot;, &quot;pg_isready -U postgres&quot;]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [app-net]
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: [&quot;CMD&quot;, &quot;redis-cli&quot;, &quot;ping&quot;]
+      interval: 5s
+    networks: [app-net]
+
+volumes: { pg_data: }
+networks: { app-net: }
+secrets: { db_pass: { file: ./secrets/db_pass.txt } }</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Use `docker compose up -d --build` to rebuild &amp; launch, `docker compose logs -f api` to stream logs, and `docker compose down -v` ONLY when you intentionally want to wipe named volumes.</div></article><article class="topic-card" id="topic-dk-20" data-search="docker compose (multi-container stacks) compose profiles, overrides &amp; `compose watch` keep one clean `compose.yaml` for core services and use `profiles: [debug]` for optional tools like pgadmin or prometheus (`docker compose --profile debug up`). use `compose.override.yaml` for local dev bind mounts, and `docker compose watch` for fast file-sync hot reloads without clunky volume mounts.">  <div class="tc-top">    <h3 class="t-title">Compose Profiles, Overrides &amp; `compose watch`</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-20" onchange="toggleDone('dk-20', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Keep one clean `compose.yaml` for core services and use `profiles: [debug]` for optional tools like pgAdmin or Prometheus (`docker compose --profile debug up`). Use `compose.override.yaml` for local dev bind mounts, and `docker compose watch` for fast file-sync hot reloads without clunky volume mounts.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Compose Profiles &amp; Live Watch</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker compose up -d                    # Core stack only (api + db + redis)
+docker compose --profile tools up -d    # Also starts pgAdmin + RedisInsight
+docker compose watch                    # Auto-syncs code changes &amp; rebuilds</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Profiles keep local RAM usage low while letting teammates spin up observability or admin UIs with a single flag.</div></article><article class="topic-card" id="topic-dk-21" data-search="docker compose (multi-container stacks) zero-downtime local scaling &amp; nginx upstream you can run multiple stateless api replicas in compose (`docker compose up -d --scale api=3`) by removing hardcoded host ports on `api` and placing an nginx reverse proxy in front that resolves `api` via docker&#x27;s round-robin embedded dns.">  <div class="tc-top">    <h3 class="t-title">Zero-Downtime Local Scaling &amp; Nginx Upstream</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-21" onchange="toggleDone('dk-21', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">You can run multiple stateless API replicas in Compose (`docker compose up -d --scale api=3`) by removing hardcoded host ports on `api` and placing an Nginx reverse proxy in front that resolves `api` via Docker&#x27;s round-robin embedded DNS.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Scaling Stateless Services in Compose</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code># Remove `ports: [&quot;8080:8080&quot;]` from `api`, expose via Nginx on port 80
+docker compose up -d --scale api=3
+# Docker DNS returns all 3 container IPs for hostname `api`!</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Removing static host port bindings is required to scale a service past 1 replica—otherwise replicas collide on the same host port.</div></article>  </section><section class="chapter-sec" id="ch-8">  <div class="ch-banner">    <div><span class="ch-num">Chapter 8</span><h2>Under the Hood — Linux Kernel Primitives</h2></div>    <span class="lvl-pill advanced">Advanced</span>  </div>  <article class="topic-card" id="topic-dk-22" data-search="under the hood — linux kernel primitives linux namespaces (how isolation actually works) namespaces wrap global linux kernel resources so a container believes it has its own private machine. docker creates 6 core namespaces per container via the `clone()` syscall: `pid` (container sees its own pid 1), `net` (own ip/eth0/ports), `mnt` (own root filesystem via `pivot_root`), `uts` (own hostname), `ipc` (shared memory), and `user` (root inside = unprivileged uid outside).">  <div class="tc-top">    <h3 class="t-title">Linux Namespaces (How Isolation Actually Works)</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-22" onchange="toggleDone('dk-22', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Namespaces wrap global Linux kernel resources so a container believes it has its own private machine. Docker creates 6 core namespaces per container via the `clone()` syscall: `PID` (container sees its own PID 1), `NET` (own IP/eth0/ports), `MNT` (own root filesystem via `pivot_root`), `UTS` (own hostname), `IPC` (shared memory), and `USER` (root inside = unprivileged UID outside).</p>  <div class="code-wrap">    <div class="code-hdr"><span>Inspecting Real Kernel Namespaces on Linux</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code># Find host PID of a running container
+PID=$(docker inspect --format &#x27;{{.State.Pid}}&#x27; my-api)
+ls -l /proc/$PID/ns/
+# Shows: pid, net, mnt, uts, ipc, user, cgroup!</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> From the host&#x27;s root namespace, you can still see every container process with `ps aux`—Namespaces just restrict what processes inside the container can see.</div></article><article class="topic-card" id="topic-dk-23" data-search="under the hood — linux kernel primitives cgroups v2 — cpu throttling, memory limits &amp; oomkilled (137) namespaces control what a container can see; **control groups (cgroups v2)** control how much cpu, ram, and disk i/o it can use. setting `--memory=512m` writes to `/sys/fs/cgroup/.../memory.max`. if the app exceeds 512 mb, the linux kernel oom killer terminates pid 1 immediately with `sigkill` (exit code 137). setting `--cpus=1.5` enforces cfs cpu quota throttling (latency spikes, not crashes).">  <div class="tc-top">    <h3 class="t-title">cgroups v2 — CPU Throttling, Memory Limits &amp; OOMKilled (137)</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-23" onchange="toggleDone('dk-23', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Namespaces control what a container can SEE; **Control Groups (cgroups v2)** control how much CPU, RAM, and Disk I/O it can USE. Setting `--memory=512m` writes to `/sys/fs/cgroup/.../memory.max`. If the app exceeds 512 MB, the Linux kernel OOM Killer terminates PID 1 immediately with `SIGKILL` (Exit Code 137). Setting `--cpus=1.5` enforces CFS CPU quota throttling (latency spikes, not crashes).</p>  <div class="code-wrap">    <div class="code-hdr"><span>Setting Hard Resource Guardrails</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker run -d \
+  --memory=512m \
+  --memory-swap=512m \   # Disables swap so OOM fails fast instead of thrashing!
+  --cpus=1.5 \
+  --pids-limit=200 \    # Prevents fork-bomb DoS inside container
+  my-api:1.0</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Always set `--memory` and `--pids-limit` in production—one memory-leaking container without cgroup limits can OOM-crash the entire host VM and every neighbor container!</div></article><article class="topic-card" id="topic-dk-24" data-search="under the hood — linux kernel primitives linux capabilities, seccomp &amp; rootless docker instead of all-or-nothing root privileges, linux splits root power into ~40 granular **capabilities** (`cap_net_bind_service`, `cap_sys_admin`, etc.). docker drops dangerous ones by default, applies a `seccomp` syscall filter blocking ~44 risky syscalls (`reboot`, `mount`, `kexec_load`), and supports **rootless mode** where even `dockerd` runs without host root privileges.">  <div class="tc-top">    <h3 class="t-title">Linux Capabilities, seccomp &amp; Rootless Docker</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-24" onchange="toggleDone('dk-24', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Instead of all-or-nothing root privileges, Linux splits root power into ~40 granular **Capabilities** (`CAP_NET_BIND_SERVICE`, `CAP_SYS_ADMIN`, etc.). Docker drops dangerous ones by default, applies a `seccomp` syscall filter blocking ~44 risky syscalls (`reboot`, `mount`, `kexec_load`), and supports **Rootless mode** where even `dockerd` runs without host root privileges.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Least-Privilege Hardened Container Run</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker run -d \
+  --cap-drop=ALL \
+  --cap-add=NET_BIND_SERVICE \
+  --security-opt=no-new-privileges:true \
+  --read-only \
+  --tmpfs /tmp \
+  my-api:1.0</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> NEVER run `--privileged` in production—it gives the container full host root capabilities and raw access to host block devices (trivial container escape!).</div></article>  
+    <div class="lab-box">
+      <div class="lab-head">
+        <span>🧪 Interactive Lab 6: cgroups v2 Memory Limit &amp; OOMKilled Simulator</span>
+        <span class="lab-pill" id="cg-status">Healthy</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0">
+        <label style="font-size:13.5px;font-weight:700">App RAM Allocation: <b id="cg-mb" style="color:var(--acc)">280 MB</b> / 512 MB Limit</label>
+        <input type="range" id="cg-slider" min="100" max="600" value="280" oninput="updateCgroup(this.value)" style="flex:1;min-width:200px;accent-color:#6ee7ff">
+      </div>
+      <div class="cg-bar-wrap"><div class="cg-bar" id="cg-bar" style="width:55%"></div><div class="cg-lim" title="512 MB Limit"></div></div>
+      <div class="lab-note" id="cg-note">cgroup `memory.max = 512 MB`. Drag slider above 512 MB to trigger Linux Kernel OOM Killer!</div>
+    </div></section><section class="chapter-sec" id="ch-9">  <div class="ch-banner">    <div><span class="ch-num">Chapter 9</span><h2>Container Security, Scanning &amp; Supply Chain</h2></div>    <span class="lvl-pill advanced">Advanced</span>  </div>  <article class="topic-card" id="topic-dk-25" data-search="container security, scanning &amp; supply chain non-root users &amp; read-only root filesystem by default, processes inside a container run as `uid 0 (root)`. if an rce vulnerability is exploited alongside a kernel bug, root inside simplifies escalation. always create a dedicated non-root user in your `dockerfile` (`user 10001:10001`) and run with `--read-only` so attackers cannot drop malware binaries or tamper with app code.">  <div class="tc-top">    <h3 class="t-title">Non-Root Users &amp; Read-Only Root Filesystem</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-25" onchange="toggleDone('dk-25', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">By default, processes inside a container run as `UID 0 (root)`. If an RCE vulnerability is exploited alongside a kernel bug, root inside simplifies escalation. Always create a dedicated non-root user in your `Dockerfile` (`USER 10001:10001`) and run with `--read-only` so attackers cannot drop malware binaries or tamper with app code.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Hardened Non-Root Dockerfile Pattern</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>FROM node:22-alpine
+WORKDIR /app
+RUN addgroup -g 10001 -S app &amp;&amp; adduser -u 10001 -S app -G app
+COPY --chown=10001:10001 dist/ ./dist/
+USER 10001:10001
+CMD [&quot;node&quot;, &quot;dist/index.js&quot;]</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Use a numeric UID (`USER 10001`) so Kubernetes `runAsNonRoot: true` admission controllers can verify non-root status statically without inspecting `/etc/passwd`.</div></article><article class="topic-card" id="topic-dk-26" data-search="container security, scanning &amp; supply chain image vulnerability scanning (trivy), sboms &amp; digest pinning mutable tags like `node:22` or `latest` can silently change underneath you! pin production base images by immutable sha-256 digest (`node:22-alpine@sha256:...`), generate an sbom (software bill of materials), and fail ci builds if **trivy** or **docker scout** finds critical/high cves.">  <div class="tc-top">    <h3 class="t-title">Image Vulnerability Scanning (Trivy), SBOMs &amp; Digest Pinning</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-26" onchange="toggleDone('dk-26', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Mutable tags like `node:22` or `latest` can silently change underneath you! Pin production base images by immutable SHA-256 digest (`node:22-alpine@sha256:...`), generate an SBOM (Software Bill of Materials), and fail CI builds if **Trivy** or **Docker Scout** finds Critical/High CVEs.</p>  <div class="code-wrap">    <div class="code-hdr"><span>CI Pipeline Security Gate with Trivy</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code># Fail CI build on HIGH or CRITICAL vulnerabilities with available fixes
+trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed my-api:1.0
+
+# Pin base image by immutable SHA-256 digest
+FROM eclipse-temurin:21-jre-alpine@sha256:9f8a1c...</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Never deploy `:latest` in production—if a broken image gets pushed to `:latest`, auto-scaling pulls a different binary than your running pods!</div></article><article class="topic-card" id="topic-dk-27" data-search="container security, scanning &amp; supply chain buildkit secrets (zero leaked credentials in layers) passing `--build-arg npm_token=...` or `copy .env .` bakes credentials permanently into image history (`docker history` reveals them!). use buildkit `--mount=type=secret`, which mounts the secret in ram only during that single `run` step and leaves zero trace in the final image.">  <div class="tc-top">    <h3 class="t-title">BuildKit Secrets (Zero Leaked Credentials in Layers)</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-27" onchange="toggleDone('dk-27', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Passing `--build-arg NPM_TOKEN=...` or `COPY .env .` bakes credentials permanently into image history (`docker history` reveals them!). Use BuildKit `--mount=type=secret`, which mounts the secret in RAM ONLY during that single `RUN` step and leaves zero trace in the final image.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Safe Build-Time Secret Mounting</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code># In Dockerfile:
+RUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci
+
+# Build command:
+DOCKER_BUILDKIT=1 docker build --secret id=npmrc,src=$HOME/.npmrc -t my-app .</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Build-time secrets go via `--mount=type=secret`; runtime secrets go via Vault / AWS Secrets Manager / Kubernetes Secrets—never `ENV` or `ARG`.</div></article>  </section><section class="chapter-sec" id="ch-10">  <div class="ch-banner">    <div><span class="ch-num">Chapter 10</span><h2>Advanced CI/CD, Multi-Arch &amp; Bridge to Kubernetes</h2></div>    <span class="lvl-pill advanced">Advanced</span>  </div>  <article class="topic-card" id="topic-dk-28" data-search="advanced ci/cd, multi-arch &amp; bridge to kubernetes multi-arch builds with `docker buildx` (arm64 + amd64) building on an apple silicon mac (`linux/arm64`) and deploying to aws x86 ec2 (`linux/amd64`) causes `exec format error`! `docker buildx` builds multi-platform manifest lists in one command so docker/k8s automatically pulls the native architecture for both mac m-series and aws graviton/intel servers.">  <div class="tc-top">    <h3 class="t-title">Multi-Arch Builds with `docker buildx` (ARM64 + AMD64)</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-28" onchange="toggleDone('dk-28', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Building on an Apple Silicon Mac (`linux/arm64`) and deploying to AWS x86 EC2 (`linux/amd64`) causes `exec format error`! `docker buildx` builds multi-platform manifest lists in one command so Docker/K8s automatically pulls the native architecture for both Mac M-series and AWS Graviton/Intel servers.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Building &amp; Pushing Multi-Arch Images</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>docker buildx create --name multi --use
+docker buildx build \
+  --platform linux/amd64,linux/arm64 \
+  -t ghcr.io/myorg/api:1.4.2 \
+  --push .</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Shipping native `linux/arm64` images lets you run on AWS Graviton instances for ~20–30% lower cloud compute cost with zero code changes.</div></article><article class="topic-card" id="topic-dk-29" data-search="advanced ci/cd, multi-arch &amp; bridge to kubernetes debugging distroless containers &amp; log rotation how do you debug a distroless container that has no `bash`, `curl`, or `netstat`? attach an ephemeral debug container sharing the target&#x27;s network &amp; pid namespaces (`docker run --pid=container:api --net=container:api nicolaka/netshoot`)! also configure daemon `json-file` log rotation (`max-size: 50m`, `max-file: 3`) so runaway logs never fill your server&#x27;s disk.">  <div class="tc-top">    <h3 class="t-title">Debugging Distroless Containers &amp; Log Rotation</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-29" onchange="toggleDone('dk-29', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">How do you debug a Distroless container that has no `bash`, `curl`, or `netstat`? Attach an ephemeral debug container sharing the target&#x27;s network &amp; PID namespaces (`docker run --pid=container:api --net=container:api nicolaka/netshoot`)! Also configure daemon `json-file` log rotation (`max-size: 50m`, `max-file: 3`) so runaway logs never fill your server&#x27;s disk.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Debugging a Shell-Less Container + Log Rotation</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code># Attach netshoot (curl, tcpdump, ss, dig) into target container&#x27;s network!
+docker run --rm -it --net=container:my-api --pid=container:my-api nicolaka/netshoot
+
+# /etc/docker/daemon.json — prevent disk-full outages!
+{ &quot;log-driver&quot;: &quot;json-file&quot;, &quot;log-opts&quot;: { &quot;max-size&quot;: &quot;50m&quot;, &quot;max-file&quot;: &quot;3&quot; } }</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Unbounded Docker JSON logs are one of the #1 causes of unexpected &#x27;No space left on device&#x27; production outages on single-VM Docker hosts.</div></article><article class="topic-card" id="topic-dk-30" data-search="advanced ci/cd, multi-arch &amp; bridge to kubernetes docker compose vs swarm vs kubernetes (when to upgrade) docker runs containers on a single host. when you need multi-host scheduling, self-healing across dead vms, zero-downtime rolling updates, horizontal pod autoscaling (hpa), and declarative gitops, you move to **kubernetes** (which runs your exact same oci docker images via `containerd`!). for small teams or 1–2 vms, docker compose is drastically simpler and cheaper.">  <div class="tc-top">    <h3 class="t-title">Docker Compose vs Swarm vs Kubernetes (When to Upgrade)</h3>    <label class="done-toggle" title="Mark topic done (auto-counts in Daily Calendar)">      <input type="checkbox" id="c-dk-30" onchange="toggleDone('dk-30', this.checked)">      <span>Done</span>    </label>  </div>  <p class="tc-sum">Docker runs containers on a single host. When you need multi-host scheduling, self-healing across dead VMs, zero-downtime rolling updates, horizontal pod autoscaling (HPA), and declarative GitOps, you move to **Kubernetes** (which runs your exact same OCI Docker images via `containerd`!). For small teams or 1–2 VMs, Docker Compose is drastically simpler and cheaper.</p>  <div class="code-wrap">    <div class="code-hdr"><span>Decision Matrix</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div>    <pre><code>1 Host / Side Project / MVP  --&gt;  Docker Compose (simple, zero K8s tax)
+5–500 Microservices / Multi-AZ HA / Autoscaling --&gt; Kubernetes (EKS / GKE)
+Note: Kubernetes does NOT need Docker daemon — it talks directly to containerd
+      using the exact same OCI images built by `docker build`!</code></pre>  </div>  <div class="takeaway">💡 <b>Production Rule:</b> Mastering Docker (slim multi-stage images, healthchecks, non-root, graceful SIGTERM, cgroup-aware JVM/Node tuning) makes you 80% ready for production Kubernetes.</div></article>  </section>
+
+    <section class="chapter-sec" id="interview-qa">
+      <div class="ch-banner">
+        <div><span class="ch-num">Interview Prep</span><h2>🔥 Top 20 Docker &amp; Container Interview Q&amp;A</h2></div>
+        <span class="lvl-pill advanced">Must Know</span>
+      </div>
+      <details class="qa-item"><summary><b>Q1.</b> What is the difference between a Docker Image and a Container?</summary><div class="qa-ans">An Image is an immutable, read-only template of stacked filesystem layers; a Container is a live running instance of that image with a thin writable OverlayFS layer (`upperdir`) on top.</div></details><details class="qa-item"><summary><b>Q2.</b> What is the difference between CMD and ENTRYPOINT?</summary><div class="qa-ans">`ENTRYPOINT` defines the fixed executable that always runs; `CMD` supplies default arguments that are easily overridden on `docker run`. Always use JSON exec form so your app is PID 1 and receives `SIGTERM`.</div></details><details class="qa-item"><summary><b>Q3.</b> Why is `COPY` preferred over `ADD`?</summary><div class="qa-ans">`COPY` strictly copies local files/folders. `ADD` has hidden side effects (auto-extracting `.tar.gz` archives and downloading remote URLs), which hurts readability and security.</div></details><details class="qa-item"><summary><b>Q4.</b> How does Docker isolate containers under the hood?</summary><div class="qa-ans">Using Linux Kernel **Namespaces** (PID, NET, MNT, UTS, IPC, USER) for visibility isolation, **cgroups v2** for CPU/RAM/PIDs resource limits, and **OverlayFS** for layered copy-on-write filesystems.</div></details><details class="qa-item"><summary><b>Q5.</b> What does Exit Code 137 mean and how do you fix it?</summary><div class="qa-ans">137 = `128 + 9 (SIGKILL)`. In Docker/K8s, it almost always means the Linux OOM Killer terminated the container for exceeding its cgroup `--memory` limit. Fix by increasing memory limits, profiling leaks, or setting JVM `-XX:MaxRAMPercentage=75.0`.</div></details><details class="qa-item"><summary><b>Q6.</b> Why do Multi-Stage Builds matter in production?</summary><div class="qa-ans">They separate build-time dependencies (Maven, GCC, Node devDeps) from the runtime image, shrinking images by 70–95%, speeding up deployments, and drastically reducing CVE attack surface.</div></details><details class="qa-item"><summary><b>Q7.</b> Why doesn&#x27;t deleting a file in a later `RUN rm` shrink the Docker image?</summary><div class="qa-ans">Because image layers are immutable! A later `RUN rm` only writes a whiteout marker in the new layer while the original bytes remain in the earlier layer. Always install and clean caches in the SAME `RUN` instruction.</div></details><details class="qa-item"><summary><b>Q8.</b> What is the difference between a Named Volume, a Bind Mount, and `tmpfs`?</summary><div class="qa-ans">Named Volumes are managed by Docker (best for DBs &amp; portability); Bind Mounts map an exact host path (best for local dev hot-reload); `tmpfs` lives purely in RAM (fast scratch &amp; temporary secrets).</div></details><details class="qa-item"><summary><b>Q9.</b> Why can&#x27;t two containers on the default `bridge` network ping each other by name?</summary><div class="qa-ans">The legacy default `bridge` (`docker0`) doesn&#x27;t enable Docker&#x27;s embedded DNS (`127.0.0.11`). Creating a user-defined bridge network (`docker network create`) enables automatic service-name DNS resolution.</div></details><details class="qa-item"><summary><b>Q10.</b> Why does `depends_on` in Docker Compose still cause &#x27;Connection Refused&#x27; errors?</summary><div class="qa-ans">`depends_on` only waits for the container process to start, not for the database inside to finish initializing. Pair a `healthcheck` with `condition: service_healthy`.</div></details><details class="qa-item"><summary><b>Q11.</b> How do you pass secrets safely during `docker build`?</summary><div class="qa-ans">Use BuildKit `--mount=type=secret` (never `ARG`, `ENV`, or `COPY .env`), which mounts the secret in RAM only for that single `RUN` step and leaves zero trace in image layers.</div></details><details class="qa-item"><summary><b>Q12.</b> How do you debug a Distroless container that has no shell (`sh`/`bash`)?</summary><div class="qa-ans">Attach a sidecar debug container sharing the target&#x27;s namespaces: `docker run --rm -it --net=container:&lt;target&gt; --pid=container:&lt;target&gt; nicolaka/netshoot`.</div></details><details class="qa-item"><summary><b>Q13.</b> Why should you never run containers as root or with `--privileged`?</summary><div class="qa-ans">Root inside a container + a kernel/mount misconfiguration enables host breakout; `--privileged` grants all Linux capabilities and raw host device access. Always set a numeric non-root `USER`, `--cap-drop=ALL`, and `--read-only`.</div></details><details class="qa-item"><summary><b>Q14.</b> What happens when you run `docker stop`?</summary><div class="qa-ans">Docker sends `SIGTERM` to PID 1, waits 10 seconds (configurable via `-t`) for graceful shutdown, and sends `SIGKILL` if PID 1 hasn&#x27;t exited.</div></details><details class="qa-item"><summary><b>Q15.</b> What is `exec format error` when deploying a Mac-built Docker image to AWS?</summary><div class="qa-ans">Apple Silicon Macs build `linux/arm64` images by default while standard EC2 servers are `linux/amd64`. Fix with `docker buildx build --platform linux/amd64,linux/arm64`.</div></details><details class="qa-item"><summary><b>Q16.</b> How does Docker prevent a single container&#x27;s logs from filling up the host disk?</summary><div class="qa-ans">It doesn&#x27;t by default! Configure `/etc/docker/daemon.json` with `log-opts: { max-size: &#x27;50m&#x27;, max-file: &#x27;3&#x27; }` so logs rotate automatically.</div></details><details class="qa-item"><summary><b>Q17.</b> What is the difference between `EXPOSE` and `-p`?</summary><div class="qa-ans">`EXPOSE` in a Dockerfile is purely metadata/documentation. `-p HOST:CONTAINER` actually publishes and maps the port through `iptables`/docker-proxy.</div></details><details class="qa-item"><summary><b>Q18.</b> Why did Kubernetes deprecate Dockershim? Does that mean Docker images stopped working?</summary><div class="qa-ans">No! Kubernetes simply talks directly to `containerd` (via CRI) instead of going through `dockerd`. Any OCI-compliant image built with `docker build` works identically in Kubernetes.</div></details><details class="qa-item"><summary><b>Q19.</b> What is `host.docker.internal` used for?</summary><div class="qa-ans">It resolves to the host machine&#x27;s IP from inside a container, letting containerized apps talk to services running directly on your laptop/host.</div></details><details class="qa-item"><summary><b>Q20.</b> How do you optimize Dockerfile layer caching for faster CI/CD?</summary><div class="qa-ans">Copy dependency manifests (`pom.xml`/`package.json`) and install dependencies BEFORE copying application source code, add `.dockerignore`, and use BuildKit `--mount=type=cache`.</div></details>
+    </section>
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = "docker-v2-progress";
+
+function loadState() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; } }
+function saveState(st) { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); }
+
+function updateProgressUI() {
+  const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][id^="c-"]'));
+  let done = 0;
+  boxes.forEach(b => {
+    const id = b.id.slice(2);
+    if (b.checked) done++;
+    const nv = document.getElementById('nav-' + id);
+    if (nv) nv.classList.toggle('done', b.checked);
+  });
+  const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+  document.getElementById('pbar').style.width = pct + '%';
+  document.getElementById('ppct').textContent = pct + '%';
+  document.getElementById('pcount').textContent = done + ' / ' + boxes.length + ' topics';
+}
+function toggleDone(id, checked) {
+  const st = loadState();
+  if (checked) st[id] = true; else delete st[id];
+  saveState(st);
+  updateProgressUI();
+}
+function filterTopics(q) {
+  const term = (q || '').trim().toLowerCase();
+  document.querySelectorAll('.topic-card').forEach(c => {
+    c.style.display = (!term || (c.dataset.search || '').includes(term)) ? '' : 'none';
+  });
+}
+function closeMobileNav() { document.getElementById('sidebar').classList.remove('open'); }
+function copyCode(btn) {
+  const code = btn.closest('.code-wrap').querySelector('code').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    const prev = btn.textContent; btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = prev, 1200);
+  });
+}
+
+// ---- Lab 1: VM vs Docker ----
+function setVmMode(mode) {
+  document.getElementById('vm-btn-vm').classList.toggle('active', mode === 'vm');
+  document.getElementById('vm-btn-dk').classList.toggle('active', mode === 'dk');
+  const stage = document.getElementById('vm-stage');
+  if (mode === 'vm') {
+    stage.innerHTML = `
+      <div class="vm-stack">
+        <div class="vm-row" style="background:#2e1625;border-color:#6b264d">App A + App B + App C</div>
+        <div class="vm-row" style="background:#3b1d1d;border-color:#991b1b">3× Full Guest OS Kernels (6 GB RAM!)</div>
+        <div class="vm-row" style="background:#1e293b">Hypervisor (VMware / KVM)</div>
+        <div class="vm-row" style="background:#0f172a">Host OS + Physical Hardware</div>
+      </div>
+      <div class="vm-metrics">
+        <div><b>Boot Time:</b> <span style="color:#f87171">30 – 60 seconds</span></div>
+        <div><b>RAM Overhead (3 apps):</b> <span style="color:#f87171">~4 – 6 GB</span></div>
+        <div><b>Isolation:</b> Hardware-level (Strongest)</div>
+        <div><b>Density:</b> ~10–20 VMs per server</div>
+      </div>`;
+  } else {
+    stage.innerHTML = `
+      <div class="vm-stack">
+        <div class="vm-row" style="background:#10251c;border-color:#1f5340">App A | App B | App C (Isolated Processes)</div>
+        <div class="vm-row" style="background:#17284a;border-color:#38bdf8">containerd + runc (Namespaces + cgroups)</div>
+        <div class="vm-row" style="background:#0f172a">Shared Host Linux Kernel + Hardware</div>
+      </div>
+      <div class="vm-metrics">
+        <div><b>Boot Time:</b> <span style="color:#34d399">&lt; 0.5 seconds</span></div>
+        <div><b>RAM Overhead (3 apps):</b> <span style="color:#34d399">~20 – 50 MB</span></div>
+        <div><b>Isolation:</b> Kernel-level (Namespaces/seccomp)</div>
+        <div><b>Density:</b> ~100–500 containers per server</div>
+      </div>`;
+  }
+}
+
+// ---- Lab 2: Lifecycle ----
+function lcStep(st, code, note) {
+  document.querySelectorAll('#lc-nodes .lc-node').forEach(n => n.classList.toggle('active', n.dataset.st === st));
+  document.getElementById('lc-code').textContent = 'Exit Code: ' + code;
+  document.getElementById('lc-note').innerHTML = `State: <b>${st}</b> — ${note}`;
+}
+
+// ---- Lab 3: Layer Cache Simulator ----
+function renderLayerSim(order, edit) {
+  ['ly-bad','ly-good','ly-dep'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById(order === 'bad' ? 'ly-bad' : (edit === 'dep' ? 'ly-dep' : 'ly-good')).classList.add('active');
+  const layers = order === 'bad'
+    ? [
+        ['1. FROM maven:3.9-eclipse-temurin-21', true, '0.1s'],
+        ['2. COPY . /app  (src/App.java changed!)', false, '0.4s'],
+        ['3. RUN mvn package (downloads 200 JARs again!)', false, '44.0s']
+      ]
+    : (edit === 'code'
+      ? [
+          ['1. FROM maven:3.9-eclipse-temurin-21', true, '0.1s'],
+          ['2. COPY pom.xml .', true, '0.0s'],
+          ['3. RUN mvn dependency:go-offline', true, '0.0s'],
+          ['4. COPY src/ ./src/  (only source changed!)', false, '0.2s'],
+          ['5. RUN mvn package -o (offline compile)', false, '2.1s']
+        ]
+      : [
+          ['1. FROM maven:3.9-eclipse-temurin-21', true, '0.1s'],
+          ['2. COPY pom.xml .  (new dependency added)', false, '0.1s'],
+          ['3. RUN mvn dependency:go-offline', false, '18.0s'],
+          ['4. COPY src/ ./src/', false, '0.2s'],
+          ['5. RUN mvn package', false, '2.2s']
+        ]);
+  document.getElementById('layer-list').innerHTML = layers.map(([txt, hit, t]) =>
+    `<div class="ly-row ${hit ? 'hit' : 'miss'}"><span>${txt}</span><b>${hit ? '✓ CACHED' : '↻ REBUILT'} (${t})</b></div>`
+  ).join('');
+  document.getElementById('layer-note').innerHTML = order === 'bad'
+    ? '❌ Total build time: <b>44.5s</b> — Because <code>COPY . .</code> invalidated the cache BEFORE dependency download!'
+    : (edit === 'code'
+      ? '✅ Total build time: <b>2.4s (18× faster!)</b> — Dependency layer stayed 100% CACHED.'
+      : '📦 Total build time: <b>20.6s</b> — Dependencies only re-download when <code>pom.xml</code> actually changes.');
+}
+
+// ---- Lab 4: Storage ----
+function runStorageRm() {
+  ['st-upper','st-tmpfs'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.add('wiped');
+    el.querySelector('.st-tag').className = 'st-tag dead';
+    el.querySelector('.st-tag').textContent = 'WIPED ✕';
+  });
+  document.getElementById('st-note').innerHTML = '🗑️ Container deleted! <b>Container Upperdir</b> and <b>tmpfs</b> vanished forever, while <b>Named Volume</b> and <b>Bind Mount</b> survived intact.';
+}
+function resetStorage() {
+  ['st-upper','st-vol','st-bind','st-tmpfs'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('wiped');
+    el.querySelector('.st-tag').className = 'st-tag ok';
+    el.querySelector('.st-tag').textContent = 'Alive';
+  });
+  document.getElementById('st-note').innerHTML = 'Container recreated and re-attached to Named Volume &amp; Bind Mount.';
+}
+
+// ---- Lab 5: DNS Trace ----
+let dnsTimer = null;
+function runDnsTrace() {
+  if (dnsTimer) clearInterval(dnsTimer);
+  const steps = [
+    ['dn-1', 'Step 1: `api` calls `jdbc:postgresql://db:5432/app` inside its isolated NET namespace.'],
+    ['dn-2', 'Step 2: Container `/etc/resolv.conf` queries Docker Embedded DNS (`127.0.0.11`) -> resolves `db` to `172.18.0.2`.'],
+    ['dn-3', 'Step 3: TCP packet exits `api` via `veth` pair onto `app-net` Linux bridge (never leaves host or touches public ports).'],
+    ['dn-4', 'Step 4: `db` receives connection on `172.18.0.2:5432` and responds in < 0.2ms!']
+  ];
+  let idx = 0;
+  function show() {
+    document.querySelectorAll('#dns-flow .dns-box').forEach(b => b.classList.remove('active'));
+    document.getElementById(steps[idx][0]).classList.add('active');
+    document.getElementById('dns-note').textContent = steps[idx][1];
+    idx++;
+    if (idx >= steps.length) { clearInterval(dnsTimer); dnsTimer = null; }
+  }
+  show();
+  dnsTimer = setInterval(show, 1100);
+}
+
+// ---- Lab 6: cgroups OOM ----
+function updateCgroup(val) {
+  const mb = parseInt(val, 10);
+  document.getElementById('cg-mb').textContent = mb + ' MB';
+  const pct = Math.min(100, Math.round((mb / 600) * 100));
+  const bar = document.getElementById('cg-bar');
+  const pill = document.getElementById('cg-status');
+  const note = document.getElementById('cg-note');
+  bar.style.width = pct + '%';
+  if (mb > 512) {
+    bar.style.background = '#f87171';
+    pill.textContent = 'OOMKilled (Exit 137)!';
+    pill.style.background = '#2e161b'; pill.style.color = '#f87171'; pill.style.borderColor = '#7f1d1d';
+    note.innerHTML = '💥 <b>OOMKilled (Exit Code 137)!</b> Process tried to allocate ' + mb + ' MB > cgroup <code>memory.max (512 MB)</code>. Linux Kernel fired <code>SIGKILL</code> to protect neighbor containers!';
+  } else if (mb > 430) {
+    bar.style.background = '#fbbf24';
+    pill.textContent = 'High Memory Pressure';
+    pill.style.background = '#2b2210'; pill.style.color = '#fbbf24'; pill.style.borderColor = '#5c4614';
+    note.innerHTML = '⚠️ Approaching 512 MB cgroup limit—GC / page cache reclamation running aggressively.';
+  } else {
+    bar.style.background = 'linear-gradient(90deg,#38bdf8,#34d399)';
+    pill.textContent = 'Healthy';
+    pill.style.background = '#12291f'; pill.style.color = '#34d399'; pill.style.borderColor = '#1f5340';
+    note.innerHTML = '✅ Safe inside cgroup <code>memory.max = 512 MB</code> (' + (512 - mb) + ' MB headroom).';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const st = loadState();
+  Object.keys(st).forEach(id => { const cb = document.getElementById('c-' + id); if (cb) cb.checked = true; });
+  updateProgressUI();
+  setVmMode('vm');
+  renderLayerSim('bad', 'code');
+});
+</script>
+<script src="auth-sync.js"></script>
+</body>
+</html>

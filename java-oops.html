@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java OOP Mastery — Interactive Course</title>
+<style>
+:root{
+  --bg:#0b1020;--card:#151d3b;--card2:#1b2450;--ink:#e8ecff;--muted:#9aa6d6;--line:#26305c;
+  --acc:#6ee7ff;--acc2:#a78bfa;--good:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1b2450 0%,transparent 60%),var(--bg);
+  color:var(--ink);font:16px/1.75 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+a{color:var(--acc)}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:28px;max-width:1400px;margin:0 auto;padding:24px}
+aside{position:sticky;top:24px;align-self:start;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;max-height:calc(100vh - 48px);overflow:auto}
+main{min-width:0}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none}}
+
+header.hero{border:1px solid var(--line);border-radius:24px;padding:34px;margin-bottom:26px;
+  background:linear-gradient(135deg,#16204a,#0e1430);position:relative;overflow:hidden}
+header.hero:before{content:"";position:absolute;inset:-40%;
+  background:conic-gradient(from 0deg,transparent,#6ee7ff33,transparent 40%);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+header.hero>*{position:relative}
+h1{margin:0 0 8px;font-size:34px;letter-spacing:-.5px}
+.sub{color:var(--muted);margin:0}
+
+.bar{height:12px;background:#0c1330;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));
+  transition:width .8s cubic-bezier(.2,.9,.2,1);box-shadow:0 0 18px #6ee7ff88}
+.pct{font-weight:700;color:var(--acc)}
+aside h3{margin:0 0 10px;font-size:12px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.navitem{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;color:var(--ink);
+  text-decoration:none;font-size:14px;transition:.2s}
+.navitem:hover{background:var(--card2);transform:translateX(3px)}
+.dot{width:9px;height:9px;border-radius:99px;background:var(--line);margin-top:8px;flex:none;transition:.3s}
+.navitem.done .dot{background:var(--good);box-shadow:0 0 10px var(--good)}
+.navsub{margin-left:19px;font-size:13px;padding:6px 10px}
+.reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;
+  cursor:pointer;font-size:12px;margin-top:12px;width:100%}
+.reset:hover{color:var(--ink);border-color:var(--acc)}
+
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:22px;opacity:1}
+h2{margin:0 0 4px;font-size:27px}
+h3.t{margin:26px 0 8px;font-size:19px;color:var(--acc)}
+h4{margin:18px 0 6px;font-size:16px;color:var(--acc2)}
+.tag{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);padding:3px 9px;border-radius:99px;margin-bottom:12px}
+p{margin:10px 0}
+ul,ol{margin:8px 0;padding-left:20px}
+li{margin:6px 0}
+code{background:#0c1330;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:13px;color:var(--acc)}
+
+.why{border-left:3px solid var(--acc2);background:#1a1f47;padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.why b{color:var(--acc2)}
+.warnbox{border-left:3px solid var(--warn);background:#2a2312;padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.key{border-left:3px solid var(--good);background:#12291f;padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.story{background:#0c1330;border:1px dashed var(--acc2);border-radius:12px;padding:14px 18px;margin:14px 0}
+.story b{color:var(--acc2)}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+@media(max-width:760px){.pc{grid-template-columns:1fr}}
+.pc>div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pc h5{margin:0 0 8px;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.pros h5{color:var(--good)}.cons h5{color:var(--bad)}
+.pc li{margin:11px 0}
+.pc li b{display:block;color:var(--ink)}
+.pc li span{color:var(--muted);font-size:14px}
+.pros li::marker{color:var(--good)}.cons li::marker{color:var(--bad)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--card2);color:var(--acc)}
+
+.stage{background:#0c1330;border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.node{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:center;
+  font-size:13px;min-width:96px;transition:.3s}
+.node small{display:block;color:var(--muted);font-size:11px}
+.node.hot{border-color:var(--bad);box-shadow:0 0 20px #fb718566;animation:pulse 1.4s infinite}
+.node.ok{border-color:var(--good);box-shadow:0 0 16px #34d39955}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.arrow{width:44px;height:2px;background:linear-gradient(90deg,var(--acc),transparent);position:relative}
+.arrow:after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:99px;background:var(--acc);
+  box-shadow:0 0 10px var(--acc);animation:travel 1.6s linear infinite}
+@keyframes travel{from{left:0;opacity:1}to{left:44px;opacity:0}}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:10px}
+.bars i{flex:1;background:linear-gradient(180deg,var(--acc),var(--acc2));border-radius:6px 6px 0 0;
+  animation:grow 2.4s ease-in-out infinite alternate}
+@keyframes grow{from{height:18%}to{height:100%}}
+.vh{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.vh{grid-template-columns:1fr}}
+.box{background:#0c1330;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.server{width:56px;background:linear-gradient(180deg,var(--acc2),#4c1d95);border-radius:8px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.vert .server{animation:tall 3s ease-in-out infinite alternate}
+@keyframes tall{from{height:44px}to{height:140px}}
+.horiz{display:flex;gap:8px;justify-content:center;align-items:flex-end;height:150px}
+.horiz .server{height:56px;animation:pop .6s ease-out}
+.horiz .server:nth-child(2){animation-delay:.6s}
+.horiz .server:nth-child(3){animation-delay:1.2s}
+.horiz .server:nth-child(4){animation-delay:1.8s}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.7)}to{opacity:1;transform:none}}
+
+.qa{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden;background:var(--card2)}
+.qa summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:before{content:"Q";flex:none;width:24px;height:24px;border-radius:8px;background:var(--acc2);color:#0b1020;
+  display:grid;place-items:center;font-size:12px;font-weight:800}
+.qa[open] summary{background:#1f2a5e}
+.qa .ans{padding:0 16px 16px 50px;color:#d6dcff}
+
+.done-row{display:flex;align-items:center;gap:12px;margin:22px 0;padding:14px;border:1px dashed var(--line);border-radius:12px}
+.done-row input{width:20px;height:20px;accent-color:var(--good)}
+.done-row label{cursor:pointer;font-weight:600}
+
+.part{margin:34px 0 6px;padding:16px 20px;border-radius:14px;position:relative;overflow:hidden;
+  background:linear-gradient(100deg,#1d2657,#141c3e);border:1px solid var(--line)}
+.part:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.part .pn{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc)}
+.part h3{margin:4px 0 2px;font-size:23px}
+.part p{margin:0;color:var(--muted);font-size:14px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.parts a{font-size:12.5px;text-decoration:none;background:#0c1330;border:1px solid var(--line);
+  color:var(--muted);padding:5px 11px;border-radius:99px;transition:.2s}
+.parts a:hover{color:var(--acc);border-color:var(--acc);transform:translateY(-2px)}
+.parts a.done{color:var(--good);border-color:var(--good)}
+
+.layers{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.layer{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);
+  border-radius:10px;padding:10px 14px;transition:.25s}
+.layer:hover{transform:translateX(6px);border-color:var(--acc)}
+.layer .num{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;font-weight:800;
+  background:linear-gradient(140deg,var(--acc),var(--acc2));color:#0b1020}
+.layer .nm{font-weight:700;min-width:120px}
+.layer .ds{color:var(--muted);font-size:14px}
+.ring{width:180px;height:180px;border:2px dashed var(--line);border-radius:50%;position:relative;margin:18px auto}
+.ring b{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--acc2);
+  box-shadow:0 0 12px var(--acc2);transform:translate(-50%,-50%);font-size:0}
+.ring i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--acc);
+  transform:translate(-50%,-50%);animation:blink 2.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px}
+.rm{border-left:2px solid var(--line);margin:18px 0 18px 10px;padding-left:22px}
+.rmi{position:relative;margin:0 0 18px;background:var(--card2);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;transition:.3s}
+.rmi:hover{border-color:var(--acc);transform:translateX(4px)}
+.rmi:before{content:"";position:absolute;left:-30px;top:20px;width:14px;height:14px;border-radius:99px;
+  background:var(--bg);border:2px solid var(--acc2);box-shadow:0 0 12px var(--acc2)}
+.rmi h5{margin:0 0 2px;font-size:16px;color:var(--ink)}
+.rmi .n{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:11.5px;background:#0c1330;border:1px solid var(--line);color:var(--muted);
+  padding:3px 9px;border-radius:99px}
+.lane{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+@media(max-width:860px){.lane{grid-template-columns:1fr 1fr}}
+.lane>div{background:#0c1330;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}
+.lane b{display:block;margin-bottom:6px}
+.langbar{display:flex;gap:10px;justify-content:center;margin:0 0 20px;flex-wrap:wrap}
+.langbar a{text-decoration:none;padding:11px 26px;border-radius:99px;font-weight:700;font-size:14.5px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);transition:.25s}
+.langbar a:hover{transform:translateY(-2px);border-color:var(--acc);color:var(--ink)}
+.langbar a.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0b1020;border-color:transparent;
+  box-shadow:0 4px 18px #6ee7ff44}
+.ascii{background:#080d22;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;
+  padding:16px 18px;margin:14px 0;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:#cfe3ff;white-space:pre}
+.ascii .hit{color:var(--good);font-weight:700}
+.ascii .miss{color:var(--bad);font-weight:700}
+.ascii .lbl{color:var(--muted)}
+.ascii b{color:var(--acc2)}
+.stepnum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;flex:none;
+  background:linear-gradient(140deg,var(--acc),var(--acc2));color:#0b1020;font-weight:800;font-size:13px;margin-right:9px}
+h4.step{display:flex;align-items:center;margin:24px 0 8px}
+.eq{text-align:center;background:#0c1330;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:17px;margin:14px 0}
+
+/* course switcher */
+.courses{margin:0 0 18px}
+.courses h3{margin:0 0 8px}
+.courses a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--muted);
+  font-size:13.5px;font-weight:600;padding:8px 10px;border-radius:10px;border:1px solid transparent;
+  transition:.15s;line-height:1.3}
+.courses a:hover{background:var(--card2);color:var(--ink)}
+.courses a.on{background:linear-gradient(135deg,#6ee7ff22,#a78bfa22);border-color:var(--acc);color:var(--ink)}
+.courses a .ic{font-size:16px;width:20px;text-align:center;flex:0 0 20px}
+.courses a .meta{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.2px}
+.courses a.soon{opacity:.45;cursor:not-allowed}
+.courses a.soon:hover{background:none;color:var(--muted)}
+.courses .hr{height:1px;background:var(--line);margin:12px 0}
+
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:820px){.vs{grid-template-columns:1fr}}
+.vs>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#0d1430}
+.vs .hd{font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;margin:0 0 10px;
+  display:flex;align-items:center;gap:7px}
+.vs .bad{border-color:#5c2230;background:linear-gradient(180deg,#2a1420,#0d1430 60%)}
+.vs .bad .hd{color:var(--bad)}
+.vs .good{border-color:#1f5340;background:linear-gradient(180deg,#0f2a20,#0d1430 60%)}
+.vs .good .hd{color:var(--good)}
+.vs .ascii{margin:0 0 8px;background:#060b1c}
+.vs p{margin:8px 0 0;font-size:14.5px;color:var(--muted)}
+.vs p b{color:var(--ink)}
+
+/* animated ripple: how far one change spreads */
+.seq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0;
+  padding:16px;border:1px solid var(--line);border-radius:14px;background:#0d1430}
+.seq .n{padding:8px 14px;border-radius:10px;border:1px solid var(--line);font:600 13.5px/1.3 ui-monospace,monospace;
+  background:#111a3a;opacity:.35;animation:lightup 4s infinite}
+.seq .n.hit{border-color:#5c2230}
+.seq .n:nth-child(1){animation-delay:0s}
+.seq .n:nth-child(2){animation-delay:.5s}
+.seq .n:nth-child(3){animation-delay:1s}
+.seq .n:nth-child(4){animation-delay:1.5s}
+.seq .n:nth-child(5){animation-delay:2s}
+.seq .n:nth-child(6){animation-delay:2.5s}
+.seq .n:nth-child(7){animation-delay:3s}
+@keyframes lightup{
+  0%,8%   {opacity:.3;  transform:translateY(0);   box-shadow:none}
+  14%,26% {opacity:1;   transform:translateY(-3px);box-shadow:0 6px 18px #fb718544}
+  40%,100%{opacity:.3;  transform:translateY(0);   box-shadow:none}
+}
+.seq .n.hit{color:var(--bad)}
+.seq .n.ok{color:var(--good);border-color:#1f5340}
+.seq .n.ok{animation:lightupok 4s infinite}
+@keyframes lightupok{
+  0%,8%   {opacity:.3;  transform:translateY(0);   box-shadow:none}
+  14%,26% {opacity:1;   transform:translateY(-3px);box-shadow:0 6px 18px #34d39944}
+  40%,100%{opacity:.3;  transform:translateY(0);   box-shadow:none}
+}
+.seq .ar{color:var(--muted);font-size:17px}
+.seq .cap{flex-basis:100%;font-size:12.5px;color:var(--muted);letter-spacing:.3px;margin-top:4px}
+
+/* animated flow: a request travelling along a chain */
+.pipe{position:relative;margin:16px 0;padding:18px 16px;border:1px solid var(--line);
+  border-radius:14px;background:#0d1430;overflow:hidden}
+.pipe .track{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.pipe .box{padding:9px 14px;border:1px solid var(--acc);border-radius:10px;
+  font:600 13px/1.3 ui-monospace,monospace;background:#111a3a;color:var(--ink)}
+.pipe .ln{flex:1;min-width:26px;height:2px;background:repeating-linear-gradient(90deg,
+  var(--line) 0 6px,transparent 6px 12px);position:relative}
+.pipe .ln:after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 10px var(--acc);animation:travel 2.6s linear infinite}
+.pipe .ln:nth-of-type(2):after{animation-delay:.2s}
+.pipe .ln:nth-of-type(3):after{animation-delay:.4s}
+@keyframes travel{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+.pipe .cap{font-size:12.5px;color:var(--muted);margin-top:10px}
+@media(prefers-reduced-motion:reduce){
+  .seq .n,.pipe .ln:after{animation:none;opacity:1}
+}
+
+/* ===== definition card ===== */
+.def{border:1px solid var(--acc);border-radius:18px;padding:22px 24px;margin:20px 0 26px;
+  background:linear-gradient(160deg,#14214e,#0d1430 70%);box-shadow:0 10px 30px #0004}
+.def .lbl{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--acc);
+  font-weight:800;margin:0 0 10px}
+.def .big{font-size:19px;line-height:1.7;margin:0;color:var(--ink);font-weight:500}
+.def .big b{color:var(--acc)}
+.def .row{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.def .k{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--acc2);
+  font-weight:800;margin-bottom:5px}
+.def .v{color:var(--ink);font-size:15.5px;line-height:1.75;opacity:.93}
+.def .v b{color:var(--ink);opacity:1}
+@media(max-width:700px){.def{padding:18px}.def .big{font-size:17px}}
+</style>
+</head><body>
+<div class="wrap">
+
+<aside>
+<div class="courses">
+  <h3>Courses</h3>
+  <a class="courses-link" href="english.html"><span class="ic">🧠</span><span>System Design — HLD<span class="meta">15 chapters · English</span></span></a>
+  <a class="courses-link" href="hinglish.html"><span class="ic">🇮🇳</span><span>System Design — Hinglish<span class="meta">The same course, in Hinglish</span></span></a>
+  <a class="courses-link on" href="java-oops.html"><span class="ic">☕</span><span>Java OOP<span class="meta">Full course · 13 topics</span></span></a>
+  <a class="courses-link" href="lld.html"><span class="ic">📐</span><span>LLD & Design Patterns<span class="meta">SOLID, patterns, case studies</span></span></a>
+  <a class="courses-link" href="java-interview.html"><span class="ic">⚡</span><span>Java + Spring Interview<span class="meta">Core, concurrency, Spring Boot</span></span></a>
+  <a class="courses-link" href="hld-interviews.html"><span class="ic">🎯</span><span>HLD Interview Questions<span class="meta">24 questions · full designs</span></span></a>
+  <a class="courses-link" href="lld-interviews.html"><span class="ic">🧩</span><span>LLD Interview Questions<span class="meta">20 real questions · full answers</span></span></a>
+  <a class="soon"><span class="ic">🤖</span><span>AI & ML Systems<span class="meta">Coming soon</span></span></a>
+  <div class="hr"></div>
+</div>
+
+  <h3>Progress</h3>
+  <div class="bar"><i id="pbar"></i></div>
+  <div><span class="pct" id="ppct">0%</span> <span style="color:var(--muted)">· <span id="pcount">0 / 0</span></span></div>
+  <h3 style="margin-top:20px">Chapters</h3>
+  <nav id="nav">
+    <a href="#ch1" class="navitem" id="nav-ch1"><span class="dot"></span><span>1. Objects &amp; Classes</span></a>
+    <a href="#o-why" class="navitem navsub" id="nav-o-why"><span class="dot"></span><span>1.1 Why OOP</span></a>
+    <a href="#o-class" class="navitem navsub" id="nav-o-class"><span class="dot"></span><span>1.2 Classes &amp; Objects</span></a>
+    <a href="#ch2" class="navitem" id="nav-ch2"><span class="dot"></span><span>2. Encapsulation</span></a>
+    <a href="#o-encap" class="navitem navsub" id="nav-o-encap"><span class="dot"></span><span>2.1 Encapsulation</span></a>
+    <a href="#ch3" class="navitem" id="nav-ch3"><span class="dot"></span><span>3. Inheritance</span></a>
+    <a href="#o-inherit" class="navitem navsub" id="nav-o-inherit"><span class="dot"></span><span>3.1 Inheritance</span></a>
+    <a href="#ch4" class="navitem" id="nav-ch4"><span class="dot"></span><span>4. Polymorphism</span></a>
+    <a href="#o-override" class="navitem navsub" id="nav-o-override"><span class="dot"></span><span>4.1 Method Overriding</span></a>
+    <a href="#o-overload" class="navitem navsub" id="nav-o-overload"><span class="dot"></span><span>4.2 Method Overloading</span></a>
+    <a href="#ch5" class="navitem" id="nav-ch5"><span class="dot"></span><span>5. Abstraction</span></a>
+    <a href="#o-abstract" class="navitem navsub" id="nav-o-abstract"><span class="dot"></span><span>5.1 Abstract Class</span></a>
+    <a href="#o-iface" class="navitem navsub" id="nav-o-iface"><span class="dot"></span><span>5.2 Interface</span></a>
+    <a href="#o-abs-vs-iface" class="navitem navsub" id="nav-o-abs-vs-iface"><span class="dot"></span><span>5.3 Abstract vs Interface</span></a>
+    <a href="#ch6" class="navitem" id="nav-ch6"><span class="dot"></span><span>6. Object Class &amp; Immutability</span></a>
+    <a href="#o-object" class="navitem navsub" id="nav-o-object"><span class="dot"></span><span>6.1 toString, equals, hashCode</span></a>
+    <a href="#o-immutable" class="navitem navsub" id="nav-o-immutable"><span class="dot"></span><span>6.2 Immutability</span></a>
+    <a href="#ch7" class="navitem" id="nav-ch7"><span class="dot"></span><span>7. Good Design</span></a>
+    <a href="#o-compose" class="navitem navsub" id="nav-o-compose"><span class="dot"></span><span>7.1 Composition over Inheritance</span></a>
+    <a href="#o-solid" class="navitem navsub" id="nav-o-solid"><span class="dot"></span><span>7.2 SOLID — a first look</span></a>
+  </nav>
+  <button class="reset" onclick="syncProgress()">Sync code</button>
+  <button class="reset" onclick="resetAll()">Reset progress</button>
+</aside>
+
+<main>
+<div class="langbar">
+  <a href="index.html">← Home</a>
+  <a href="english.html">System Design</a>
+  <a href="java-oops.html" class="on">Java OOP</a>
+</div>
+<header class="hero">
+  <h1>Java OOP Mastery</h1>
+  <p class="sub">Coming from C++ or starting from zero — every concept comes with <b>why it exists</b> and <b>what breaks if you ignore it</b>.</p>
+</header>
+
+
+<!-- ============ CHAPTER 1 ============ -->
+<section id="ch1">
+  <span class="tag">Chapter 1</span>
+  <h2>Objects &amp; Classes</h2>
+  <p>Everything in Java starts here. Get this wrong and every later concept stays blurry.</p>
+  <div class="part" id="o-why"><span class="pn">Part 1 of 4</span><h3>Why OOP Exists At All</h3><p>Understand the problem first, and the solution explains itself.</p></div>
+<div class="def">
+  <div class="lbl">Definition</div>
+  <p class="big"><b>Object-Oriented Programming (OOP)</b> is a way of writing code where you see the program not as a <b>list of functions</b>, but as <b>objects talking to each other</b> — and each object keeps its own <b>data (state)</b> together with the <b>work (behaviour)</b> that runs on that data.</p>
+  <div class="row"><div class="k">In plain words</div><div class="v">Procedural code is a <b>recipe</b> — do this, then do that, with the data sitting in one place and the functions in another. OOP is a <b>kitchen</b> where the fridge, the oven and the mixer each know their own job; you just tell them what you want. The data and the rules that apply to it live <b>together</b>, not scattered.</div></div>
+  <div class="row"><div class="k">What problem it solves</div><div class="v">It solves the problem of <b>finding and changing things in a large codebase</b>. When everything to do with an order — its data, its rules, its operations — sits in one place, the question "where is an order's discount calculated?" has a one-file answer. Second, it <b>prevents invalid state</b>, because the only route to changing the data runs through the class itself.</div></div>
+  <div class="row"><div class="k">What breaks without it</div><div class="v">In procedural code the data and the functions stay apart, so <b>anyone, from anywhere, can change anything</b>. One balance variable gets updated from fifteen places, and remembering the validation at every one of them becomes the developer's job to hold in their head. As the code grows, "how did this value get wrong here?" becomes the most common question and the hardest one to answer.</div></div>
+  <div class="row"><div class="k">When to use it</div><div class="v">In almost every business application — but remember that OOP is <b>not the answer to every problem</b>. For a small script, a data transformation pipeline, or pure calculation, plain functions are better. OOP shines where there is <b>state, there are rules, and those things change over time</b>.</div></div>
+</div>
+
+
+  <h4>1. The problem before OOP</h4>
+  <p>Suppose you're writing a banking program without objects. You'd keep data in separate variables:</p>
+  <div class="ascii">String name1   = "Rahul";
+double balance1 = 5000;
+String name2   = "Anita";
+double balance2 = 8000;</div>
+  <p>Now imagine 1,000 customers — that's 2,000 variables. But the real problem is this:</p>
+  <div class="ascii">withdraw(balance1, 500);   // whose account is this?
+withdraw(balance2, 500);   // there is NO connection between
+                           // the name and the balance</div>
+  <div class="key"><b>The data and the work that belongs to it are lying apart.</b> The compiler has no idea that <code>name1</code> and <code>balance1</code> belong to the same person. You could accidentally use Rahul's name with Anita's balance — and the program would run perfectly happily.</div>
+
+  <h4>2. What an object actually is</h4>
+  <p>An object ties two things together in one place:</p>
+  <div class="ascii">OBJECT = DATA  +  THE WORK THAT HAPPENS TO THAT DATA
+
+   ┌────────────────────────┐
+   │  BankAccount           │
+   ├────────────────────────┤
+   │  name    = "Rahul"     │  ← data (fields)
+   │  balance = 5000        │
+   ├────────────────────────┤
+   │  deposit()             │  ← behaviour (methods)
+   │  withdraw()            │
+   │  getBalance()          │
+   └────────────────────────┘</div>
+  <p>Now the balance isn't floating on its own — it is <b>Rahul's account's</b> balance, and the methods that change it live inside the same box.</p>
+
+  <h4>3. Class vs Object — the one thing everybody confuses</h4>
+  <div class="ascii">CLASS   = the blueprint
+          "this is what a bank account looks like"
+          It holds no data. It only describes the shape.
+
+OBJECT  = the actual thing built from that blueprint
+          "Rahul's account, with 5000 in it"
+          It holds the real data.</div>
+  <div class="ascii">One blueprint          →  class BankAccount
+Many houses from it    →  new BankAccount(...)
+                          new BankAccount(...)
+                          new BankAccount(...)</div>
+  <p>In code:</p>
+  <div class="ascii">// CLASS — written once
+class BankAccount {
+    String name;
+    double balance;
+}
+
+// OBJECTS — make as many as you like
+BankAccount a = new BankAccount();   // Rahul's
+BankAccount b = new BankAccount();   // Anita's
+BankAccount c = new BankAccount();   // Kabir's</div>
+  <div class="key">In one line: <b>a class is a type, an object is a value of that type.</b> Just as <code>int</code> is a type and <code>5</code> is a value.</div>
+
+  <h4>4. The four pillars — one line each</h4>
+  <p>All of OOP stands on four ideas. The later chapters open each one up:</p>
+  <div class="ascii">ENCAPSULATION   hide the data, keep exactly one
+                way in to reach it
+                → "nobody changes the balance directly"
+
+INHERITANCE     one class reuses another's code
+                → "a SavingsAccount IS a
+                   BankAccount"
+
+POLYMORPHISM    one call, different behaviour
+                → "every account pays interest
+                   in its own way"
+
+ABSTRACTION     show WHAT the work does,
+                hide HOW it does it
+                → "call withdraw(), don't ask
+                   what happens inside"</div>
+
+  <h4>5. In one line</h4>
+  <div class="key">OOP exists because keeping data apart from the work done on that data creates mistakes — an object ties the two together in one place, and a class is the blueprint for that tie.</div>
+
+  <h3 class="t">Questions &amp; Answers</h3>
+  <details class="qa"><summary>What is the exact difference between a class and an object?</summary><div class="ans">A class is a blueprint — it says what data a thing of this type will hold and what work it can do, but it holds no data itself. An object is the real thing built from that blueprint, with actual values in it. You can create as many objects as you like from one class, and each object has its own separate data. Technically the class exists at compile time, while the object is created in memory at run time.</div></details>
+  <details class="qa"><summary>What was the problem before OOP?</summary><div class="ans">The data and the functions that worked on that data lived apart, so the compiler had no idea which piece of data belonged with which. Mixing up one customer's name with another's balance was entirely possible by accident, and the program would run without a single error. As the program grew, those mistakes became harder and harder to find. An object solves this because the data and its methods are tied together in one place.</div></details>
+  <details class="qa"><summary>Is there a simple way to remember the four pillars?</summary><div class="ans">Encapsulation means hide the data and keep one controlled way in to reach it. Inheritance means one class reuses another's code instead of writing it again. Polymorphism means one method call behaves differently on different objects. Abstraction means the outside sees only what the work does, while the method stays hidden. An easy way to remember them is that the first is about data, the second about reuse, the third about behaviour, and the fourth about the interface.</div></details>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"Explain OOP to someone non-technical."</summary><div class="ans">I would use a blueprint. The plan of a house says how many rooms it has and where the door goes, but the plan itself is not a house — many houses can be built from it, and different people live in each one. The class is the plan, the object is the real house. Then I would add that an object doesn't just hold data, it also holds the work that happens to that data — the way a bank account holds its balance along with deposit and withdraw, so that nobody outside can change the balance the wrong way.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-why"><label for="c-o-why">1.1 · Why OOP Exists — done</label></div>
+  <div class="part" id="o-class"><span class="pn">Part 2 of 4</span><h3>Writing Your First Class</h3><p>Fields, methods, and keeping them in the right shape.</p></div>
+<div class="def">
+  <div class="lbl">Definition</div>
+  <p class="big">A <b>class</b> is a blueprint that says what <b>data</b> an object of this kind will hold and what <b>work</b> is allowed on that data. An <b>object</b> is one real thing built from that blueprint — with its own data and its own identity. The class is written once; a thousand objects can come from it.</p>
+  <div class="row"><div class="k">In plain words</div><div class="v">A class is the <b>plan of a house</b> — drawn once on paper, nobody lives in it. An object is the <b>real house</b> built from that plan — a hundred houses can be built, each with different people and different furniture. Changing the plan doesn't change the houses already built, but the next house follows the new plan.</div></div>
+  <div class="row"><div class="k">What problem it solves</div><div class="v">It <b>ties the data and the work on that data together</b>. That buys two things: all the information about one thing stays in one place instead of scattered, and the rules for changing it can be written inside the same class, so nobody from outside can put a bad value in.</div></div>
+  <div class="row"><div class="k">What breaks without it</div><div class="v">Without a class you end up with parallel arrays or loose variables — one array of IDs, one of names, one of balances. The compiler has no idea that <code>ids[3]</code> and <code>balances[3]</code> belong to the same person, so keeping them in step becomes entirely the developer's job. Get one index wrong in one place and the data is corrupt, and that bug keeps running quietly.</div></div>
+  <div class="row"><div class="k">When to use it</div><div class="v">Everywhere. But the real skill is deciding <b>which classes to create</b> — mark the <b>nouns</b> in the requirement (order, customer, payment, ticket) and give each one a <b>clear job</b>. If a class is ending up named <code>Manager</code>, <code>Helper</code> or <code>Utils</code>, that is usually a signal that its job isn't clear.</div></div>
+</div>
+
+
+  <h4>1. The running example — BankAccount</h4>
+  <p>This example runs through the whole course, growing a little in each chapter.</p>
+  <div class="ascii">public class BankAccount {
+
+    // FIELDS — each object's own data
+    String accountNumber;
+    String holderName;
+    double balance;
+
+    // METHOD — the work done on that data
+    void deposit(double amount) {
+        balance = balance + amount;
+    }
+
+    void withdraw(double amount) {
+        balance = balance - amount;
+    }
+}</div>
+  <p>Using it:</p>
+  <div class="ascii">BankAccount acc = new BankAccount();
+acc.holderName = "Rahul";
+acc.balance    = 5000;
+
+acc.deposit(2000);      // balance is now 7000
+acc.withdraw(1000);     // balance is now 6000
+
+System.out.println(acc.balance);   // 6000.0</div>
+
+  <h4>2. There are already two bad bugs here</h4>
+  <p>This code runs, but it has two serious problems that later chapters will fix:</p>
+  <div class="ascii">BUG 1 — anyone can change the balance directly
+
+  acc.balance = 1000000;    // ✅ compiles fine
+  acc.balance = -5000;      // ✅ so does this
+                            // how can a bank account
+                            // go negative?
+
+BUG 2 — withdraw runs with no check at all
+
+  acc.balance = 100;
+  acc.withdraw(500);        // balance is now -400</div>
+  <div class="warnbox">This is the <b>encapsulation</b> problem — Chapter 2 fixes exactly this. For now just be aware of it: <b>a field left public is a field you have no control over.</b></div>
+
+  <h4>3. Constructor — fill the data while the object is being built</h4>
+  <p>In the code above the object is created empty and then we fill the fields in. In between, the object is half-built:</p>
+  <div class="ascii">BankAccount acc = new BankAccount();
+// ← on this line acc's name is null and balance is 0
+//   what if somebody uses it right here?
+acc.holderName = "Rahul";</div>
+  <p>A constructor closes that gap — the object can only be created if the required data is supplied:</p>
+  <div class="ascii">public class BankAccount {
+    String accountNumber;
+    String holderName;
+    double balance;
+
+    // CONSTRUCTOR — same name as the class,
+    // and no return type at all
+    BankAccount(String accountNumber, String holderName, double openingBalance) {
+        this.accountNumber = accountNumber;
+        this.holderName    = holderName;
+        this.balance       = openingBalance;
+    }
+}</div>
+  <div class="ascii">// now the object is fully filled the moment it exists
+BankAccount acc = new BankAccount("AC100", "Rahul", 5000);</div>
+
+  <h4>4. The <code>this</code> keyword — why it's needed</h4>
+  <p>In the constructor above, the parameter and the field have the same name. How is the compiler supposed to tell them apart?</p>
+  <div class="ascii">BankAccount(String holderName) {
+    holderName = holderName;     // ❌ both sides are the parameter
+                                 //    the field gets nothing
+}</div>
+  <div class="ascii">BankAccount(String holderName) {
+    this.holderName = holderName;  // ✅
+    //  ↑ the object's field    ↑ the parameter
+}</div>
+  <div class="key"><code>this</code> means <b>"this particular object, the one the method is running on right now"</b>. When the names don't clash, writing <code>this</code> is optional — when they do, it's required.</div>
+
+  <h4>5. Constructor overloading — more than one way in</h4>
+  <p>Sometimes an opening balance is given, sometimes it isn't. Support both:</p>
+  <div class="ascii">BankAccount(String accNo, String name, double openingBalance) {
+    this.accountNumber = accNo;
+    this.holderName    = name;
+    this.balance       = openingBalance;
+}
+
+// open an account with a zero balance
+BankAccount(String accNo, String name) {
+    this(accNo, name, 0);     // call the other constructor
+}</div>
+  <div class="ascii">this(...)  →  another constructor of the SAME class
+              and it must be the FIRST line
+              of the constructor
+
+The gain: the balance = 0 logic lives in exactly
+          one place, not copied into two</div>
+
+  <h4>6. The default-constructor trap</h4>
+  <div class="ascii">class A { }                 // no constructor written
+A a = new A();              // ✅ works
+                            // Java quietly creates an
+                            // empty constructor for you
+
+class B {
+    B(String x) { }         // one constructor written
+}
+B b = new B();              // ❌ COMPILE ERROR</div>
+  <div class="warnbox"><b>The moment you write even one constructor, Java stops giving you the free default one.</b> This usually bites when you add a new constructor to an old class and every <code>new X()</code> elsewhere suddenly stops compiling.</div>
+
+  <h4>7. Memory — where the object actually lives</h4>
+  <div class="ascii">BankAccount acc = new BankAccount("AC100", "Rahul", 5000);
+
+  STACK                          HEAP
+  ┌──────────────┐              ┌──────────────────────┐
+  │ acc  ────────┼─────────────→│ accountNumber "AC100"│
+  │ (reference)  │              │ holderName    "Rahul"│
+  └──────────────┘              │ balance       5000.0 │
+                                └──────────────────────┘
+
+acc is NOT the object itself.
+acc is a reference pointing at an
+object sitting in the heap.</div>
+  <p>Which is why this happens:</p>
+  <div class="ascii">BankAccount a = new BankAccount("AC1", "Rahul", 5000);
+BankAccount b = a;            // the object was NOT copied
+                              // only the reference was
+
+b.deposit(1000);
+System.out.println(a.balance);   // 6000 — a changed too!
+
+   a ──┐
+       ├──→ one single object
+   b ──┘</div>
+  <div class="key">If you're coming from C++: in Java every object is a reference, not a value. <code>BankAccount a = b;</code> behaves like C++'s <code>BankAccount* a = b;</code>, not like <code>BankAccount a = b;</code> (a copy). Java never runs a copy constructor on its own.</div>
+
+  <h4>8. In one line</h4>
+  <div class="key">A class keeps fields and methods in one place, a constructor guarantees an object is never half-built, <code>this</code> says which object is being talked about — and a variable is not the object, it is a reference to an object sitting in the heap.</div>
+
+  <h3 class="t">Questions &amp; Answers</h3>
+  <details class="qa"><summary>Why do we need a constructor when fields can be set afterwards?</summary><div class="ans">You can set them afterwards, but then there is a window between the object being created and being fully filled, and in that window the object is incomplete — name null, balance zero. If anything uses it in that window you get wrong behaviour, and if anyone forgets to set a field the bug surfaces much later. A constructor guarantees that whatever data the object genuinely needs is present at the moment it is created, which means a half-built object never exists at all.</div></details>
+  <details class="qa"><summary>When is <code>this</code> required and when is it optional?</summary><div class="ans">It is required when a method or constructor parameter has the same name as a field, because without it Java always picks the nearer parameter and the field gets nothing. It is optional when the names differ, because the compiler can work it out. There is also a second use — <code>this(...)</code> calls another constructor of the same class, so that shared setup logic isn't copied into two places.</div></details>
+  <details class="qa"><summary>Why does <code>new X()</code> break after I write one constructor?</summary><div class="ans">Java only gives you the free empty constructor when you have not written a single constructor yourself. The moment you write any constructor, Java assumes you are now deciding how objects get built and stops supplying its own. So adding a new parameterised constructor to an old class makes all the existing <code>new X()</code> calls stop compiling. The fix is simple — write the empty constructor yourself too, if you genuinely want it.</div></details>
+  <details class="qa"><summary>Does <code>b = a</code> copy the object?</summary><div class="ans">No, the object is not copied — only the reference is. Both variables start pointing at the same object in the heap, so a change made through one shows up through the other. This surprises people coming from C++ most of all, because there assignment makes a copy. In Java, if you genuinely want a separate copy you have to create a new object and copy the fields across, or write a copy constructor.</div></details>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"What is the difference between a constructor and a method?"</summary><div class="ans">A constructor has the same name as the class and no return type at all, while a method has its own name and a return type. A constructor runs only when an object is created with <code>new</code> and you cannot call it yourself, whereas a method can be called as many times as you like once the object exists. In terms of purpose, a constructor's job is to bring the object into a valid state, and a method's job is to do something with that state. One more practical difference — if you write no constructor Java supplies a default one, and nothing like that happens with methods.</div></details>
+  <details class="qa"><summary>"Is Java pass by value or pass by reference?"</summary><div class="ans">Java is always pass by value, but for reference types the value being passed is itself a reference — which is where the confusion comes from. So if you change the fields of an object inside a method, the change is visible outside, because both sides point at the same object. But if you assign a brand new object to the parameter inside the method, the caller's variable is unaffected, because only the local copy changed. That second test is exactly what disproves the "pass by reference" claim.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-class"><label for="c-o-class">1.2 · Writing Your First Class — done</label></div>
+</section>
+
+<!-- ============ CHAPTER 2 ============ -->
+<section id="ch2">
+  <span class="tag">Chapter 2</span>
+  <h2>Encapsulation</h2>
+  <p>The two bugs from Chapter 1 get fixed here.</p>
+  <div class="part" id="o-encap"><span class="pn">Part 1 of 2</span><h3>Hiding Data, On Purpose</h3><p>Hiding data isn't a restriction — it's control.</p></div>
+<div class="def">
+  <div class="lbl">Definition</div>
+  <p class="big"><b>Encapsulation</b> means keeping an object's data <b>private</b> and offering only <b>meaningful operations</b> that check their own rules before changing it. The outside world doesn't say "set the balance to 100" — it says "withdraw 400", and the object itself decides whether that is allowed.</p>
+  <div class="row"><div class="k">In plain words</div><div class="v">Think of an <b>ATM</b>. There is money inside, but you can't open the machine and take it. You can only say "withdraw 500", and the machine checks whether the balance is there, whether the limit has been crossed, whether the card is valid. The money is safe inside, and there is <b>exactly one rule-checked route</b> to getting it out.</div></div>
+  <div class="row"><div class="k">What problem it solves</div><div class="v">It <b>enforces business rules in one place so they cannot be bypassed</b>. "A balance can never go negative" and "every change is recorded as a transaction" are written inside the class, so whether it's the mobile app, the admin tool, or some script running at night — the rule holds. The second big gain is that you can change the internals later without breaking the rest of the code.</div></div>
+  <div class="row"><div class="k">What breaks without it</div><div class="v">If a field is public it can be changed from anywhere in the codebase, and the rules live only in each developer's head — and heads forget. Miss the validation in one place and the balance goes negative; forget to log a transaction in another and the balance and the history stop agreeing. And when you need to change how the balance is stored, you have to change code in twelve places.</div></div>
+  <div class="row"><div class="k">When to use it</div><div class="v">In every class. Just ask two questions — <b>what state does this class own</b>, and <b>what are the legal ways to change that state</b>. The answers become your private fields and your public methods. And remember: generating a getter and setter for every field is <b>not</b> encapsulation — it's a public field with a longer name.</div></div>
+</div>
+
+
+  <h4>1. Remember the earlier bug?</h4>
+  <div class="ascii">class BankAccount {
+    double balance;        // public
+}
+
+acc.balance = -5000;       // ✅ compiles fine
+                           // a bank account in the negative?</div>
+  <p>The problem isn't that somebody did something wrong on purpose. The problem is that <b>the class allowed it.</b> The rule "a balance can never go negative" is written down nowhere at all.</p>
+  <div class="key">What encapsulation really means: <b>the class enforces the rules of its own data</b>, instead of hoping the caller will remember them.</div>
+
+  <h4>2. The fix — private + methods</h4>
+  <div class="ascii">public class BankAccount {
+
+    private String accountNumber;
+    private String holderName;
+    private double balance;        // ← now untouchable from outside
+
+    public BankAccount(String accNo, String name, double opening) {
+        if (opening &lt; 0) {
+            throw new IllegalArgumentException("Opening balance cannot be negative");
+        }
+        this.accountNumber = accNo;
+        this.holderName    = name;
+        this.balance       = opening;
+    }
+
+    public void deposit(double amount) {
+        if (amount &lt;= 0) {
+            throw new IllegalArgumentException("Deposit must be positive");
+        }
+        balance += amount;
+    }
+
+    public void withdraw(double amount) {
+        if (amount &lt;= 0) {
+            throw new IllegalArgumentException("Withdrawal must be positive");
+        }
+        if (amount &gt; balance) {
+            throw new IllegalStateException("Insufficient funds");
+        }
+        balance -= amount;
+    }
+
+    public double getBalance() {
+        return balance;            // you can read it
+    }                              // you cannot write it
+}</div>
+  <p>Now try the same mistake:</p>
+  <div class="ascii">acc.balance = -5000;        // ❌ COMPILE ERROR
+                            //    balance has private access
+
+acc.withdraw(999999);       // ❌ RUNTIME EXCEPTION
+                            //    Insufficient funds</div>
+  <div class="key">Look at the difference: before, bad data <b>got saved quietly</b>. Now it either doesn't compile, or you get a clear exception. <b>The bug has nowhere left to hide.</b></div>
+
+  <h4>3. Access modifiers — all four, and when each actually applies</h4>
+  <div class="ascii">private     only inside this class
+            → make this your default
+
+(nothing)   inside the same package
+            "package-private" — you write no keyword
+            → sharing within one module
+
+protected   same package + subclasses
+            → only when a subclass
+              genuinely needs it
+
+public      from anywhere
+            → only what you truly mean
+              to expose</div>
+  <div class="ascii">Simple rule:
+
+  Fields       →  private, always
+  Methods      →  as narrow as you can manage
+  Constructor  →  public (or private, for a factory)
+
+Argue the other way round: "does this NEED
+to be exposed?" If not → private.</div>
+
+  <h4>4. The getter/setter trap</h4>
+  <p>People think encapsulation means generating a getter and setter for every field. It doesn't:</p>
+  <div class="ascii">private double balance;
+
+public double getBalance()           { return balance; }
+public void setBalance(double b)     { this.balance = b; }   // ❌</div>
+  <div class="ascii">acc.setBalance(-5000);   // ✅ worked
+
+You made the field private and then opened
+a public route to changing it anyway.
+That is the same public field, with a longer name.</div>
+  <div class="warnbox"><b>Write a setter only when the thing genuinely should be set from outside.</b> A balance isn't set from outside — it changes through deposit and withdraw. So <code>setBalance</code> should not exist at all.</div>
+  <div class="ascii">❌ setBalance(double)        → put in any value you like
+✅ deposit(double)          → goes up, under rules
+✅ withdraw(double)         → goes down, under rules
+
+The method name should describe the BUSINESS
+action, not the field.</div>
+
+  <h4>5. The thing people forget — mutable fields leak out</h4>
+  <div class="ascii">public class BankAccount {
+    private List&lt;String&gt; transactions = new ArrayList&lt;&gt;();
+
+    public List&lt;String&gt; getTransactions() {
+        return transactions;         // ❌ handed out the real list
+    }
+}</div>
+  <div class="ascii">List&lt;String&gt; t = acc.getTransactions();
+t.clear();                  // ✅ worked
+                            // the account's whole history is gone
+
+the field was private, and it still got changed
+from outside — because the REFERENCE escaped.</div>
+  <p>The fix — hand out a copy, not the original:</p>
+  <div class="ascii">public List&lt;String&gt; getTransactions() {
+    return new ArrayList&lt;&gt;(transactions);         // a copy
+    // or: return Collections.unmodifiableList(transactions);
+}</div>
+  <div class="key">This is called a <b>defensive copy</b>. <b><code>private</code> hides the field, not the object sitting inside that field.</b> This point lands very well in an interview.</div>
+
+  <h4>6. How it differs from C++</h4>
+  <div class="ascii">C++                          Java
+
+class A {                    class A {
+  private:                     private int x;
+    int x;                     private int y;
+    int y;                     public void f() { }
+  public:                    }
+    void f();
+};                           Every member needs its own
+                             modifier written out
+It works in sections         (no C++-style blocks)
+
+friend class B;              Java has no friend at all
+                             → package-private is the
+                               closest equivalent</div>
+
+  <h4>7. In one line</h4>
+  <div class="key">Encapsulation isn't hiding data, it's <b>enforcing that data's rules inside the class</b> — keep fields private, add a setter only when you truly need one, name methods after the business action, and hand out a copy of any mutable field, or being private bought you nothing.</div>
+
+  <h3 class="t">Questions &amp; Answers</h3>
+  <details class="qa"><summary>Is it right to create a getter and setter for every field?</summary><div class="ans">No, and this is the most common mistake. If you give every private field a public setter, you have technically made the field private while leaving a public route to changing it wide open — it is a public field in all but name. The better question is whether this thing should be set from outside at all. A balance should not be set from outside, it should change through deposit and withdraw, so setBalance should not exist. The method name should describe the business action, not the field.</div></details>
+  <details class="qa"><summary>How can a private field's data still be changed from outside?</summary><div class="ans">When the field holds a mutable object — a List or a Date, say — and the getter returns that object's reference directly. Private hides the field, not the object sitting inside it. The caller can use that reference to clear the list or add to it, and your class will never know. The fix is a defensive copy — either return a new list, or return an unmodifiable wrapper, so the internal list stays safe.</div></details>
+  <details class="qa"><summary>What do you actually gain from encapsulation?</summary><div class="ans">The biggest gain is that the class's rules are written in one place and cannot be bypassed. If a balance can never go negative, that rule is enforced inside the class, so whether someone writes a mobile app, an admin panel or a nightly script — the rule holds. The second gain is that you can change the internals later without breaking the rest of the code, because callers depend only on the methods. The third is that bugs get easier to find, because the places that can change a field are few and countable.</div></details>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"What is the difference between encapsulation and abstraction?"</summary><div class="ans">Encapsulation is tying data and its rules together and blocking direct access from outside — it happens at the implementation level, through private fields and controlled methods. Abstraction is deciding what the outside world sees and what stays hidden — it happens at the design level, through an interface or abstract class. In one line, encapsulation answers "how do I hide it" and abstraction answers "what do I show". They work together but neither replaces the other.</div></details>
+  <details class="qa"><summary>"Design a class that can never be in an invalid state."</summary><div class="ans">I'd do three things. First, make every field private and final wherever possible, so it can't change after construction. Second, do all the validation in the constructor and throw on invalid data, so a half-built or wrong object can never exist. Third, offer no setter that could make the object invalid — the mutating methods would be business operations that check their own rules, like a withdraw that refuses to take more than the balance. And if any field is mutable, I'd make a defensive copy in both the constructor and the getter, otherwise someone can grab the reference from outside and change it.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-encap"><label for="c-o-encap">2.1 · Encapsulation — done</label></div>
+</section>
+
+<!-- ============ CHAPTER 3 ============ -->
+<section id="ch3">
+  <span class="tag">Chapter 3</span>
+  <h2>Inheritance</h2>
+  <p>Code reuse — and the place where people go wrong most often.</p>
+  <div class="part" id="o-inherit"><span class="pn">Part 1 of 2</span><h3>extends, super, and IS-A</h3><p>When inheritance is right, and when it isn't.</p></div>
+<div class="def">
+  <div class="lbl">Definition</div>
+  <p class="big"><b>Inheritance</b> means one class <b>inherits</b> another class's data and behaviour, and then adds to it or changes parts of it. It is the right choice when the child really is a <b>specialized version</b> of the parent — when saying "<b>an X is a kind of Y</b>" sounds natural.</p>
+  <div class="row"><div class="k">In plain words</div><div class="v">Imagine a basic "Vehicle" design — make, model, start, stop. Now <b>ElectricCar</b> picks up that design and adds a battery and charging. It doesn't need to write start and stop again; it got them from the parent. That is the <b>IS-A</b> relationship: an electric car simply is a kind of vehicle.</div></div>
+  <div class="row"><div class="k">What problem it solves</div><div class="v">It lets you <b>write the common code once</b>. If three notification types share the recipient, the timestamp and the header formatting, that goes in the parent once — change the header in one place and all three are fixed. It also <b>lays the foundation for polymorphism</b>, because all three can now sit in one <code>List&lt;Notification&gt;</code> and be handled by a single loop.</div></div>
+  <div class="row"><div class="k">What breaks without it</div><div class="v">The same code gets copy-pasted into three places. Change the header format and you have to change three places, and if you miss one, the SMS header drifts away from the other two — a bug that shows up months later. Every new channel copies that code a fourth time, and slowly the three copies grow apart from each other.</div></div>
+  <div class="row"><div class="k">When to use it</div><div class="v">When <b>all three conditions</b> hold: the IS-A relationship is genuine, the parent has <b>both shared state and shared code</b>, and the child <b>breaks none of the parent's promises</b>. Extending purely to reuse code — like <code>OrderService extends EmailSender</code> — is the most common mistake; that case wants <b>composition</b>.</div></div>
+</div>
+
+
+  <h4>1. The problem</h4>
+  <p>A bank has two kinds of account. Deposit and withdraw are identical in both; only savings earns interest:</p>
+  <div class="ascii">class SavingsAccount {
+    private double balance;
+    void deposit(double a)  { ... }      // same code
+    void withdraw(double a) { ... }      // same code
+    void addInterest()      { ... }      // only here
+}
+
+class CurrentAccount {
+    private double balance;
+    void deposit(double a)  { ... }      // SAME code, copy-pasted
+    void withdraw(double a) { ... }      // SAME code, copy-pasted
+}</div>
+  <div class="ascii">Now there's a bug in withdraw.
+You have to fix it in two places.
+A third account type arrives? Three places.
+
+This is duplication — and duplication
+means you will fix one place and
+forget the other.</div>
+
+  <h4>2. The fix — move the shared part up</h4>
+  <div class="ascii">            BankAccount          ← parent / superclass
+            (deposit, withdraw)
+                  │
+        ┌─────────┴─────────┐
+        ↓                   ↓
+  SavingsAccount      CurrentAccount   ← children / subclasses
+  (+ addInterest)     (+ overdraft)</div>
+  <div class="ascii">class BankAccount {
+    protected double balance;             // the subclass needs it
+
+    public void deposit(double amount)  { balance += amount; }
+    public void withdraw(double amount) { balance -= amount; }
+}
+
+class SavingsAccount extends BankAccount {
+    private double interestRate;
+
+    public void addInterest() {
+        balance += balance * interestRate;   // the parent's field
+    }
+}</div>
+  <div class="ascii">SavingsAccount s = new SavingsAccount();
+s.deposit(5000);        // ✅ inherited, never written here
+s.addInterest();        // ✅ its own</div>
+
+  <h4>3. <code>super</code> — calling the parent</h4>
+  <p>Understanding the constructor chain matters; it gets asked in interviews:</p>
+  <div class="ascii">class BankAccount {
+    protected double balance;
+
+    BankAccount(double opening) {
+        this.balance = opening;
+        System.out.println("BankAccount constructor");
+    }
+}
+
+class SavingsAccount extends BankAccount {
+    private double rate;
+
+    SavingsAccount(double opening, double rate) {
+        super(opening);          // ← parent constructor, FIRST line
+        this.rate = rate;
+        System.out.println("SavingsAccount constructor");
+    }
+}</div>
+  <div class="ascii">new SavingsAccount(5000, 0.04);
+
+Output:
+  BankAccount constructor        ← parent first
+  SavingsAccount constructor     ← then the child
+
+Always top down. The child is only built
+once the parent is fully built.</div>
+  <div class="warnbox">If you don't write <code>super(...)</code>, Java inserts <code>super()</code> for you — meaning <b>the parent's no-arg constructor</b>. If the parent has no no-arg constructor, you get a <b>compile error</b>. This is the same default-constructor trap from Chapter 1.</div>
+  <p><code>super</code> works on methods too:</p>
+  <div class="ascii">class SavingsAccount extends BankAccount {
+    @Override
+    public void withdraw(double amount) {
+        if (balance - amount &lt; 1000) {
+            throw new IllegalStateException("Minimum balance 1000 required");
+        }
+        super.withdraw(amount);     // let the parent do its work
+    }
+}</div>
+
+  <h4>4. The IS-A test — when inheritance is right</h4>
+  <div class="key">Use inheritance only when <b>"child IS-A parent"</b> is true — everywhere, always, with no "but".</div>
+  <div class="ascii">✅ SavingsAccount IS-A BankAccount      → true
+✅ Dog IS-A Animal                      → true
+✅ Circle IS-A Shape                    → true
+
+❌ Car IS-A Engine                      → false
+   Car HAS-A Engine                     → this is true
+
+❌ Stack IS-A ArrayList                 → false
+   (you can remove an element from the
+    middle of an ArrayList, but not of a
+    Stack — so a Stack is not a full ArrayList)</div>
+
+  <h4>5. The mistake people make most often</h4>
+  <p>Using inheritance purely to reuse code, when the relationship isn't IS-A:</p>
+  <div class="ascii">// "I want the list methods"
+class Stack extends ArrayList&lt;String&gt; {
+    void push(String s) { add(s); }
+    String pop()        { return remove(size() - 1); }
+}</div>
+  <div class="ascii">Stack st = new Stack();
+st.push("a");
+st.push("b");
+
+st.remove(0);       // ✅ inherited from ArrayList
+                    // removed an element from the middle
+                    // this is no longer a stack at all</div>
+  <div class="warnbox"><b>Inheritance hands you the parent's ENTIRE public API — the parts you wanted and the parts you didn't.</b> And you cannot take any of it back.</div>
+  <p>The fix — composition:</p>
+  <div class="ascii">class Stack {
+    private ArrayList&lt;String&gt; items = new ArrayList&lt;&gt;();   // HAS-A
+
+    void push(String s) { items.add(s); }
+    String pop()        { return items.remove(items.size() - 1); }
+}
+
+// st.remove(0)  →  ❌ compile error, no such method exists
+// YOU decide what gets exposed</div>
+
+  <h4>6. Composition over inheritance</h4>
+  <div class="ascii">INHERITANCE          "X IS-A Y"
+                     fixed at compile time
+                     you get everything the parent has
+                     parent changes → every child feels it
+
+COMPOSITION          "X HAS-A Y"
+                     can be swapped at run time
+                     only what you choose is exposed
+                     change the inside, outside unaffected</div>
+  <div class="ascii">Practical rule:
+
+  Keep composition as the default.
+  Use inheritance only when:
+     1. IS-A is genuinely true, and
+     2. you control the parent too, and
+     3. the parent was designed for
+        inheritance (documented or abstract)</div>
+  <div class="key">Java's own library is stuck with this — <code>Stack extends Vector</code> and <code>Properties extends Hashtable</code> are both considered mistakes today, and backward compatibility means they can never be fixed.</div>
+
+  <h4>7. Why Java has no multiple inheritance</h4>
+  <div class="ascii">        A
+       ↙ ↘
+      B   C        both override A's method
+       ↘ ↙
+        D          D.method() → B's version or C's?
+
+This is called the "diamond problem".
+C++ allows it (and you handle it with
+virtual inheritance).
+Java simply closed it off for classes.</div>
+  <div class="ascii">class D extends B, C { }     // ❌ not allowed in Java
+
+But interfaces give you multiple inheritance:
+class D implements B, C { }   // ✅
+(because an interface holds no data —
+ detail in Chapter 5)</div>
+
+  <h4>8. In one line</h4>
+  <div class="key">Inheritance removes duplication by moving shared code up, constructors always run parent-to-child, and <code>super</code> calls the parent's version — but use it only when IS-A is genuinely true, or you inherit the parent's entire API including the parts you never wanted.</div>
+
+  <h3 class="t">Questions &amp; Answers</h3>
+  <details class="qa"><summary>What order do constructors run in with inheritance?</summary><div class="ans">Always parent first, then child. When you create a child object, the child's constructor calls the parent's constructor before anything else — whether you wrote <code>super(...)</code> or not, because if you don't write it Java inserts <code>super()</code> itself. The logic is simple: the child uses the parent's fields, so the parent's part must be fully built before the child's code runs. That is also why <code>super(...)</code> has to be the first line of the constructor.</div></details>
+  <details class="qa"><summary>What happens if the parent has no no-arg constructor?</summary><div class="ans">Every constructor in the child has to write <code>super(...)</code> explicitly with the right arguments, or you get a compile error. The reason is that when you don't write <code>super</code>, Java inserts <code>super()</code> automatically, and if the parent has no no-arg constructor that call matches nothing. This situation arises as soon as the parent has any parameterised constructor, because at that point Java stops supplying the default one.</div></details>
+  <details class="qa"><summary>Why is composition considered better than inheritance?</summary><div class="ans">Because inheritance hands you the parent's entire public API and you cannot take any of it back — methods that are wrong for your child stay visible anyway, the way extending ArrayList to build a Stack also exposes a method for removing from the middle. With composition you hold the object inside and expose only the methods that make sense. Composition can also be swapped at run time and you don't break when the parent changes, whereas inheritance is fixed at compile time and every parent change flows down to all the children.</div></details>
+  <details class="qa"><summary>Why doesn't Java support multiple inheritance?</summary><div class="ans">Because of the diamond problem. If one class inherits from two parents and both wrote the same method differently, the compiler cannot tell which one to run, and if both hold the same field there is also the question of two copies of it. C++ offers a mechanism like virtual inheritance for this, which adds a lot of complexity. Java decided to close multiple inheritance off for classes, but allows it through interfaces, because an interface holds no state — only a contract — so the risk of ambiguity is far smaller.</div></details>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"Would you choose inheritance or composition?"</summary><div class="ans">I'd default to composition and make inheritance justify itself. The test is whether the child can stand in for the parent everywhere with no "but" — if yes, IS-A is true and inheritance is fine; if not, it's HAS-A and composition is right. I'd also check whether I control the parent, because extending somebody else's class means being tied to every future change they make. The classic example is Stack — extending ArrayList also brings in a method for removing from the middle, which destroys the whole idea of a stack, whereas with composition you decide what gets exposed.</div></details>
+  <details class="qa"><summary>"Is it okay to have a protected field?"</summary><div class="ans">Usually not, because a protected field means every subclass can change it directly and bypass the parent's validation rules — the encapsulation problem comes straight back, just in a smaller shape. It is better to keep the field private and give subclasses a protected method, so the rules stay with the parent. I'd only use a protected field when there is a solid performance or design reason and both parent and child are under my control, because protected means that field is now part of your API and changing it is a breaking change.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-inherit"><label for="c-o-inherit">3.1 · Inheritance — done</label></div>
+</section>
+
+<!-- ============ CHAPTER 4 ============ -->
+<section id="ch4">
+  <span class="tag">Chapter 4</span>
+  <h2>Polymorphism</h2>
+  <p>The fourth pillar of OOP — and the one that turns inheritance from "code reuse" into design.</p>
+  <div class="part" id="o-override"><span class="pn">Part 1 of 2</span><h3>Method Overriding and Dynamic Dispatch</h3><p>One call, different work — the object decides.</p></div>
+
+  <div class="def">
+    <div class="lbl">Definition</div>
+    <p class="big"><b>Polymorphism</b> means "<b>one name, many forms</b>". In code: you call a method on a variable of the <b>parent type</b>, and what actually runs is the method of <b>whichever object is inside</b>. When a child class rewrites the parent's method in its own way, that is <b>method overriding</b>, and the JVM picking the right method at run time is called <b>dynamic dispatch</b>.</p>
+    <div class="row"><div class="k">In plain words</div><div class="v">Imagine you're a teacher and you tell the class "<b>write your name</b>". Every child hears the same instruction and writes differently — one in Hindi, one in English, one in terrible handwriting. <b>One instruction, different results</b>. You didn't have to give each child a separate instruction. In code, <code>notification.send()</code> is exactly that instruction — Email sends it its way, SMS sends it its way.</div></div>
+    <div class="row"><div class="k">What problem it solves</div><div class="v">It <b>removes long <code>if-else</code> chains</b>. Without polymorphism you have to ask everywhere "<i>is this Email or SMS or Push?</i>" and then run different code. With polymorphism you just say <code>send()</code> and the object already knows what to do. That is why <b>adding a new type becomes nearly free</b> — write a new class, don't touch the old code at all.</div></div>
+    <div class="row"><div class="k">What breaks without it</div><div class="v">Your code fills up with <code>instanceof</code> chains. And the real problem isn't that the chain is <b>long</b> — it's that the chain is <b>not in one place</b>. The same chain appears in <code>send()</code>, in <code>retry()</code>, in <code>formatLog()</code>, in <code>calculateCost()</code>. When you add a new type it is very easy to <b>miss one of those seven places</b>, and that bug <b>doesn't crash</b> — it quietly does the wrong thing.</div></div>
+    <div class="row"><div class="k">When to use it</div><div class="v">Whenever the requirement says "<b>different types of X</b>" or "<b>X can be done by Y or Z</b>" — payment methods, notification channels, shapes, discount rules. And here's a reliable signal: <b>whenever you're about to write an <code>instanceof</code> chain</b>, stop and think — that behaviour should have been <b>a method inside the type</b>.</div></div>
+  </div>
+
+  <h4>1. Without polymorphism</h4>
+  <div class="ascii">class NotificationService {
+
+    void send(Object notification, String message) {
+
+        if (notification instanceof EmailNotification) {
+            EmailNotification e = (EmailNotification) notification;
+            smtpClient.connect(e.getSmtpHost());
+            smtpClient.send(e.getToAddress(), message);
+
+        } else if (notification instanceof SmsNotification) {
+            SmsNotification s = (SmsNotification) notification;
+            gateway.send(s.getPhoneNumber(), message);
+
+        } else if (notification instanceof PushNotification) {
+            PushNotification p = (PushNotification) notification;
+            fcm.push(p.getDeviceToken(), message);
+
+        } else {
+            throw new IllegalArgumentException("unknown type");
+        }
+    }
+}</div>
+  <div class="ascii">NOW ADD SLACK. HOW MANY PLACES CHANGE?
+
+    send()            →  new else-if  ✓ remembered
+    retry()           →  new else-if  ✓ remembered
+    formatForLog()    →  new else-if  ✓ remembered
+    estimateCost()    →  new else-if  ✗ FORGOT 💥
+    isRateLimited()   →  new else-if  ✗ FORGOT 💥
+
+And forgetting throws NO exception — Slack's cost counts as 0
+and rate limiting never applies at all. You find out months
+later, looking at the bill.</div>
+
+  <h4>2. With polymorphism — the whole thing</h4>
+  <div class="ascii">// ── Parent ────────────────────────────────────────────
+abstract class Notification {
+    protected final String recipient;
+
+    protected Notification(String recipient) {
+        this.recipient = recipient;
+    }
+
+    // every child is FORCED to write this its own way
+    abstract void send(String message);
+
+    // this is common to all — written once
+    void logDelivery(String message) {
+        System.out.println("[" + getChannel() + "] -> " + recipient
+                         + " : " + message);
+    }
+
+    abstract String getChannel();
+}
+
+// ── Children ──────────────────────────────────────────
+class EmailNotification extends Notification {
+    private final String smtpHost;
+
+    EmailNotification(String email, String smtpHost) {
+        super(email);
+        this.smtpHost = smtpHost;
+    }
+
+    @Override
+    void send(String message) {
+        System.out.println("sent via SMTP " + smtpHost);
+        logDelivery(message);
+    }
+
+    @Override String getChannel() { return "EMAIL"; }
+}
+
+class SmsNotification extends Notification {
+    SmsNotification(String phone) { super(phone); }
+
+    @Override
+    void send(String message) {
+        String trimmed = message.length() &gt; 160
+                       ? message.substring(0, 160) : message;
+        System.out.println("sent via SMS gateway");
+        logDelivery(trimmed);
+    }
+
+    @Override String getChannel() { return "SMS"; }
+}
+
+class PushNotification extends Notification {
+    PushNotification(String deviceToken) { super(deviceToken); }
+
+    @Override
+    void send(String message) {
+        System.out.println("pushed via FCM");
+        logDelivery(message);
+    }
+
+    @Override String getChannel() { return "PUSH"; }
+}</div>
+  <div class="ascii">// ── Using it ──────────────────────────────────────────
+public class Demo {
+    public static void main(String[] args) {
+
+        List&lt;Notification&gt; all = List.of(
+            new EmailNotification("amit@test.com", "smtp.gmail.com"),
+            new SmsNotification("9876543210"),
+            new PushNotification("dev-token-xyz")
+        );
+
+        for (Notification n : all) {
+            n.send("Your order has shipped");   // ONE call
+        }                                        // THREE behaviours
+    }
+}
+
+OUTPUT:
+    sent via SMTP smtp.gmail.com
+    [EMAIL] -&gt; amit@test.com : Your order has shipped
+    sent via SMS gateway
+    [SMS] -&gt; 9876543210 : Your order has shipped
+    pushed via FCM
+    [PUSH] -&gt; dev-token-xyz : Your order has shipped
+
+NOW ADD SLACK:
+    class SlackNotification extends Notification { ... }
+    That's it. Not one line of the loop changed. ✓</div>
+
+  <div class="vs">
+    <div class="bad">
+      <div class="hd">✗ instanceof chain</div>
+      <div class="ascii">if (n instanceof Email) {...}
+else if (n instanceof Sms) {...}
+else if (n instanceof Push) {...}
+
+New type =
+  find 7 places
+  change 7 places
+  forget 1 place 💥
+
+The logic is OUTSIDE —
+not inside the class</div>
+    </div>
+    <div class="good">
+      <div class="hd">✓ Polymorphism</div>
+      <div class="ascii">for (Notification n : all) {
+    n.send(msg);
+}
+
+New type =
+  write a new class
+  DON'T TOUCH old code
+
+The logic is INSIDE —
+where it belonged</div>
+    </div>
+  </div>
+  <div class="seq">
+    <span class="n ok">n.send() is called</span><span class="ar">→</span>
+    <span class="n ok">JVM: which object is in there?</span><span class="ar">→</span>
+    <span class="n ok">SmsNotification</span><span class="ar">→</span>
+    <span class="n ok">run its send() ✓</span>
+    <span class="cap">Dynamic dispatch — the decision happens at RUN TIME, not compile time</span>
+  </div>
+
+  <h4>3. The rules of overriding</h4>
+  <div class="ascii">class Parent {
+    protected Number calculate(int x) throws IOException { ... }
+}
+
+class Child extends Parent {
+    @Override
+    public Integer calculate(int x) throws FileNotFoundException { ... }
+}
+      ↑        ↑         ↑              ↑
+      │        │         │              └─ NARROWER exception ✓
+      │        │         └─ signature must be EXACTLY the same
+      │        └─ COVARIANT return: Integer is a child of Number ✓
+      └─ you may WIDEN access (protected → public) ✓
+         you may NOT narrow it (protected → private) ✗
+
+WHAT YOU CANNOT DO:
+  ✗ reduce access            protected → private
+  ✗ add a new/broader        IOException → Exception
+    CHECKED exception
+  ✗ override a static method (that is HIDING, not overriding)
+  ✗ override a final method
+  ✗ override a private method (the child can't even see it)
+
+WHY YOU SHOULD ALWAYS WRITE @Override:
+  class Child extends Parent {
+      void calculate(long x) { }      // typed "long" by mistake
+  }
+  ← this became an OVERLOAD, not an override. The compiler stays silent.
+  ← add @Override and you get a compile error immediately ✓
+  So put @Override on every override — always.</div>
+
+  <h4>4. Compile time vs run time — the real game</h4>
+  <div class="ascii">Notification n = new SmsNotification("9876543210");
+          ↑                    ↑
+    REFERENCE type       OBJECT type
+    (compile time)        (run time)
+
+n.send("hi");
+
+COMPILE TIME — the compiler only looks at the REFERENCE type:
+    "Does class Notification have send(String)?"
+    Yes → it compiles ✓
+    (the compiler has no idea an Sms is inside)
+
+RUN TIME — the JVM looks at the OBJECT type:
+    "What is this object's real class? SmsNotification"
+    "Did it override send()? Yes"
+    → run SmsNotification.send() ✓
+
+WHICH IS WHY THIS WILL NOT COMPILE:
+    Notification n = new SmsNotification("98765");
+    n.getSmsSpecificMethod();        // ✗ compile error
+    ← class Notification has no such method,
+      no matter what object is inside
+
+FIELDS WORK THE OTHER WAY ROUND:
+    class Parent { String name = "parent"; }
+    class Child extends Parent { String name = "child"; }
+
+    Parent p = new Child();
+    p.name   → "parent"     ← FIELDS are not overridden!
+    p.getName() → "child"   ← METHODS are
+
+    Fields bind to the reference type, at compile time.
+    Which is one more reason to keep fields private and
+    reach them through methods.</div>
+
+  <h4>5. In one line</h4>
+  <div class="key"><b>Polymorphism</b> = one method call, but what runs is whatever the <b>object overrode</b> — the decision happens at <b>run time</b>. It removes <code>instanceof</code> chains, and its biggest payoff is that <b>adding a new type doesn't mean touching the old code</b>. Remember: <b>methods are overridden, fields are not</b> — fields bind to the reference type at compile time.</div>
+
+  <h3 class="t">Questions &amp; Answers</h3>
+  <details class="qa"><summary>Is writing <code>@Override</code> required?</summary><div class="ans">The compiler doesn't require it, but you should always write it. The reason is that if you get the signature slightly wrong — a long where the parent had an int, say — it becomes a new overloaded method rather than an override, and the compiler says nothing. The code runs, but the parent's old method is what runs and your new code is never called — and that bug is very hard to find because everything looks fine. With @Override the compiler checks that the parent really does have such a method, and gives you a straight compile error when it doesn't. That one small annotation saves hours of debugging.</div></details>
+  <details class="qa"><summary>Can a private method be overridden?</summary><div class="ans">No, because a private method isn't visible to the child class at all. If you write a method with the same name in the child it is a brand new, separate method with no relationship to the parent's. That is also why, when a parent's public method calls its own private method internally, it always runs the parent's version even if the child has one with the same name. The same applies to static methods, but for a slightly different reason — there you get method hiding, and which one runs is decided at compile time from the reference type, not the object type.</div></details>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"What is polymorphism? Give a real example."</summary><div class="ans">Polymorphism means one method call behaves differently on different objects, and the decision about which code runs is made at run time. I'd use a notification system as the example. There is an abstract Notification class with an abstract send method, and Email, SMS and Push each implement it their own way — email goes over SMTP, SMS through a gateway, push through FCM. The calling code just loops over a list of Notification and calls send on each one; it never needs to know which type is inside. The biggest practical payoff shows up when a new channel is added — I write one new class and touch none of the existing code. Without polymorphism I'd be writing instanceof chains everywhere, and those chains wouldn't only be in send, they'd be in retry, in cost calculation and in logging too — and when adding a new type, missing one of them is almost certain, and that bug doesn't crash, it quietly does the wrong thing.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-override"><label for="c-o-override">4.1 · Method Overriding — done</label></div>
+  <div class="part" id="o-overload"><span class="pn">Part 2 of 2</span><h3>Method Overloading</h3><p>Same name, different parameters — and a completely different thing from overriding.</p></div>
+
+  <div class="def">
+    <div class="lbl">Definition</div>
+    <p class="big"><b>Method overloading</b> means several methods with the same name <b>in one class</b>, but with <b>different parameters</b> (count, type, or order). The compiler decides <b>at compile time</b> which one runs, by looking at the arguments — which is why it is called <b>compile-time polymorphism</b> or <b>static binding</b>.</p>
+    <div class="row"><div class="k">In plain words</div><div class="v">Think of "<b>make tea</b>" as one instruction with several forms — "make tea" (default), "make tea without sugar" (one parameter), "make tea without sugar, with ginger" (two parameters). One name, but the work changes with what you asked for. In overriding, <b>who is doing it</b> made the difference; in overloading, <b>what was asked for</b> makes the difference.</div></div>
+    <div class="row"><div class="k">What problem it solves</div><div class="v">It makes an API <b>readable</b>. Without overloading you'd be stuck with ugly names like <code>printString</code>, <code>printInt</code>, <code>printDouble</code>. Java's own <code>System.out.println()</code> is the biggest example — it is overloaded about <b>ten times</b>, which is why you can pass it a String, an int, a char, a boolean or an object and it just works.</div></div>
+    <div class="row"><div class="k">What breaks without it</div><div class="v">You'd have to remember a different name for every parameter combination, and learning the API would get hard. But overloading has a problem of its own: <b>too many overloads cause confusion</b>, especially when the types can convert into each other. Because both <code>remove(int)</code> and <code>remove(Object)</code> exist, <code>list.remove(2)</code> <b>removes index 2</b>, not the value 2 — Java's most famous overloading trap.</div></div>
+    <div class="row"><div class="k">When to use it</div><div class="v">When it is <b>genuinely the same work</b> from different inputs — <code>log(String)</code>, <code>log(String, Throwable)</code>. <b>Don't</b> use it when the work is different, even if the name fits; there a different name is better. And a practical rule: if your overloads have the <b>same parameter count</b> and the types could be confused, change the names — like <code>removeAt(int)</code> and <code>removeValue(Object)</code>.</div></div>
+  </div>
+
+  <h4>1. A full example</h4>
+  <div class="ascii">class OrderPrinter {
+
+    // 1 — just the order
+    void print(Order order) {
+        System.out.println("Order #" + order.getId());
+    }
+
+    // 2 — order + format           (different parameter COUNT)
+    void print(Order order, String format) {
+        System.out.println(format.equals("JSON")
+            ? toJson(order) : order.toString());
+    }
+
+    // 3 — by order ID              (different parameter TYPE)
+    void print(long orderId) {
+        System.out.println("Order #" + orderId);
+    }
+
+    // 4 — several orders
+    void print(List&lt;Order&gt; orders) {
+        orders.forEach(this::print);
+    }
+
+    // ✗ THIS WILL NOT COMPILE
+    // String print(Order order) { ... }
+    // ← a different RETURN TYPE alone is NOT enough
+}
+
+OrderPrinter p = new OrderPrinter();
+p.print(order);                  // → 1
+p.print(order, "JSON");          // → 2
+p.print(42L);                    // → 3
+p.print(List.of(o1, o2));        // → 4</div>
+
+  <h4>2. Overloading vs Overriding — the full table</h4>
+  <div class="ascii">                    OVERLOADING              OVERRIDING
+Where               in ONE class             between Parent and Child
+                    (inherited counts too)
+
+Parameters          must be DIFFERENT        must be EXACTLY the same
+
+Return type         can be anything          same or COVARIANT
+                    (but not enough alone)   (a child type is fine)
+
+Access modifier     anything                 cannot be narrowed
+
+Decided when        COMPILE TIME             RUN TIME
+                    (static binding)         (dynamic dispatch)
+
+Depends on          the ARGUMENTS            the OBJECT's real class
+
+Also called         compile-time             runtime polymorphism
+                    polymorphism
+
+private/static/     can be overloaded        CANNOT be overridden
+final methods
+
+@Override           does not apply           should be written</div>
+
+  <h4>3. How the compiler picks</h4>
+  <div class="ascii">class Test {
+    void show(int x)     { System.out.println("int"); }
+    void show(long x)    { System.out.println("long"); }
+    void show(Integer x) { System.out.println("Integer"); }
+    void show(Object x)  { System.out.println("Object"); }
+    void show(int... x)  { System.out.println("varargs"); }
+}
+
+new Test().show(5);     →  "int"
+
+THE COMPILER'S ORDER (top to bottom):
+  1. EXACT match                      int → int          ✓ MATCHED HERE
+  2. WIDENING (bigger type)           int → long
+  3. AUTOBOXING                       int → Integer
+  4. BOXING + WIDENING                int → Integer → Object
+  5. VARARGS (always considered last) int → int...
+
+REMOVE show(int)?       → "long"     (widening comes first)
+REMOVE long too?        → "Integer"  (then boxing)
+
+LESSON: widening always beats boxing, and varargs always
+        comes last. Which is exactly why you should not have
+        overloads whose types can convert into each other.</div>
+
+  <h4>4. Java's famous overloading trap</h4>
+  <div class="vs">
+    <div class="bad">
+      <div class="hd">✗ What actually happens</div>
+      <div class="ascii">List&lt;Integer&gt; list =
+  new ArrayList&lt;&gt;(
+    List.of(10, 20, 30));
+
+list.remove(2);
+
+Expected: remove value 2
+Actual  : removed INDEX 2
+Result  : [10, 20]
+          (30 is gone)
+
+Why? List has TWO
+methods:
+  remove(int index)
+  remove(Object o)
+2 is an int → the first wins</div>
+    </div>
+    <div class="good">
+      <div class="hd">✓ What you should write</div>
+      <div class="ascii">list.remove(Integer.valueOf(2));
+// or
+list.remove((Integer) 2);
+
+Result: [10, 20, 30]
+        (there was no 2,
+         nothing removed)
+
+LESSON: don't put
+confusable types in
+overloads. Java fell into
+this too, and now cannot
+change it — backward
+compatibility.</div>
+    </div>
+  </div>
+
+  <h4>5. In one line</h4>
+  <div class="key"><b>Overloading</b> = one class, one name, <b>different parameters</b> — decided at <b>compile time</b> from the arguments. <b>Overriding</b> = parent and child, <b>same signature</b> — decided at <b>run time</b> from the object. A different return type alone is <b>not enough</b> for overloading. And don't put types in overloads that can convert into each other — that is exactly what creates the <code>list.remove(2)</code> trap.</div>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"What is the difference between overloading and overriding?"</summary><div class="ans">The biggest difference is when the decision is made. With overloading the compiler decides at compile time which method runs, purely from the argument types — which is why it is called static binding or compile-time polymorphism. With overriding the decision happens at run time: the JVM looks at which object is actually inside the reference and runs its method, which is called dynamic dispatch. The second difference is that overloading happens within one class and the parameters must differ, while overriding happens between a parent and a child and the signature must be exactly the same. One important detail is that a different return type alone does not create an overload — the compiler treats it as a duplicate method and errors. And private, static or final methods cannot be overridden, but they can be overloaded.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-overload"><label for="c-o-overload">4.2 · Method Overloading — done</label></div>
+</section>
+
+<!-- ============ CHAPTER 5 ============ -->
+<section id="ch5">
+  <span class="tag">Chapter 5</span>
+  <h2>Abstraction</h2>
+  <p>The third pillar of OOP — and Java's most-asked design question: <b>abstract class or interface?</b></p>
+  <div class="part" id="o-abstract"><span class="pn">Part 1 of 3</span><h3>Abstract Class</h3><p>A half-built class — it does some of the work itself and leaves the rest to its children.</p></div>
+
+  <div class="def">
+    <div class="lbl">Definition</div>
+    <p class="big"><b>Abstraction</b> means showing the caller <b>only what they need to know</b> and hiding the complexity inside. An <b>abstract class</b> is a class whose <b>object cannot be created</b> — it exists only to be extended. It can hold <b>both</b> <b>abstract methods</b> (signature only, no body — the child is forced to write it) and <b>normal methods</b> (ready-made code that every child inherits).</p>
+    <div class="row"><div class="k">In plain words</div><div class="v">Think of "<b>vehicle</b>" as a concept — "a vehicle" never stands on the road; a car does, or a bike does. Vehicle is an <b>incomplete template</b>: some things are fixed (everyone has a registration number, everyone can start and stop) and some things each vehicle does its own way (how many wheels, how the brakes work). An abstract class is exactly that — <b>the common part written once, the rest left to the children</b>.</div></div>
+    <div class="row"><div class="k">What problem it solves</div><div class="v">Two things at once. First, <b>common code in one place</b> — if three payment types share validation, logging and receipt generation, that goes in the parent once. Second, and more important, <b>enforcing a contract</b> — writing <code>abstract void processPayment()</code> means every child <b>must</b> write it, or it won't compile. In other words you get the <b>compiler to enforce</b> "don't forget to do this".</div></div>
+    <div class="row"><div class="k">What breaks without it</div><div class="v">The common code gets <b>copy-pasted</b> into every child, and when that logic changes you have to change three places — miss one and the three behave differently, with the bug showing up months later. And without the contract, a child can <b>forget</b> to write <code>processPayment()</code>, and you only find out <b>at run time</b>, not at compile time. On top of that, if the class isn't abstract, somebody can write <code>new Payment()</code> and create a <b>half-built object</b> that is no use to anyone.</div></div>
+    <div class="row"><div class="k">When to use it</div><div class="v">When all three hold: <b>(1)</b> there is a genuine <b>IS-A</b> relationship, <b>(2)</b> the parent has both <b>shared state</b> (fields) and <b>shared code</b>, and <b>(3)</b> you want children to be <b>forced</b> to write certain things. If you only need a contract and have no shared code, an <b>interface</b> is better. And remember: in Java a class can <b>extend only one class</b>, so spend that slot carefully.</div></div>
+  </div>
+
+  <h4>1. The problem — the same code everywhere</h4>
+  <div class="ascii">class CreditCardPayment {
+    void pay(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException();   // same
+        log("Payment started: " + amount);                        // same
+        chargeCard(amount);                                       // DIFFERENT
+        log("Payment succeeded");                                 // same
+        sendReceipt(amount);                                      // same
+    }
+    private void log(String m) { System.out.println("[LOG] " + m); }
+    private void sendReceipt(double a) { /* 15 lines of code */ }
+}
+
+class UpiPayment {
+    void pay(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException();   // COPY
+        log("Payment started: " + amount);                        // COPY
+        collectUpi(amount);                                       // DIFFERENT
+        log("Payment succeeded");                                 // COPY
+        sendReceipt(amount);                                      // COPY
+    }
+    private void log(String m) { System.out.println("[LOG] " + m); }
+    private void sendReceipt(double a) { /* the same 15 lines, COPIED */ }
+}
+
+NOW ADD GST TO THE RECEIPT → CHANGE TWO PLACES
+AND A THIRD PAYMENT TYPE ARRIVES → A THIRD COPY</div>
+
+  <h4>2. The fix with an abstract class — the whole thing</h4>
+  <div class="ascii">abstract class Payment {
+
+    protected final String transactionId;
+    protected final double amount;
+
+    protected Payment(String transactionId, double amount) {
+        if (amount &lt;= 0)
+            throw new IllegalArgumentException("Amount must be positive");
+        this.transactionId = transactionId;
+        this.amount = amount;
+    }
+
+    // ── TEMPLATE METHOD — the whole flow is fixed here ──
+    public final void pay() {              // final = nobody can change it
+        log("Payment started: " + amount);
+        boolean ok = processPayment();     // ← each child writes its own
+        if (ok) {
+            log("Payment succeeded: " + transactionId);
+            sendReceipt();
+        } else {
+            log("Payment failed: " + transactionId);
+        }
+    }
+
+    // ── ABSTRACT — the child MUST write these ───────────
+    protected abstract boolean processPayment();
+    public   abstract String  getMethodName();
+
+    // ── CONCRETE — written once, for everyone ───────────
+    protected void log(String message) {
+        System.out.println("[" + getMethodName() + "] " + message);
+    }
+
+    protected void sendReceipt() {
+        double gst = amount * 0.18;
+        System.out.println("Receipt: " + amount + " + GST " + gst
+                         + " = " + (amount + gst));
+    }
+}</div>
+  <div class="ascii">class CreditCardPayment extends Payment {
+    private final String cardNumber;
+
+    CreditCardPayment(String txnId, double amount, String cardNumber) {
+        super(txnId, amount);               // the parent's constructor
+        this.cardNumber = cardNumber;
+    }
+
+    @Override
+    protected boolean processPayment() {
+        String masked = "****" + cardNumber.substring(cardNumber.length()-4);
+        System.out.println("Charged card " + masked);
+        return true;
+    }
+
+    @Override public String getMethodName() { return "CARD"; }
+}
+
+class UpiPayment extends Payment {
+    private final String vpa;
+
+    UpiPayment(String txnId, double amount, String vpa) {
+        super(txnId, amount);
+        this.vpa = vpa;
+    }
+
+    @Override
+    protected boolean processPayment() {
+        System.out.println("Sent UPI collect request to: " + vpa);
+        return true;
+    }
+
+    @Override public String getMethodName() { return "UPI"; }
+}
+
+// ── Using it ─────────────────────────────────────────
+public class Demo {
+    public static void main(String[] args) {
+        List&lt;Payment&gt; payments = List.of(
+            new CreditCardPayment("TXN001", 1000, "4111111111111234"),
+            new UpiPayment("TXN002", 500, "amit@okaxis")
+        );
+        payments.forEach(Payment::pay);
+
+        // Payment p = new Payment("X", 10);   ✗ COMPILE ERROR
+        // "Payment is abstract; cannot be instantiated"
+    }
+}
+
+OUTPUT:
+    [CARD] Payment started: 1000.0
+    Charged card ****1234
+    [CARD] Payment succeeded: TXN001
+    Receipt: 1000.0 + GST 180.0 = 1180.0
+    [UPI] Payment started: 500.0
+    Sent UPI collect request to: amit@okaxis
+    [UPI] Payment succeeded: TXN002
+    Receipt: 500.0 + GST 90.0 = 590.0
+
+NOW CHANGE GST FROM 18% TO 12% → ONE PLACE ✓</div>
+
+  <div class="vs">
+    <div class="bad">
+      <div class="hd">✗ Without an abstract class</div>
+      <div class="ascii">• validation copied 3×
+• logging copied 3×
+• receipt copied 3×
+• GST changes = 3 edits
+• miss one place =
+  two payment types
+  behave differently 💥
+• a new developer can
+  forget to write
+  processPayment() —
+  found at RUN TIME
+• new Payment() builds
+  a half-made object</div>
+    </div>
+    <div class="good">
+      <div class="hd">✓ With an abstract class</div>
+      <div class="ascii">• validation in 1 place
+• logging in 1 place
+• receipt in 1 place
+• GST changes = 1 line ✓
+• the flow is final —
+  nobody can break it
+• no processPayment() =
+  COMPILE ERROR ✓
+  (the compiler enforced it)
+• new Payment() =
+  COMPILE ERROR ✓
+• new type = new class,
+  don't touch old code</div>
+    </div>
+  </div>
+
+  <h4>3. The rules of abstract classes</h4>
+  <div class="ascii">✓ An abstract class CAN hold:
+    abstract methods (no body)
+    concrete methods (full code)
+    fields — final or mutable
+    a constructor (called via super())
+    static methods
+    private methods
+
+✗ What you CANNOT do:
+    create an object with new
+    make an abstract method private
+      (the child couldn't see it, so how would it override it?)
+    make an abstract method final
+      ("final" means don't change it, "abstract" means you must)
+    make an abstract method static
+
+⚠ AN ABSTRACT CLASS NEEDS NO ABSTRACT METHOD AT ALL:
+    abstract class Base { void x() { } }
+    ← the gain: nobody can create one directly,
+      but everyone can inherit all its code
+
+⚠ IF A CHILD DOESN'T IMPLEMENT EVERY ABSTRACT METHOD:
+    that CHILD must be declared abstract too
+    abstract class PartialPayment extends Payment {
+        @Override public String getMethodName() { return "X"; }
+        // processPayment() not written → the class MUST be abstract
+    }</div>
+
+  <h4>4. In one line</h4>
+  <div class="key">An <b>abstract class</b> is a half-built template — <b>common code in one place</b> plus <b>a contract enforced by abstract methods</b>. No object can be created from it, so a half-built object never exists. The most powerful pattern built on it is the <b>template method</b>: the parent keeps the flow <code>final</code> and leaves only the varying step abstract — <b>structure fixed, details flexible</b>.</div>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"Why does an abstract class have a constructor if no object can be created?"</summary><div class="ans">Because a constructor's job isn't to create the object, it's to initialise the object's fields. When a child object is created, the first line of its constructor is a super call — whether you wrote it or the compiler inserted it — and that runs the parent's constructor. That is exactly where the parent's final fields get set and the common validation happens. In my payment example, Payment's constructor validates the amount and sets the transactionId; without it every child would have to write that validation itself, and one of them would forget. So the constructor does run, it just always runs through the child's constructor, never on its own.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-abstract"><label for="c-o-abstract">5.1 · Abstract Class — done</label></div>
+  <div class="part" id="o-iface"><span class="pn">Part 2 of 3</span><h3>Interface</h3><p>Pure contract — "I can do this".</p></div>
+
+  <div class="def">
+    <div class="lbl">Definition</div>
+    <p class="big">An <b>interface</b> is a <b>pure contract</b> — it says <b>what</b> can be done, and nothing at all about <b>how</b>. Any class can write <code>implements</code> and promise to fulfil that contract. The key point: a class can <b>extend only one class</b>, but it can <b>implement as many interfaces as it likes</b>.</p>
+    <div class="row"><div class="k">In plain words</div><div class="v">Think of a <b>power socket</b>. The socket's contract is: two pins, 220 volts. A charger can plug in, a lamp can plug in, a fan can plug in. The socket neither knows nor cares what is on the other end, as long as the plug fits. And one more thing — a single device can fulfil <b>several contracts</b>: a smartphone is <code>Chargeable</code>, and <code>Bluetooth</code>, and <code>Camera</code>.</div></div>
+    <div class="row"><div class="k">What problem it solves</div><div class="v">It <b>separates capability from identity</b>. A bird, an aeroplane and a drone have nothing structural in common, yet all three can fly — joining them under one parent class would be wrong, but joining them with a <code>Flyable</code> interface is exactly right. It also gives you <b>loose coupling</b>: your service depends on a <code>PaymentGateway</code> interface, not on <code>StripeGateway</code> — so switching provider and dropping in a fake for tests both become easy.</div></div>
+    <div class="row"><div class="k">What breaks without it</div><div class="v">You'd have to express capabilities <b>through inheritance</b>, and then either the hierarchy gets very deep or you get stuck with one parent — because Java has no multiple inheritance of classes. A class needs to be a <code>Vehicle</code>, and <code>Insurable</code>, and <code>Trackable</code> — only interfaces make that possible. And without interfaces your code <b>depends on concrete classes</b>, which makes unit testing nearly impossible, because there is no way left to replace the real database or the real API call.</div></div>
+    <div class="row"><div class="k">When to use it</div><div class="v">When one job has <b>several ways</b> of being done (payment, notification, storage), when <b>completely different kinds of class</b> share a capability, or when you need to <b>replace the thing with a fake in tests</b>. <b>Don't create one</b> when there is a single implementation and no reason to expect another — that's just an extra file. And <b>keep it small</b>: if an implementation is filling methods with <code>UnsupportedOperationException</code>, the interface is too big.</div></div>
+  </div>
+
+  <h4>1. The whole thing in code</h4>
+  <div class="ascii">// ── The contract ──────────────────────────────────────
+interface PaymentGateway {
+
+    // abstract (the default): MUST be implemented
+    PaymentResult charge(String token, double amount);
+    RefundResult  refund(String transactionId, double amount);
+
+    // default method (Java 8+): ready code, overriding is optional
+    default boolean supports(String currency) {
+        return "INR".equals(currency);
+    }
+
+    // static method (Java 8+): a utility, called on the interface
+    static PaymentGateway forProvider(String name) {
+        return switch (name) {
+            case "stripe"   -&gt; new StripeGateway();
+            case "razorpay" -&gt; new RazorpayGateway();
+            default -&gt; throw new IllegalArgumentException(name);
+        };
+    }
+
+    // a constant (automatically public static final)
+    int MAX_RETRY = 3;
+}
+
+// ── Implementations ───────────────────────────────────
+class StripeGateway implements PaymentGateway {
+    @Override
+    public PaymentResult charge(String token, double amount) {
+        System.out.println("Charged " + amount + " via the Stripe API");
+        return new PaymentResult(true, "stripe_" + token);
+    }
+    @Override
+    public RefundResult refund(String txnId, double amount) {
+        return new RefundResult(true, txnId);
+    }
+    @Override
+    public boolean supports(String currency) {
+        return true;                       // Stripe takes every currency
+    }
+}
+
+class RazorpayGateway implements PaymentGateway {
+    @Override
+    public PaymentResult charge(String token, double amount) {
+        System.out.println("Charged " + amount + " via the Razorpay API");
+        return new PaymentResult(true, "rzp_" + token);
+    }
+    @Override
+    public RefundResult refund(String txnId, double amount) {
+        return new RefundResult(true, txnId);
+    }
+    // supports() not overridden → the default applies (INR only)
+}</div>
+  <div class="ascii">// ── Business logic — doesn't even know the gateway's name ──
+class CheckoutService {
+    private final PaymentGateway gateway;        // depends on the INTERFACE
+
+    CheckoutService(PaymentGateway gateway) {    // supplied from outside
+        this.gateway = gateway;
+    }
+
+    public void checkout(Order order) {
+        if (!gateway.supports(order.currency()))
+            throw new UnsupportedCurrencyException(order.currency());
+
+        PaymentResult result = gateway.charge(order.token(), order.total());
+        if (result.success())
+            System.out.println("Order confirmed: " + result.reference());
+    }
+}
+
+// ── Test — with no network at all ───────────────────
+class FakeGateway implements PaymentGateway {
+    boolean chargeCalled = false;
+    public PaymentResult charge(String t, double a) {
+        chargeCalled = true;
+        return new PaymentResult(true, "fake_ref");
+    }
+    public RefundResult refund(String id, double a) {
+        return new RefundResult(true, id);
+    }
+}
+
+@Test
+void shouldChargeOnCheckout() {
+    FakeGateway fake = new FakeGateway();
+    new CheckoutService(fake).checkout(sampleOrder());
+    assertTrue(fake.chargeCalled);          // in 1 millisecond ✓
+}
+
+← THIS is the biggest practical gain of an interface.
+  Without one you cannot replace StripeGateway at all,
+  and every test would make a real payment on real Stripe.</div>
+
+  <h4>2. Multiple interfaces — one class, many capabilities</h4>
+  <div class="ascii">interface Flyable    { void fly();    }
+interface Swimmable  { void swim();   }
+interface Walkable   { void walk();   }
+
+class Duck implements Flyable, Swimmable, Walkable {
+    public void fly()  { System.out.println("The duck is flying"); }
+    public void swim() { System.out.println("The duck is swimming"); }
+    public void walk() { System.out.println("The duck is walking"); }
+}
+
+class Penguin implements Swimmable, Walkable {    // CANNOT fly
+    public void swim() { System.out.println("The penguin is swimming"); }
+    public void walk() { System.out.println("The penguin is walking"); }
+}
+
+class Airplane implements Flyable {               // not a bird at all!
+    public void fly() { System.out.println("The plane is flying"); }
+}
+
+// Now a method can ask for exactly the capability it needs:
+void migrate(Flyable f) { f.fly(); }
+
+migrate(new Duck());       ✓
+migrate(new Airplane());   ✓   ← a totally different thing, but it flies
+migrate(new Penguin());    ✗   COMPILE ERROR
+
+← The penguin was never forced to fly.
+  Doing this with inheritance would force Penguin to write fly()
+  and throw UnsupportedOperationException inside it — which
+  breaks the Liskov Substitution Principle.</div>
+
+  <h4>3. Default methods and the diamond problem</h4>
+  <div class="ascii">WHY DEFAULT METHODS ARRIVED (Java 8):
+    Java needed to add forEach() and stream() to the List interface.
+    But under the old rules, adding a method to an interface
+    BROKE EVERY IMPLEMENTATION IN THE WORLD.
+    Default methods gave a way to add something new without
+    breaking old code — this is the answer to "interface evolution".
+
+THE DIAMOND PROBLEM — the same default method in two interfaces:
+
+    interface A { default void hello() { print("A"); } }
+    interface B { default void hello() { print("B"); } }
+
+    class C implements A, B { }      ✗ COMPILE ERROR
+    // "class C inherits unrelated defaults for hello()"
+
+    ← Java FORCES you to say which one you want:
+
+    class C implements A, B {
+        @Override
+        public void hello() {
+            A.super.hello();          // explicitly A's version
+            // or B.super.hello();
+            // or completely new code of your own
+        }
+    }
+
+← In C++ this problem produced silently wrong behaviour.
+  Java solved it by making it a COMPILE ERROR — which is why
+  "multiple inheritance of behaviour" is safe in Java.</div>
+
+  <h4>4. In one line</h4>
+  <div class="key">An <b>interface</b> is a pure contract — "<b>what</b> you can do", never "how". A class can implement <b>as many interfaces as it likes</b>, which makes it the right way to express a <b>capability</b>. Its biggest practical payoff shows up in <b>tests</b>: business logic depends on the interface, so you can drop in a fake instead of the real API and run with no network. <b>Default methods</b> exist so that adding a method to an old interface doesn't break the world.</div>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"Does Java support multiple inheritance?"</summary><div class="ans">Not for classes — a class can extend only one class. The reason is the diamond problem: if two parent classes have the same method and each has its own state, deciding what the child gets becomes ambiguous, and this caused a lot of confusion in C++. But Java does allow multiple inheritance of interfaces, and a class can implement as many as it likes. The question came up again when Java 8 added default methods, because interfaces now carry behaviour too. Java solved it cleanly — if two interfaces have a default method with the same signature you get a compile error, and the developer must override it and say which one is wanted, where they can also write A.super.hello() to call a specific interface's version. So multiple inheritance of behaviour does exist in Java, but safely, while multiple inheritance of state still doesn't, because interfaces cannot have instance fields.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-iface"><label for="c-o-iface">5.2 · Interface — done</label></div>
+  <div class="part" id="o-abs-vs-iface"><span class="pn">Part 3 of 3</span><h3>Abstract Class vs Interface</h3><p>The most-asked design question in Java interviews.</p></div>
+
+  <div class="def">
+    <div class="lbl">Definition</div>
+    <p class="big">Both give you abstraction, but their <b>purpose differs</b>. An <b>abstract class</b> creates an <b>"is a"</b> (IS-A) relationship and carries <b>shared state + shared code</b>. An <b>interface</b> creates a <b>"can do"</b> (CAN-DO) relationship and carries (almost) only a <b>contract</b>. The biggest practical difference: <b>you can extend one class, but implement as many interfaces as you like</b>.</p>
+    <div class="row"><div class="k">In plain words</div><div class="v">An <b>abstract class</b> is your <b>family</b>. You can be born into only one, and from it you get a surname, a resemblance and some habits — that is, <b>both state and behaviour</b>. An <b>interface</b> is your <b>skills</b>. You can be a driver, a swimmer and a cook all at once — as many as you want. A skill says what you <b>can do</b>, not who you <b>are</b>.</div></div>
+    <div class="row"><div class="k">What problem it solves</div><div class="v">Choosing correctly makes your class hierarchy <b>match reality</b> and stay open to change. An abstract class solves the <b>duplicate code</b> problem; an interface solves the <b>"only one extends slot"</b> problem and gives you loose coupling. A very common practical answer is to use <b>both together</b> — the interface supplies the contract and an abstract base class supplies the common code, exactly as Java itself does (<code>List</code> interface + <code>AbstractList</code>).</div></div>
+    <div class="row"><div class="k">What breaks without it</div><div class="v">Choosing wrong is expensive. If you <b>pick an abstract class where an interface was needed</b>, the class's one and only <code>extends</code> slot is spent, and the day it has to join a different hierarchy you face a full refactor. If you <b>pick an interface where there was shared code</b>, that code gets copied into every implementation. And worst of all — if you used inheritance purely for <b>code reuse</b> (like <code>OrderService extends EmailSender</code>), you created a false IS-A relationship that corrupts the whole design later.</div></div>
+    <div class="row"><div class="k">When to use it</div><div class="v">A one-line test: if "<b>X is a Y</b>" sounds natural, use an <b>abstract class</b> (a Dog is an Animal). If "<b>X can do this</b>" sounds natural, use an <b>interface</b> (a Dog can walk). When in doubt, <b>choose the interface</b> — it's more flexible and your extends slot stays free. And since <b>default methods arrived in Java 8</b>, interfaces remove the need for an abstract class in many places — but <b>state (fields)</b> is still only possible in an abstract class.</div></div>
+  </div>
+
+  <h4>1. The full comparison</h4>
+  <div class="ascii">                        ABSTRACT CLASS          INTERFACE
+Relationship            IS-A                    CAN-DO
+
+How many you can have   ONE (extends)           AS MANY (implements)
+
+Fields (state)          ✓ any kind, mutable     ✗ only public static
+                          or final                final (constants)
+
+Constructor             ✓ yes                   ✗ no
+
+Method bodies           ✓ concrete methods      ✓ default and static
+                                                  (Java 8+)
+                                                ✓ private methods
+                                                  (Java 9+)
+
+Access modifiers        public/protected/       methods are public
+                        private/default         automatically (private
+                                                only for Java 9+ helpers)
+
+Choose it when          there is shared CODE    there is only a CONTRACT
+                        AND shared STATE        a capability to express
+
+Java's own example      AbstractList            List
+                        InputStream             Comparable, Runnable</div>
+
+  <h4>2. Both together — what real code does</h4>
+  <div class="ascii">// 1. INTERFACE — the contract everything depends on
+interface Repository&lt;T, ID&gt; {
+    Optional&lt;T&gt; findById(ID id);
+    List&lt;T&gt;     findAll();
+    T           save(T entity);
+    void        deleteById(ID id);
+
+    default boolean existsById(ID id) {       // free for everyone
+        return findById(id).isPresent();
+    }
+}
+
+// 2. ABSTRACT CLASS — the common code everyone shares
+abstract class InMemoryRepository&lt;T, ID&gt; implements Repository&lt;T, ID&gt; {
+
+    protected final Map&lt;ID, T&gt; store = new ConcurrentHashMap&lt;&gt;();
+
+    @Override public Optional&lt;T&gt; findById(ID id) {
+        return Optional.ofNullable(store.get(id));
+    }
+    @Override public List&lt;T&gt; findAll() {
+        return List.copyOf(store.values());
+    }
+    @Override public void deleteById(ID id) {
+        store.remove(id);
+    }
+    @Override public T save(T entity) {
+        store.put(extractId(entity), entity);   // ← each child's own
+        return entity;
+    }
+
+    protected abstract ID extractId(T entity);  // the child MUST write it
+}
+
+// 3. CONCRETE — only what is genuinely its own
+class UserRepository extends InMemoryRepository&lt;User, Long&gt; {
+    @Override protected Long extractId(User user) { return user.id(); }
+
+    public Optional&lt;User&gt; findByEmail(String email) {   // its own extra
+        return store.values().stream()
+                    .filter(u -&gt; u.email().equals(email))
+                    .findFirst();
+    }
+}
+
+// 4. Business logic depends on the INTERFACE, not the class
+class UserService {
+    private final Repository&lt;User, Long&gt; repo;
+    UserService(Repository&lt;User, Long&gt; repo) { this.repo = repo; }
+}
+
+← The interface gave the CONTRACT (you can drop a fake into tests)
+← The abstract class gave the COMMON CODE (nothing duplicated)
+← Their jobs are different, which is why both can coexist
+← Java's own library uses exactly this pattern:
+  List (interface) + AbstractList (abstract) + ArrayList (concrete)</div>
+
+  <h4>3. A flowchart for deciding</h4>
+  <div class="ascii">      ┌──────────────────────────────────────────┐
+      │  Is there SHARED STATE in these classes? │
+      │  (fields everyone needs)                 │
+      └──────────────┬───────────────────────────┘
+              ┌──────┴───────┐
+             YES            NO
+              │               │
+              ▼               ▼
+     ┌─────────────┐   ┌─────────────────────────────┐
+     │  ABSTRACT   │   │ Does saying "X IS a Y"      │
+     │   CLASS     │   │ sound natural?              │
+     └─────────────┘   └──────────┬──────────────────┘
+                            ┌─────┴──────┐
+                           YES          NO
+                            │             │
+                            ▼             ▼
+                   ┌────────────────┐  ┌───────────┐
+                   │ Is there       │  │ INTERFACE │
+                   │ shared CODE?   │  └───────────┘
+                   └───┬────────┬───┘
+                      YES      NO
+                       │        │
+                       ▼        ▼
+              ┌──────────────┐ ┌───────────┐
+              │  INTERFACE   │ │ INTERFACE │
+              │  + ABSTRACT  │ └───────────┘
+              │  BASE CLASS  │
+              └──────────────┘
+
+WHEN IN DOUBT, CHOOSE THE INTERFACE — the extends slot stays free.</div>
+
+  <h4>4. In one line</h4>
+  <div class="key"><b>Abstract class</b> = "<b>X is a Y</b>", shared <b>state + code</b>, but you get <b>only one</b>. <b>Interface</b> = "<b>X can do this</b>", contract only, and you can have <b>as many as you like</b>. When in doubt, <b>interface</b>. And in real code the two usually arrive <b>together</b> — the interface gives the contract, the abstract base class gives the common code — exactly like <code>List</code> + <code>AbstractList</code> + <code>ArrayList</code>.</div>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"Now that Java 8 gave interfaces default methods, why do we still need abstract classes?"</summary><div class="ans">Default methods certainly narrowed the gap, but three things still only an abstract class can give. The first and biggest is state. An interface can hold only public static final constants, not instance fields; if I need data attached to each object, like a Map or a counter, I need an abstract class. The second is the constructor. An abstract class's constructor runs to do common validation and to set final fields, which simply isn't possible in an interface. The third is access control. An abstract class can have protected and package-private members, whereas an interface's methods are public by default, so I cannot keep anything internal. There is also a design-level difference: an abstract class expresses IS-A and an interface expresses CAN-DO. In practice I use both — the interface gives the contract so business logic depends on it and I can drop a fake into tests, and an abstract base class gives the common code so it isn't copied into every implementation. Java's own library follows exactly this pattern — the List interface, then AbstractList, then ArrayList.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-abs-vs-iface"><label for="c-o-abs-vs-iface">5.3 · Abstract vs Interface — done</label></div>
+</section>
+
+<!-- ============ CHAPTER 6 ============ -->
+<section id="ch6">
+  <span class="tag">Chapter 6</span>
+  <h2>The Object Class and Immutability</h2>
+  <p>Every Java class quietly extends <code>Object</code>. Writing three of its methods properly is a basic part of OOP.</p>
+  <div class="part" id="o-object"><span class="pn">Part 1 of 2</span><h3>toString, equals and hashCode</h3><p>Three methods every value class should have.</p></div>
+
+  <div class="def">
+    <div class="lbl">Definition</div>
+    <p class="big">In Java <b>every class extends <code>Object</code> automatically</b>, whether you write it or not. So every object already has a few methods — <b><code>toString()</code></b> (show the object as text), <b><code>equals()</code></b> (are two objects logically the same?), and <b><code>hashCode()</code></b> (the bucket number for hash-based collections). The default versions are almost always <b>wrong</b>, which is why you override them.</p>
+    <div class="row"><div class="k">In plain words</div><div class="v">Imagine every new employee gets a default ID card on joining with nothing but a random number printed on it. The card technically works but is useless — no name, no photo. That is exactly the default <code>toString()</code>: <code>User@6d06d69c</code>. And the default <code>equals()</code> assumes that <b>two cards are the same only if they are literally the same single card</b> — so two cards for the same employee count as different.</div></div>
+    <div class="row"><div class="k">What problem it solves</div><div class="v"><code>toString()</code> saves your life in <b>debugging and logging</b> — <code>User@6d06d69c</code> in a log tells you nothing, while <code>User[id=101, email=amit@test.com]</code> answers the question straight away. <code>equals()</code> lets you define <b>what "the same" means</b> — two Employees are the same if their empId matches, even if they are different objects in memory. And <code>hashCode()</code> gives <b>HashMap and HashSet their O(1) speed</b>.</div></div>
+    <div class="row"><div class="k">What breaks without it</div><div class="v">Three separate pains. Without <code>toString()</code> <b>every log line is useless</b> and you lose hours in a debugger. Without <code>equals()</code>, <code>list.contains(user)</code> is always <b>false</b> and <code>user1.equals(user2)</code> is false even with identical data — so duplicate checking simply doesn't work. And most dangerous of all: <b>overriding <code>equals()</code> but not <code>hashCode()</code></b> — then putting an object in a HashMap and looking it up <b>won't find it</b>, and this <b>doesn't crash</b>, it quietly returns <code>null</code>.</div></div>
+    <div class="row"><div class="k">When to use it</div><div class="v"><b><code>toString()</code> in every class</b> — it's free debugging (but never put a password or card number in it). <b><code>equals()</code> + <code>hashCode()</code> together</b>, always, whenever an object will be a HashMap key, a HashSet element, or used with <code>contains()</code>. The easiest route: on Java 16+ use a <b><code>record</code></b> — it gives you all three for free.</div></div>
+  </div>
+
+  <h4>1. What the defaults actually give you</h4>
+  <div class="ascii">class User {
+    private final long   id;
+    private final String email;
+    User(long id, String email) { this.id = id; this.email = email; }
+}
+
+User u1 = new User(101, "amit@test.com");
+User u2 = new User(101, "amit@test.com");
+
+System.out.println(u1);              → User@6d06d69c     💥 useless
+System.out.println(u1.equals(u2));   → false             💥 same data!
+System.out.println(u1.hashCode());   → 1829164700        (address based)
+
+List&lt;User&gt; list = new ArrayList&lt;&gt;(List.of(u1));
+list.contains(u2);                   → false             💥
+
+Set&lt;User&gt; set = new HashSet&lt;&gt;();
+set.add(u1); set.add(u2);
+set.size();                          → 2                 💥 a duplicate!
+
+THE DEFAULT equals() IS LITERALLY JUST THIS:
+    public boolean equals(Object o) { return this == o; }
+    ← "the same memory address" — almost never what you want</div>
+
+  <h4>2. Writing all three properly — the whole code</h4>
+  <div class="ascii">public class User {
+
+    private final long   id;
+    private final String email;
+    private final String password;        // ⚠ this must NOT go in toString
+
+    public User(long id, String email, String password) {
+        this.id       = id;
+        this.email    = Objects.requireNonNull(email);
+        this.password = Objects.requireNonNull(password);
+    }
+
+    // ── toString ──────────────────────────────────────
+    @Override
+    public String toString() {
+        return "User[id=" + id + ", email=" + email + "]";
+        // password left out DELIBERATELY — otherwise it would be
+        // printed in plain text in every single log line
+    }
+
+    // ── equals ────────────────────────────────────────
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;                    // 1. same reference
+        if (o == null || getClass() != o.getClass())   // 2. null + type
+            return false;
+        User that = (User) o;                          // 3. cast
+        return id == that.id                           // 4. compare fields
+            &amp;&amp; Objects.equals(email, that.email);      //    (null-safe)
+    }
+
+    // ── hashCode ──────────────────────────────────────
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, email);
+        // ⚠ EXACTLY the same fields that equals() uses
+    }
+}
+
+NOW:
+    System.out.println(u1);            → User[id=101, email=amit@test.com]
+    u1.equals(u2)                      → true  ✓
+    set.size()                         → 1     ✓
+    list.contains(u2)                  → true  ✓</div>
+
+  <h4>3. What happens when you forget hashCode</h4>
+  <div class="vs">
+    <div class="bad">
+      <div class="hd">✗ Only equals overridden</div>
+      <div class="ascii">Map&lt;User,String&gt; m =
+    new HashMap&lt;&gt;();
+m.put(new User(101,"a@b.c"),
+      "Engineering");
+
+m.get(new User(101,"a@b.c"));
+  → null   💥
+
+AND YET:
+u1.equals(u2) → true
+
+put: hashCode=2384721
+     → bucket 5
+get: hashCode=9918374
+     → bucket 12 (empty)
+     → equals() WAS NEVER
+       EVEN CALLED</div>
+    </div>
+    <div class="good">
+      <div class="hd">✓ Both overridden</div>
+      <div class="ascii">@Override
+public int hashCode() {
+    return Objects.hash(id, email);
+}
+
+put: hashCode=132
+     → bucket 5
+get: hashCode=132
+     → bucket 5
+     → equals() → true
+     → "Engineering" ✓
+
+THE CONTRACT:
+equal objects MUST
+have the same
+hashCode</div>
+    </div>
+  </div>
+  <div class="seq">
+    <span class="n ok">map.get(key)</span><span class="ar">→</span>
+    <span class="n ok">hashCode() → bucket number</span><span class="ar">→</span>
+    <span class="n ok">go to that bucket</span><span class="ar">→</span>
+    <span class="n ok">equals() finds the exact match</span><span class="ar">→</span>
+    <span class="n ok">value found ✓</span>
+    <span class="cap">hashCode finds the bucket (fast), equals picks the exact entry (correct)</span>
+  </div>
+
+  <h4>4. The easiest route — record</h4>
+  <div class="ascii">// Java 16+ — one line
+public record User(long id, String email) { }
+
+// You get all of this for free:
+//   private final fields
+//   a public constructor
+//   id() and email()  — getters (no "get" prefix)
+//   equals()          — compares every field
+//   hashCode()        — from every field
+//   toString()        — "User[id=101, email=amit@test.com]"
+
+User u = new User(101, "amit@test.com");
+u.id();                              → 101
+u.equals(new User(101,"amit@test.com")) → true ✓
+
+// You can add validation too — the compact constructor
+public record User(long id, String email) {
+    public User {                            // no parameter list
+        if (id &lt;= 0)
+            throw new IllegalArgumentException("id must be positive");
+        Objects.requireNonNull(email);
+        email = email.toLowerCase().trim();  // you can normalize too
+    }
+}
+
+WHEN NOT TO USE A RECORD:
+  ✗ you need a mutable object (all a record's fields are final)
+  ✗ you need inheritance (a record cannot extend anything)
+  ✗ you need to leave some fields out of equals
+  ✓ otherwise — DTOs, value objects, API responses — use a record</div>
+
+  <h4>5. The mutable key — one more trap</h4>
+  <div class="ascii">class MutableUser {
+    private String email;                       // NOT final
+    public void setEmail(String e) { this.email = e; }
+    // equals and hashCode are based on email
+}
+
+MutableUser u = new MutableUser(101, "old@test.com");
+Map&lt;MutableUser, String&gt; map = new HashMap&lt;&gt;();
+map.put(u, "Engineering");          // went into bucket 5
+
+u.setEmail("new@test.com");         // ← changed a field of the key
+
+map.get(u);          → null   💥    // hashCode differs now → bucket 12
+map.remove(u);       → null   💥    // you can't even remove it
+map.size();          → 1             // but the entry is still there
+
+← that entry is stuck in the map FOREVER. A memory leak.
+
+RULE: a HashMap key must always be IMMUTABLE.
+      Which is why String and Integer are perfect keys —
+      nobody can change them.</div>
+
+  <h4>6. In one line</h4>
+  <div class="key">Every class quietly extends <code>Object</code>, and its default <code>toString</code>/<code>equals</code>/<code>hashCode</code> are almost always wrong. Write <b><code>toString()</code> in every class</b> (but keep secrets out of it). Write <b><code>equals()</code> and <code>hashCode()</code> together</b> and from <b>exactly the same fields</b> — override only equals and an object put into a HashMap will never come back, and it <b>won't crash, it will quietly return <code>null</code></b>. The easiest route: a <b><code>record</code></b>.</div>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"You overrode equals but not hashCode — what happens?"</summary><div class="ans">The code compiles and runs, but hash-based collections quietly misbehave. If I put an object into a HashMap and then get it with a new object holding exactly the same data, I get null — even though equals would say true. The reason is that HashMap finds the bucket from hashCode first, and the default hashCode is based on the object's address, so the new object lands in a different bucket and equals is never called at all. Similarly, the same element gets added to a HashSet twice. This bug is especially dangerous because no exception is thrown, you just get the wrong answer, and it usually surfaces in production. The contract is that if two objects are equal then their hashCodes must be equal; the reverse isn't required, because different objects can share a hashCode and that collision is perfectly normal. I always write both together from exactly the same fields, and these days for value classes I just use a record, which supplies all three.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-object"><label for="c-o-object">6.1 · Object Methods — done</label></div>
+  <div class="part" id="o-immutable"><span class="pn">Part 2 of 2</span><h3>Immutability</h3><p>The cheapest way there is to write safe code.</p></div>
+
+  <div class="def">
+    <div class="lbl">Definition</div>
+    <p class="big">An <b>immutable object</b> is one whose state <b>can never change after it is created</b>. No setters, all fields <code>final</code> and <code>private</code>, the class <code>final</code>, and if it holds anything mutable (a List, say) a <b>defensive copy</b> is taken — both on the way in and on the way out.</p>
+    <div class="row"><div class="k">In plain words</div><div class="v">Think of a <b>printed book</b>. You cannot write in it. If you want a change, you have to <b>print a new book</b>. That is exactly why you can hand that book to ten people without any worry — nobody can spoil it. Java's <code>String</code> is precisely this, which is why it gets shared everywhere without a single lock.</div></div>
+    <div class="row"><div class="k">What problem it solves</div><div class="v">Four things come almost <b>free</b>. <b>Thread safety</b> — something that never changes cannot have a race condition, so any number of threads can use it without locks. <b>Safe sharing</b> — you can hand your object to anyone and they cannot damage it. <b>A perfect HashMap key</b> — the hashCode will never change. And <b>easier debugging</b> — the object holds the value it was given in the constructor right to the end, so the question "<i>where did this value change?</i>" simply disappears.</div></div>
+    <div class="row"><div class="k">What breaks without it</div><div class="v">Handing someone a mutable object means they can <b>change it at any time</b>, and you'll never know. If you returned your class's internal <code>List</code> directly, anyone can write <code>getItems().clear()</code> and wipe your data — with no validation and no log. In threads it's worse still: two threads changing one object gives you a <b>race condition</b>, which doesn't happen every time and so never gets caught in testing.</div></div>
+    <div class="row"><div class="k">When to use it</div><div class="v"><b>Make it your default</b> — unless there's a solid reason to be mutable, make the object immutable. Perfect fits: <b>value objects</b> (Money, Address, Coordinates), <b>DTOs</b>, <b>config</b>, and <b>anything shared between threads</b>. On Java 16+ a <code>record</code> gives you this almost for free. <b>Don't</b> do it when the object is very large and gets many small changes — then creating a new copy per change can get expensive.</div></div>
+  </div>
+
+  <h4>1. The danger of a mutable class</h4>
+  <div class="ascii">class Order {                                  // ✗ MUTABLE
+    private String customerId;
+    private List&lt;Item&gt; items = new ArrayList&lt;&gt;();
+    private double total;
+
+    public void setTotal(double total) { this.total = total; }
+    public List&lt;Item&gt; getItems()       { return items; }    // 💥
+}
+
+// ── Anywhere, by anyone ─────────────────────────────
+Order order = orderService.findById(42);
+
+order.setTotal(0);                    // 💥 total set to zero
+order.getItems().clear();             // 💥 every item wiped
+order.getItems().add(fakeItem);       // 💥 item inserted, no validation
+
+// The Order class never found out. No validation ran.
+// No log was written. The total no longer matches the items.
+
+// ── And in threads ──────────────────────────────────
+Thread 1: order.setTotal(1000);
+Thread 2: order.setTotal(500);
+Thread 1: order.getTotal();      → got 500   💥</div>
+
+  <h4>2. An immutable class — the whole code</h4>
+  <div class="ascii">public final class Order {                      // 1. the class is FINAL
+                                                //    (so nobody can
+                                                //     subclass and break it)
+
+    private final String     customerId;        // 2. every field is
+    private final List&lt;Item&gt; items;             //    PRIVATE + FINAL
+    private final Money      total;
+
+    public Order(String customerId, List&lt;Item&gt; items) {
+        this.customerId = Objects.requireNonNull(customerId);
+
+        // 3. DEFENSIVE COPY — on the way in
+        this.items = List.copyOf(items);
+        //           ↑ if we had written plain "items", the caller
+        //             could change their own list later and
+        //             corrupt our object
+
+        this.total = items.stream()
+                          .map(Item::subtotal)
+                          .reduce(Money.ZERO, Money::add);
+    }
+
+    // 4. getters ONLY, no setters at all
+    public String getCustomerId() { return customerId; }
+    public Money  getTotal()      { return total; }
+
+    // 5. DEFENSIVE COPY — on the way out
+    public List&lt;Item&gt; getItems() {
+        return items;        // List.copyOf() is already unmodifiable
+                             // otherwise: return List.copyOf(items);
+    }
+
+    // 6. for a "change", return a NEW object — the "wither" pattern
+    public Order withExtraItem(Item item) {
+        List&lt;Item&gt; newItems = new ArrayList&lt;&gt;(this.items);
+        newItems.add(item);
+        return new Order(this.customerId, newItems);   // a NEW object
+    }
+}
+
+// ── Now nobody can spoil it ─────────────────────────
+Order order = orderService.findById(42);
+order.getItems().clear();      // ✗ UnsupportedOperationException
+order.setTotal(0);             // ✗ no such method — COMPILE ERROR
+
+Order updated = order.withExtraItem(newItem);
+// order    → the old one, exactly as it was
+// updated  → a new object, with one extra item</div>
+
+  <h4>3. The hidden trap — "final" does not mean immutable</h4>
+  <div class="vs">
+    <div class="bad">
+      <div class="hd">✗ final alone isn't enough</div>
+      <div class="ascii">public final class Order {
+  private final List&lt;Item&gt; items;
+
+  Order(List&lt;Item&gt; items) {
+      this.items = items;   // 💥
+  }
+  public List&lt;Item&gt; getItems() {
+      return items;         // 💥
+  }
+}
+
+List&lt;Item&gt; l = new ArrayList&lt;&gt;();
+Order o = new Order(l);
+l.add(hackedItem);     // 💥 from inside
+o.getItems().clear();  // 💥 from outside
+
+final only says the
+REFERENCE won't change.
+The LIST's contents
+can change freely.</div>
+    </div>
+    <div class="good">
+      <div class="hd">✓ Defensive copy on both sides</div>
+      <div class="ascii">public final class Order {
+  private final List&lt;Item&gt; items;
+
+  Order(List&lt;Item&gt; items) {
+      this.items =
+         List.copyOf(items);  // ✓
+  }
+  public List&lt;Item&gt; getItems() {
+      return items;           // ✓
+  }                 // already
+}                   // unmodifiable
+
+l.add(hackedItem);
+  → our copy is UNAFFECTED
+o.getItems().clear();
+  → UnsupportedOperation ✓
+
+COPY on the way in,
+COPY (or an unmodifiable
+view) on the way out.</div>
+    </div>
+  </div>
+
+  <h4>4. The immutability checklist</h4>
+  <div class="ascii">  1. make the class final
+     (or keep all constructors private + offer a factory method)
+
+  2. make every field private final
+
+  3. offer no setter
+     (and no other method that changes state either)
+
+  4. take a DEFENSIVE COPY of mutable fields in the constructor
+     this.items = List.copyOf(items);
+     this.date  = new Date(date.getTime());
+
+  5. never hand a mutable field out directly from a getter
+     return List.copyOf(items);
+     return Collections.unmodifiableList(items);
+
+  6. return a NEW object for any "change"
+     public Order withStatus(Status s) {
+         return new Order(this.id, this.items, s);
+     }
+
+THE EASIEST ROUTE (Java 16+):
+     public record Order(String customerId, List&lt;Item&gt; items) {
+         public Order {
+             items = List.copyOf(items);   // defensive copy
+         }
+     }
+     ← fields final automatically, no setters, and equals/hashCode/
+       toString for free. You just take the copy for mutable
+       collections yourself.
+
+JAVA'S OWN IMMUTABLE CLASSES:
+     String, Integer, Long, Double (all the wrappers)
+     LocalDate, LocalDateTime, Duration
+     List.of(), Map.of(), Set.of()
+     BigDecimal, BigInteger</div>
+
+  <h4>5. In one line</h4>
+  <div class="key"><b>Immutable</b> = an object that never changes once created. It gives you <b>thread safety, safe sharing, a perfect HashMap key and easier debugging</b> almost for free. <b>The biggest trap:</b> a <code>final List</code> is <b>not</b> immutable — <code>final</code> only pins the reference, the contents can still change; so you need a <b>defensive copy on the way in and on the way out</b>. Make this your default — go mutable only when there's a solid reason.</div>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"How do you make a class immutable? Is making the fields final enough?"</summary><div class="ans">No, final alone is not enough, and that is the most common misunderstanding. final only means the reference cannot be reassigned; if the field is a List, then add, remove and clear all still work. To make it properly immutable I do five things. I make the class final so nobody can subclass it and change the behaviour. I make every field private and final. I offer no setter and no other method that changes state. I take a defensive copy of every mutable field in the constructor, otherwise the caller can change their own list later and corrupt my object. And I never return a mutable field directly from a getter — I return either a copy or an unmodifiable view. For changes I return a new object, like a withStatus method. Since Java 16 I just use a record for value classes, which makes the fields final and leaves out setters automatically — you only have to take the defensive copy for mutable collections yourself, in the compact constructor.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-immutable"><label for="c-o-immutable">6.2 · Immutability — done</label></div>
+</section>
+
+<!-- ============ CHAPTER 7 ============ -->
+<section id="ch7">
+  <span class="tag">Chapter 7</span>
+  <h2>Good Design — the road ahead</h2>
+  <p>So far you've learnt the <b>tools</b> of OOP. This chapter is about <b>how to use them</b> — and this is where LLD begins.</p>
+  <div class="part" id="o-compose"><span class="pn">Part 1 of 2</span><h3>Composition over Inheritance</h3><p>The single most useful design rule there is.</p></div>
+
+  <div class="def">
+    <div class="lbl">Definition</div>
+    <p class="big"><b>Composition</b> means a class <b>holds another object as a field</b> and delegates work to it — "<b>A has a B</b>" (HAS-A). <b>Inheritance</b> means a class extends another class — "<b>A is a kind of B</b>" (IS-A). The rule is: <b>think composition by default</b>, and reach for inheritance only when IS-A is genuinely true.</p>
+    <div class="row"><div class="k">In plain words</div><div class="v">A car <b>has an engine</b> — a car <b>is not</b> an engine. So <code>Car extends Engine</code> is wrong and <code>Car has an Engine</code> is right. And the real payoff is that you can take the engine out and fit a different one; had Car extended Engine, there would be no way to change the engine at all, because it was <b>fixed at birth</b>.</div></div>
+    <div class="row"><div class="k">What problem it solves</div><div class="v">Three things. <b>(1) Class explosion</b> — do four add-ons with inheritance and you get 16 classes; with composition, 4. <b>(2) You can change behaviour at run time</b> — a pricing strategy can switch from weekday to weekend, whereas a parent class is fixed at compile time. <b>(3) You control what's exposed</b> — you can hold a list inside and still expose only <code>push</code> and <code>pop</code>.</div></div>
+    <div class="row"><div class="k">What breaks without it</div><div class="v">Inheritance makes you inherit the parent's <b>entire public API</b>, even the parts that break your design. Write <code>Stack extends ArrayList</code> and anyone can call <code>stack.remove(0)</code> or <code>stack.add(1, x)</code>, and your LIFO guarantee is <b>gone</b> — and you cannot stop it, because those methods come from the parent. On top of that you get <b>only one parent</b>, and a change to the parent's internals affects every child — known as the <b>fragile base class problem</b>.</div></div>
+    <div class="row"><div class="k">When to use it</div><div class="v"><b>Composition by default.</b> Choose <b>inheritance</b> only when all four hold: <b>(1)</b> the IS-A relationship is genuine, <b>(2)</b> the parent has both shared <b>state and code</b>, <b>(3)</b> the child <b>breaks none of the parent's promises</b>, and <b>(4)</b> the hierarchy is <b>no deeper than two or three levels</b>. The surest sign you've got it wrong: using inheritance <b>purely for code reuse</b> — like <code>OrderService extends EmailSender</code>.</div></div>
+  </div>
+
+  <h4>1. The problem — a coffee shop and class explosion</h4>
+  <div class="ascii">A coffee shop. Base: Espresso. Add-ons: Milk, Sugar, Caramel, Whip.
+
+WITH INHERITANCE:
+    class Espresso { double cost() { return 50; } }
+    class EspressoWithMilk extends Espresso { ... }
+    class EspressoWithSugar extends Espresso { ... }
+    class EspressoWithMilkAndSugar extends EspressoWithMilk { ... }
+    class EspressoWithMilkAndCaramel extends EspressoWithMilk { ... }
+    class EspressoWithMilkAndSugarAndCaramel extends ... { ... }
+    class EspressoWithMilkAndSugarAndCaramelAndWhip extends ... { ... }
+
+    4 add-ons  →  2⁴ = 16 classes
+    5 add-ons  →  32 classes
+    6 add-ons  →  64 classes
+
+    And somebody wants "double milk"? More classes again.
+    And the price of caramel changed? Edit 8 classes.</div>
+
+  <h4>2. With composition — the whole code</h4>
+  <div class="ascii">// ── The contract ──────────────────────────────────────
+interface Beverage {
+    double cost();
+    String description();
+}
+
+// ── Base drinks ───────────────────────────────────────
+class Espresso implements Beverage {
+    public double cost()       { return 50; }
+    public String description(){ return "Espresso"; }
+}
+
+class Tea implements Beverage {
+    public double cost()       { return 20; }
+    public String description(){ return "Tea"; }
+}
+
+// ── Add-on — it HOLDS a Beverage inside (composition) ──
+abstract class AddOn implements Beverage {
+    protected final Beverage base;              // HAS-A
+    protected AddOn(Beverage base) { this.base = base; }
+}
+
+class Milk extends AddOn {
+    Milk(Beverage base) { super(base); }
+    public double cost()        { return base.cost() + 10; }
+    public String description() { return base.description() + " + Milk"; }
+}
+
+class Caramel extends AddOn {
+    Caramel(Beverage base) { super(base); }
+    public double cost()        { return base.cost() + 25; }
+    public String description() { return base.description() + " + Caramel"; }
+}
+
+class Whip extends AddOn {
+    Whip(Beverage base) { super(base); }
+    public double cost()        { return base.cost() + 15; }
+    public String description() { return base.description() + " + Whip"; }
+}</div>
+  <div class="ascii">// ── Using it — combine whatever you like ─────────────
+public class CafeDemo {
+    public static void main(String[] args) {
+
+        Beverage order1 = new Espresso();
+        Beverage order2 = new Milk(new Espresso());
+        Beverage order3 = new Whip(new Caramel(new Milk(new Espresso())));
+        Beverage order4 = new Milk(new Milk(new Tea()));   // DOUBLE milk ✓
+
+        for (Beverage b : List.of(order1, order2, order3, order4))
+            System.out.println(b.description() + " = Rs " + b.cost());
+    }
+}
+
+OUTPUT:
+    Espresso = Rs 50.0
+    Espresso + Milk = Rs 60.0
+    Espresso + Milk + Caramel + Whip = Rs 100.0
+    Tea + Milk + Milk = Rs 40.0
+
+4 ADD-ONS = 4 CLASSES (not 16)
+Caramel's price changed? ONE place ✓
+A new add-on? A new class, don't touch the old code ✓
+Double milk? Just wrap it twice ✓
+
+(This is the "Decorator pattern" — composition's most famous example)</div>
+
+  <div class="vs">
+    <div class="bad">
+      <div class="hd">✗ Inheritance</div>
+      <div class="ascii">4 add-ons = 16 classes
+5 add-ons = 32 classes
+
+• combinations fixed at
+  compile time
+• double milk impossible
+• price change = 8 edits
+• new add-on = rebuild
+  every class</div>
+    </div>
+    <div class="good">
+      <div class="hd">✓ Composition</div>
+      <div class="ascii">4 add-ons = 4 classes
+5 add-ons = 5 classes
+
+• combinations built at
+  RUN TIME
+• double milk = wrap twice
+• price change = 1 edit
+• new add-on = 1 new
+  class, touch nothing else</div>
+    </div>
+  </div>
+
+  <h4>3. The classic mistake — Stack extends ArrayList</h4>
+  <div class="ascii">// ✗ WRONG
+class MyStack&lt;T&gt; extends ArrayList&lt;T&gt; {
+    public void push(T item) { add(item); }
+    public T pop()           { return remove(size() - 1); }
+}
+
+MyStack&lt;String&gt; s = new MyStack&lt;&gt;();
+s.push("a"); s.push("b"); s.push("c");
+
+s.remove(0);        // 💥 removed from the middle — LIFO gone
+s.add(1, "x");      // 💥 inserted into the middle
+s.clear();          // 💥 wiped everything
+s.get(0);           // 💥 reached into an arbitrary index
+
+← You can stop NONE of this. These methods were INHERITED
+  from ArrayList, and they are public.
+  Your "stack" is no longer a stack at all.
+
+// ✓ RIGHT — composition
+class MyStack&lt;T&gt; {
+    private final List&lt;T&gt; items = new ArrayList&lt;&gt;();   // HAS-A
+
+    public void push(T item) { items.add(item); }
+
+    public T pop() {
+        if (items.isEmpty())
+            throw new EmptyStackException();
+        return items.remove(items.size() - 1);
+    }
+
+    public T peek() {
+        if (items.isEmpty()) throw new EmptyStackException();
+        return items.get(items.size() - 1);
+    }
+
+    public boolean isEmpty() { return items.isEmpty(); }
+    public int size()        { return items.size(); }
+}
+
+← Now only 5 methods are visible from OUTSIDE. There is no
+  route to remove(0) at all. The LIFO guarantee CANNOT break.
+
+← Java's own java.util.Stack made exactly this mistake
+  (it extends Vector) — which is why the documentation itself
+  now tells you to use ArrayDeque instead.</div>
+
+  <h4>4. Changing behaviour at run time</h4>
+  <div class="ascii">// Another big win for composition — swap the strategy at run time
+
+interface PricingStrategy { Money price(Ticket t); }
+
+class WeekdayPricing implements PricingStrategy {
+    public Money price(Ticket t) { return Money.of(200); }
+}
+class WeekendPricing implements PricingStrategy {
+    public Money price(Ticket t) { return Money.of(350); }
+}
+
+class TicketCounter {
+    private PricingStrategy strategy;              // HAS-A
+
+    TicketCounter(PricingStrategy strategy) { this.strategy = strategy; }
+
+    public void setStrategy(PricingStrategy s) { this.strategy = s; }
+
+    public Money sell(Ticket t) { return strategy.price(t); }
+}
+
+// ── Changed at run time ──────────────────────────────
+TicketCounter counter = new TicketCounter(new WeekdayPricing());
+counter.sell(ticket);                    // Rs 200
+
+counter.setStrategy(new WeekendPricing());   // ← this is simply
+counter.sell(ticket);                        //   IMPOSSIBLE with inheritance
+
+← With inheritance the parent is fixed at compile time.
+  Once the object exists there is no way to change it.</div>
+
+  <h4>5. In one line</h4>
+  <div class="key">Make <b>"A has a B"</b> (composition) your default, and use <b>"A is a kind of B"</b> (inheritance) only when it is genuinely true. Composition prevents <b>class explosion</b>, lets you <b>change behaviour at run time</b>, and leaves <b>you in control of what's exposed</b>. Inheritance's biggest danger is that you inherit the parent's <b>entire public API</b> — <code>Stack extends ArrayList</code> is the classic example.</div>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"What does 'composition over inheritance' mean?"</summary><div class="ans">It means the default way of thinking should be "A has a B", not "A is a kind of B". Inheritance's biggest danger is that you inherit the parent's entire public API, even where it breaks your design. The classic example is Stack extends ArrayList — now anyone can call remove at index zero or add at an index, and the LIFO guarantee is gone, and you cannot stop it because those methods came from the parent. With composition I hold the list as a private field and expose only push, pop and peek, so the guarantee simply cannot break. The second big win is flexibility — with composition you can change behaviour at run time, like switching a pricing strategy from weekday to weekend, whereas the parent class is fixed the moment the object is created. The third is that inheritance causes class explosion across combinations; four add-ons would need sixteen classes, while composition needs four. I choose inheritance when the IS-A relationship is genuine, the parent has both shared state and code, and the child breaks none of the parent's promises.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-compose"><label for="c-o-compose">7.1 · Composition over Inheritance — done</label></div>
+  <div class="part" id="o-solid"><span class="pn">Part 2 of 2</span><h3>SOLID — a first look</h3><p>Five rules that turn all these tools into design.</p></div>
+
+  <div class="def">
+    <div class="lbl">Definition</div>
+    <p class="big"><b>SOLID</b> is an acronym for five design principles — <b>S</b>ingle Responsibility, <b>O</b>pen/Closed, <b>L</b>iskov Substitution, <b>I</b>nterface Segregation, <b>D</b>ependency Inversion. All five have the <b>same</b> aim: shape the code so that <b>when a new requirement arrives tomorrow, new code gets added and old code doesn't break</b>.</p>
+    <div class="row"><div class="k">In plain words</div><div class="v">So far you've learnt the <b>tools</b> of OOP — class, inheritance, interface, polymorphism. SOLID is the <b>five rules</b> that tell you <b>where and how</b> to use those tools. Knowing how to use a hammer and a saw is one thing; building a good chair is another — SOLID is the second thing.</div></div>
+    <div class="row"><div class="k">What problem it solves</div><div class="v">All five do one thing together: they <b>make change cheap</b>. Writing code is easy; <b>changing it six months later</b> is hard. SOLID puts structure exactly where change happens most, so that adding one feature doesn't mean touching eight files and fearing a regression.</div></div>
+    <div class="row"><div class="k">What breaks without it</div><div class="v">The code keeps working, but every small change gets <b>more expensive</b>. You get god classes that four teams have to touch, an <code>if-else</code> that grows with every new type, tests that need a real database, and a change in one place that breaks something in another. This is the codebase where people say "<i>don't touch that, it works</i>" — and that is what technical debt actually looks like.</div></div>
+    <div class="row"><div class="k">When to use it</div><div class="v">These are <b>guidelines, not rules</b> — applying them blindly produces <b>over-engineering</b>, which is a problem in its own right. Use them as <b>questions</b>, not a checklist: "<i>how many reasons does this class have to change?</i>", "<i>how many files do I touch to add a new type?</i>", "<i>can I replace this in a test?</i>" When an answer sounds bad, that's when you apply the principle.</div></div>
+  </div>
+
+  <h4>1. All five at a glance</h4>
+  <div class="ascii">S — SINGLE RESPONSIBILITY
+    "A class should have one reason to change"
+    Test: describe the class in one line. Did you have to say "AND"?
+          → that's two classes.
+    ✗ UserService that hashes passwords, saves to the DB,
+      makes tokens AND sends email  → 4 reasons, 4 teams
+    ✓ PasswordHasher + UserRepository + TokenService + EmailService
+
+O — OPEN/CLOSED
+    "Add new behaviour without touching old code"
+    The tell: does every new type grow an if-else?
+    ✗ if (type.equals("CARD")) ... else if ("UPI") ... else if ...
+    ✓ interface PaymentMethod + a new class = a new payment
+
+L — LISKOV SUBSTITUTION
+    "A child must stand in for the parent without breaking anything"
+    The tell: an override that throws UnsupportedOperationException,
+              or an instanceof check in the client code
+    ✗ class Penguin extends Bird { fly() { throw ...; } }
+    ✓ a separate Flyable interface, separate from Bird
+
+I — INTERFACE SEGREGATION
+    "Keep an interface small enough that an implementer can honour it"
+    The tell: empty or exception-throwing methods in an implementation
+    ✗ interface MediaPlayer { playAudio, playVideo, showSubtitles... }
+      AudioPlayer has to write 4 fake methods
+    ✓ AudioControls and VideoControls kept separate
+
+D — DEPENDENCY INVERSION
+    "Business logic shouldn't depend on one specific implementation"
+    The tell: a vendor's name inside a service class — new StripeGateway()
+    ✗ class EmailService { GmailClient gmail = new GmailClient(); }
+    ✓ an EmailClient interface, injected through the constructor</div>
+
+  <h4>2. A small example where all five show up</h4>
+  <div class="ascii">// ✗ EVERYTHING IN ONE PLACE — all five principles broken
+class OrderProcessor {
+    void process(Order o, String paymentType) {
+        // validation
+        if (o.getItems().isEmpty()) throw new RuntimeException();
+
+        // payment — every new type EDITS THIS METHOD (OCP ✗)
+        if (paymentType.equals("CARD")) {
+            new StripeGateway("sk_live_x").charge(o.getTotal());  // DIP ✗
+        } else if (paymentType.equals("UPI")) {
+            new RazorpayGateway("rzp_x").collect(o.getTotal());
+        }
+
+        // database
+        Connection c = DriverManager.getConnection(DB_URL);       // SRP ✗
+        c.prepareStatement("INSERT INTO orders...").execute();
+
+        // email
+        new SmtpClient("smtp.gmail.com").send(o.getEmail(), "...");// SRP ✗
+    }
+}
+// This class has 4 reasons to change. To test it you need the real
+// Stripe, the real DB and the real SMTP server, all three.</div>
+  <div class="ascii">// ✓ With SOLID
+interface PaymentMethod { PaymentResult pay(Money amount); }  // O, D
+
+class CardPayment implements PaymentMethod {                  // L
+    private final PaymentGateway gateway;
+    CardPayment(PaymentGateway gateway) { this.gateway = gateway; }
+    public PaymentResult pay(Money amount) { return gateway.charge(amount); }
+}
+
+interface OrderRepository { Order save(Order o); }            // I, D
+interface OrderNotifier   { void orderPlaced(Order o); }      // I, D
+
+class OrderProcessor {                                        // S
+    private final OrderValidator  validator;
+    private final OrderRepository repository;
+    private final OrderNotifier   notifier;
+
+    OrderProcessor(OrderValidator v, OrderRepository r, OrderNotifier n) {
+        this.validator = v; this.repository = r; this.notifier = n;
+    }
+
+    public Order process(Order order, PaymentMethod method) {
+        validator.validate(order);                  // validation separated
+        PaymentResult result = method.pay(order.total());   // polymorphism
+        if (!result.success())
+            throw new PaymentFailedException(result.reason());
+        Order saved = repository.save(order);       // persistence separated
+        notifier.orderPlaced(saved);                // notification separated
+        return saved;
+    }
+}
+
+// ── Test — no DB, no network, 1 millisecond ────────
+@Test
+void shouldSaveOrderAfterSuccessfulPayment() {
+    var repo     = new InMemoryOrderRepository();
+    var notifier = new FakeNotifier();
+    var processor = new OrderProcessor(new OrderValidator(), repo, notifier);
+
+    processor.process(sampleOrder(), amount -&gt; PaymentResult.success());
+
+    assertEquals(1, repo.count());
+    assertTrue(notifier.wasNotified());
+}
+
+A NEW PAYMENT TYPE?  a new class, don't touch OrderProcessor  (O)
+THE DATABASE CHANGED? a new OrderRepository implementation    (D)
+EMAIL BECOMES SMS?    a new OrderNotifier implementation      (D)</div>
+
+  <h4>3. What to read next</h4>
+  <div class="ascii">The pillars of OOP               ✓ you are here
+     │
+     ▼
+Class relationships              association, aggregation,
+     │                           composition, dependency
+     ▼
+Design principles                DRY, KISS, YAGNI, Law of Demeter,
+     │                           coupling &amp; cohesion
+     ▼
+SOLID (in full)                  all five, with examples
+     │
+     ▼
+Design patterns                  Strategy, Factory, Observer,
+     │                           Decorator, Builder, Singleton...
+     ▼
+LLD case studies                 Parking Lot, Splitwise, BookMyShow,
+                                 Elevator, Rate Limiter, Chess
+
+→ All of this is in the "LLD &amp; Design Patterns" course (📐 in the sidebar)
+→ For interview prep, see "Java + Spring Interview" (⚡)</div>
+
+  <h4>4. In one line</h4>
+  <div class="key"><b>SOLID</b> = five questions you ask your own design. <b>S</b>: how many reasons does this class have to change? <b>O</b>: does adding a new type mean editing old code? <b>L</b>: can the child stand in for the parent without breaking anything? <b>I</b>: is any implementation writing fake methods? <b>D</b>: can I replace this in a test? All five have one aim — <b>making change cheap</b>. But they are guidelines, not rules — applying them blindly leads to over-engineering.</div>
+
+  <h3 class="t">Interview questions</h3>
+  <details class="qa"><summary>"What are the SOLID principles and what do they actually buy you?"</summary><div class="ans">SOLID is five design principles. Single Responsibility says a class should have one reason to change — if a class hashes passwords, saves to the database and sends email, four different teams will touch it for four different reasons. Open/Closed says new behaviour should arrive as a new class rather than an edit to an existing one, and the surest sign you've broken it is an if-else that grows with every new type. Liskov says a child must stand in for the parent without breaking anything, and the violation shows up when an override throws UnsupportedOperationException. Interface Segregation says keep an interface small enough that every implementation can honour it fully. And Dependency Inversion says business logic should depend on an abstraction, not on a concrete implementation. The real benefit I'd put in one line — all five make change cheap. Writing code is always the easy part; the hard part is changing it six months later, and these principles make that work easier. But I'd also say they are guidelines rather than rules — applying them blindly leads to over-engineering, where understanding one simple task means opening five files, and that is just as big a problem.</div></details>
+  <div class="done-row"><input type="checkbox" id="c-o-solid"><label for="c-o-solid">7.2 · SOLID — done</label></div>
+
+  <div class="key" style="margin-top:28px">🎉 <b>The Java OOP course is complete!</b> You started with classes and objects, went through all four pillars — encapsulation, inheritance, polymorphism, abstraction — learnt the <code>Object</code> methods and immutability, and finished with the rules of good design. The next step is <b>📐 LLD &amp; Design Patterns</b> in the sidebar, where all of this gets applied to real interview problems.</div>
+</section>
+
+</main>
+</div>
+
+<script>
+const CHAPTERS=[
+ {id:'ch1',t:'Objects & Classes',sub:['o-why','o-class']},
+ {id:'ch2',t:'Encapsulation',sub:['o-encap']},
+ {id:'ch3',t:'Inheritance',sub:['o-inherit']},
+ {id:'ch4',t:'Polymorphism',sub:['o-override','o-overload']},
+ {id:'ch5',t:'Abstraction',sub:['o-abstract','o-iface','o-abs-vs-iface']},
+ {id:'ch6',t:'Object Class & Immutability',sub:['o-object','o-immutable']},
+ {id:'ch7',t:'Good Design',sub:['o-compose','o-solid']}
+];
+const UNITS=CHAPTERS.flatMap(c=>c.sub||[c.id]);
+const KEY='java-oops-progress';
+const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+
+function render(){
+  let done=0;
+  UNITS.forEach(id=>{
+    const on=!!state[id];
+    if(on) done++;
+    const box=document.getElementById('c-'+id); if(box) box.checked=on;
+    const nv=document.getElementById('nav-'+id); if(nv) nv.classList.toggle('done',on);
+    const ch=document.getElementById('chip-'+id); if(ch) ch.classList.toggle('done',on);
+  });
+  CHAPTERS.filter(c=>c.sub).forEach(c=>{
+    const nv=document.getElementById('nav-'+c.id);
+    if(nv) nv.classList.toggle('done',c.sub.every(s=>state[s]));
+  });
+  const pct=Math.round(done/UNITS.length*100);
+  document.getElementById('pbar').style.width=pct+'%';
+  document.getElementById('ppct').textContent=pct+'%';
+  document.getElementById('pcount').textContent=done+' / '+UNITS.length+' topics';
+}
+UNITS.forEach(id=>{
+  const box=document.getElementById('c-'+id);
+  if(box) box.addEventListener('change',e=>{
+    state[id]=e.target.checked;
+    localStorage.setItem(KEY,JSON.stringify(state));
+    render(); push();
+  });
+});
+function resetAll(){localStorage.removeItem(KEY);Object.keys(state).forEach(k=>delete state[k]);render();}
+const SYNC='java-oops-sync-id';
+const bitsNow=()=>UNITS.map(id=>state[id]?'1':'0').join('');
+function applyBits(bits){
+  if(bits.length!==UNITS.length) return false;
+  UNITS.forEach((id,i)=>{ if(bits[i]==='1') state[id]=true; else delete state[id]; });
+  localStorage.setItem(KEY,JSON.stringify(state)); render(); return true;
+}
+function push(){
+  const id=localStorage.getItem(SYNC); if(!id) return;
+  fetch('/api/progress?code='+id,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({bits:bitsNow()})}).catch(()=>{});
+}
+async function pull(){
+  const id=localStorage.getItem(SYNC); if(!id) return;
+  try{
+    const r=await fetch('/api/progress?code='+id);
+    const {bits}=await r.json();
+    if(bits) applyBits(bits); else push();
+  }catch(e){}
+}
+function syncProgress(){
+  let id=localStorage.getItem(SYNC);
+  if(id){
+    const inp=prompt('Syncing with code:\n\n'+id+'\n\nUse this same code on your other device.\nTo switch, paste a different code. Leave blank to stop syncing.',id);
+    if(inp===null) return;
+    if(!inp.trim()){localStorage.removeItem(SYNC);alert('Sync off. Progress stays on this device.');return;}
+    id=inp.trim().toLowerCase();
+  }else{
+    const suggested=Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10);
+    const inp=prompt('Turn on sync across devices.\n\nPress OK to use this new code, or paste the code from your other device:',suggested);
+    if(inp===null) return;
+    id=inp.trim().toLowerCase();
+  }
+  if(!/^[a-z0-9]{8,64}$/.test(id)){alert('Code must be 8-64 letters/numbers');return;}
+  localStorage.setItem(SYNC,id);
+  pull().then(()=>alert('Sync on.\n\nYour code:\n'+id+'\n\nEnter this code on your other device.'));
+}
+render(); pull();
+</script>
+<script src="auth-sync.js"></script>
+</body>
+</html>

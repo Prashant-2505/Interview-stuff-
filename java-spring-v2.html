@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java + Spring Boot v2 — Complete Tutor &amp; Interview Mastery</title><style>
+:root{
+  --bg:#090e1c;--bg2:#0f172e;--card:#131c36;--card2:#1a2547;--ink:#edf2ff;--muted:#9aa8d4;
+  --line:#263460;--acc:#38bdf8;--acc2:#a78bfa;--good:#34d399;--bad:#fb7185;--warn:#fbbf24;
+  --code-bg:#0a1024;--radius:16px;--shadow:0 12px 32px rgba(0,0,0,.35);
+}
+body.light{
+  --bg:#f4f6fb;--bg2:#e9eef8;--card:#ffffff;--card2:#f1f5fc;--ink:#131c36;--muted:#4f5d80;
+  --line:#d5ddf0;--acc:#0284c7;--acc2:#7c3aed;--good:#059669;--bad:#e11d48;--warn:#d97706;
+  --code-bg:#edf2fa;--shadow:0 8px 24px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(1200px 600px at 10% -10%,rgba(56,189,248,.12) 0%,transparent 60%),
+             radial-gradient(900px 500px at 95% 5%,rgba(167,139,250,.10) 0%,transparent 55%),
+             var(--bg);
+  color:var(--ink);
+  font:16.5px/1.78 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+  transition:background .25s,color .25s;
+}
+a{color:var(--acc)}
+.wrap{display:grid;grid-template-columns:305px 1fr;gap:28px;max-width:1440px;margin:0 auto;padding:22px}
+aside{
+  position:sticky;top:20px;align-self:start;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;max-height:calc(100vh - 40px);overflow-y:auto;
+  box-shadow:var(--shadow);
+}
+main{min-width:0}
+@media(max-width:1000px){
+  .wrap{grid-template-columns:1fr;padding:14px}
+  aside{position:static;max-height:none}
+}
+
+/* Top bar */
+.topbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 18px}
+.langbar{display:flex;gap:8px;flex-wrap:wrap}
+.langbar a,.theme-btn{
+  text-decoration:none;padding:9px 18px;border-radius:99px;font-weight:700;font-size:13.5px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;transition:.2s;
+}
+.langbar a:hover,.theme-btn:hover{transform:translateY(-2px);border-color:var(--acc);color:var(--ink)}
+.langbar a.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#081020;border-color:transparent;
+  box-shadow:0 4px 18px rgba(56,189,248,.3)}
+
+/* Hero */
+header.hero{
+  border:1px solid var(--line);border-radius:24px;padding:34px 32px;margin-bottom:24px;
+  background:linear-gradient(135deg,var(--card2),var(--card));position:relative;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+header.hero:before{
+  content:"";position:absolute;inset:-45%;
+  background:conic-gradient(from 0deg,transparent,rgba(56,189,248,.16),transparent 40%);
+  animation:spin 18s linear infinite;pointer-events:none;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+header.hero>*{position:relative}
+.v2-pill{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;
+  letter-spacing:1.6px;text-transform:uppercase;padding:5px 13px;border-radius:99px;
+  background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(167,139,250,.2));
+  border:1px solid var(--acc);color:var(--acc);margin-bottom:12px;
+}
+h1{margin:0 0 10px;font-size:clamp(28px,4.5vw,42px);letter-spacing:-.6px;line-height:1.15}
+.sub{color:var(--muted);margin:0 0 18px;font-size:16.5px;max-width:760px}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.hstat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:110px}
+.hstat b{display:block;font-size:20px;color:var(--acc);line-height:1.2}
+.hstat span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+/* How to learn guide */
+.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 0}
+@media(max-width:860px){.guide-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.guide-grid{grid-template-columns:1fr}}
+.gcard{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.gcard b{display:block;color:var(--acc);font-size:14px;margin-bottom:4px}
+.gcard span{font-size:13.5px;color:var(--muted);line-height:1.5}
+
+/* Sidebar */
+.courses{margin:0 0 14px}
+aside h3{margin:0 0 8px;font-size:11.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.courses a{
+  display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--muted);
+  font-size:13px;font-weight:600;padding:7px 9px;border-radius:10px;border:1px solid transparent;transition:.15s;
+}
+.courses a:hover{background:var(--card2);color:var(--ink)}
+.courses a.on{background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(167,139,250,.16));border-color:var(--acc);color:var(--ink)}
+.courses a .meta{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.hr{height:1px;background:var(--line);margin:12px 0}
+.bar{height:11px;background:var(--code-bg);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));
+  transition:width .6s cubic-bezier(.2,.9,.2,1);box-shadow:0 0 14px rgba(56,189,248,.5)}
+.pct{font-weight:800;color:var(--acc)}
+.search-box{
+  width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--code-bg);color:var(--ink);font-size:13.5px;margin:10px 0 12px;outline:none;
+}
+.search-box:focus{border-color:var(--acc)}
+.navitem{
+  display:flex;gap:9px;align-items:flex-start;padding:6px 9px;border-radius:9px;color:var(--ink);
+  text-decoration:none;font-size:13.5px;transition:.18s;line-height:1.35;
+}
+.navitem:hover{background:var(--card2);transform:translateX(3px)}
+.navitem.ch-link{font-weight:700;margin-top:6px;color:var(--acc)}
+.navsub{margin-left:16px;font-size:12.8px;color:var(--muted);padding:5px 9px}
+.navsub:hover{color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--line);margin-top:6px;flex:none;transition:.25s}
+.navitem.done .dot{background:var(--good);box-shadow:0 0 9px var(--good)}
+.reset{
+  background:none;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:7px 10px;
+  cursor:pointer;font-size:12px;margin-top:8px;width:100%;font-weight:600;transition:.15s;
+}
+.reset:hover{color:var(--ink);border-color:var(--acc)}
+
+/* Sections & Topics */
+section.chapter{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:28px;margin-bottom:26px;box-shadow:var(--shadow);
+}
+@media(max-width:640px){section.chapter{padding:18px}}
+.tag{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--acc);border:1px solid var(--acc);background:rgba(56,189,248,.1);
+  padding:4px 11px;border-radius:99px;margin-bottom:10px;
+}
+section.chapter>h2{margin:0 0 8px;font-size:29px;letter-spacing:-.4px}
+.ch-intro{color:var(--muted);font-size:16px;margin:0 0 18px}
+.parts{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 6px}
+.parts a{
+  font-size:12.5px;text-decoration:none;background:var(--code-bg);border:1px solid var(--line);
+  color:var(--muted);padding:5px 11px;border-radius:99px;transition:.2s;font-weight:600;
+}
+.parts a:hover{color:var(--acc);border-color:var(--acc);transform:translateY(-2px)}
+.parts a.done{color:var(--good);border-color:var(--good)}
+
+article.topic{margin-top:34px;padding-top:10px;border-top:1px solid var(--line)}
+article.topic:first-of-type{border-top:none;margin-top:18px}
+.part{
+  padding:16px 20px;border-radius:14px;position:relative;overflow:hidden;margin-bottom:18px;
+  background:linear-gradient(100deg,var(--card2),var(--bg2));border:1px solid var(--line);
+}
+.part:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.part-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.part .pn{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);font-weight:800}
+.part h3{margin:4px 0 3px;font-size:23px;color:var(--ink)}
+.part-sub{margin:0;color:var(--muted);font-size:14.5px}
+
+.lvl{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.lvl-beg{background:rgba(52,211,153,.15);color:var(--good);border:1px solid rgba(52,211,153,.4)}
+.lvl-int{background:rgba(56,189,248,.15);color:var(--acc);border:1px solid rgba(56,189,248,.4)}
+.lvl-adv{background:rgba(167,139,250,.15);color:var(--acc2);border:1px solid rgba(167,139,250,.4)}
+.lvl-mas{background:rgba(251,191,36,.15);color:var(--warn);border:1px solid rgba(251,191,36,.4)}
+
+/* Tutor Cards */
+.card-lbl{font-size:11.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.def-card{
+  border:1px solid var(--acc);border-radius:16px;padding:18px 20px;margin:14px 0;
+  background:linear-gradient(155deg,rgba(56,189,248,.11),var(--bg2) 70%);
+}
+.def-card .card-lbl{color:var(--acc)}
+.def-text{font-size:17.5px;line-height:1.7;margin:0;color:var(--ink);font-weight:500}
+
+.analogy-box{
+  border-left:4px solid var(--acc2);background:rgba(167,139,250,.09);
+  border-radius:0 14px 14px 0;padding:15px 18px;margin:14px 0;
+}
+.analogy-box .card-lbl{color:var(--acc2)}
+.analogy-box p{margin:0}
+
+.example-box{
+  border:1px solid var(--line);border-left:4px solid var(--acc);background:var(--bg2);
+  border-radius:0 14px 14px 0;padding:15px 18px;margin:14px 0;
+}
+.example-box .card-lbl{color:var(--acc)}
+
+.break-box{
+  border-left:4px solid var(--bad);background:rgba(251,113,133,.09);
+  border-radius:0 14px 14px 0;padding:15px 18px;margin:14px 0;
+}
+.break-box .card-lbl{color:var(--bad)}
+.break-box p{margin:0}
+
+.rule-box{
+  border-left:4px solid var(--good);background:rgba(52,211,153,.10);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:14px 0;
+}
+.rule-box .card-lbl{color:var(--good)}
+.rule-box p{margin:0;font-weight:600;font-size:16px}
+
+.teach-body h4,.subh{margin:18px 0 8px;font-size:17px;color:var(--acc)}
+.teach-body p{margin:9px 0}
+.teach-body ul,.teach-body ol{margin:8px 0;padding-left:22px}
+.teach-body li{margin:6px 0}
+code{
+  background:var(--code-bg);border:1px solid var(--line);padding:2px 6px;border-radius:6px;
+  font-size:13.5px;color:var(--acc);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.ascii{
+  background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--acc);
+  border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto;
+  font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--ink);white-space:pre;
+}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--card2);color:var(--acc);font-weight:700}
+
+/* Q&A */
+.qa{border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden;background:var(--card2)}
+.qa summary{
+  cursor:pointer;padding:12px 15px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center;
+}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:before{
+  content:"Q";flex:none;width:24px;height:24px;border-radius:7px;background:var(--acc2);color:#090e1c;
+  display:grid;place-items:center;font-size:12px;font-weight:800;
+}
+.qa[open] summary{border-bottom:1px solid var(--line)}
+.qa .ans{padding:12px 16px 14px 48px;color:var(--ink);opacity:.93}
+
+.done-row{
+  display:flex;align-items:center;gap:11px;margin:18px 0 4px;padding:11px 15px;
+  border:1px dashed var(--line);border-radius:12px;background:var(--bg2);
+}
+.done-row input{width:19px;height:19px;accent-color:var(--good);cursor:pointer}
+.done-row label{cursor:pointer;font-weight:600;font-size:14.5px}
+
+/* ===== INTERACTIVE ANIMATION STAGES ===== */
+.anim-stage{
+  background:var(--code-bg);border:1px solid var(--line);border-radius:16px;
+  padding:18px;margin:16px 0;position:relative;overflow:hidden;
+}
+.anim-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.anim-title{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--acc)}
+.anim-controls{display:flex;gap:8px;flex-wrap:wrap}
+.abtn{
+  background:var(--card2);border:1px solid var(--line);color:var(--ink);padding:6px 13px;
+  border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.18s;
+}
+.abtn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
+.abtn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#081020;border-color:transparent}
+.abtn.primary:hover{color:#081020;filter:brightness(1.08)}
+.abtn.danger{border-color:var(--bad);color:var(--bad)}
+.abtn.active{border-color:var(--acc);background:rgba(56,189,248,.18);color:var(--acc)}
+.anim-status{
+  margin-top:12px;padding:9px 13px;border-radius:10px;background:var(--card);
+  border:1px solid var(--line);font-size:13.5px;color:var(--muted);min-height:38px;
+}
+.anim-status b{color:var(--ink)}
+
+/* Shared animated nodes & flow pipes */
+.aflow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 4px}
+.anode{
+  background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:10px 14px;
+  text-align:center;min-width:98px;font-size:13px;font-weight:700;transition:.3s;position:relative;
+}
+.anode small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
+.anode.glow{border-color:var(--acc);box-shadow:0 0 18px rgba(56,189,248,.45);transform:scale(1.05)}
+.anode.ok{border-color:var(--good);box-shadow:0 0 16px rgba(52,211,153,.35)}
+.anode.dead{border-color:var(--bad);background:rgba(251,113,133,.15);opacity:.65;text-decoration:line-through}
+.anode.warn{border-color:var(--warn);box-shadow:0 0 16px rgba(251,191,36,.35)}
+.apipe{width:46px;height:3px;background:var(--line);position:relative;border-radius:99px}
+.apipe.live{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.apipe.live:after{
+  content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 10px var(--acc);animation:dotMove 1.4s linear infinite;
+}
+.apipe.cut{background:repeating-linear-gradient(90deg,var(--bad) 0 6px,transparent 6px 12px)}
+@keyframes dotMove{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+
+.meter{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:6px}
+.meter>i{display:block;height:100%;background:var(--good);transition:width .35s,background .35s}
+
+/* Interactive visual grid helpers */
+.anim-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.anim-grid2{grid-template-columns:1fr}}
+.anim-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.anim-box h5{margin:0 0 10px;font-size:13px;color:var(--acc);text-transform:uppercase;letter-spacing:1px}
+
+/* Token bucket */
+.bucket{
+  width:120px;height:110px;border:3px solid var(--acc);border-top:none;border-radius:0 0 18px 18px;
+  margin:0 auto;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;
+  gap:6px;padding:10px;background:rgba(56,189,248,.05);
+}
+.tok{
+  width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--good),var(--acc));
+  box-shadow:0 0 8px rgba(52,211,153,.6);animation:popIn .25s ease-out;
+}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* LRU slots */
+.lru-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.lru-slot{
+  width:72px;height:66px;border-radius:12px;border:2px solid var(--acc);background:var(--card2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:18px;
+  transition:.3s;
+}
+.lru-slot small{font-size:10px;color:var(--muted);font-weight:600}
+.lru-slot.evict{border-color:var(--bad);background:rgba(251,113,133,.2)}
+
+/* Bloom filter bits */
+.bit-row{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.bit-cell{
+  width:34px;height:42px;border-radius:8px;border:1px solid var(--line);background:var(--card2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:14px;
+  transition:.25s;
+}
+.bit-cell small{font-size:9px;color:var(--muted)}
+.bit-cell.on{background:rgba(52,211,153,.22);border-color:var(--good);color:var(--good)}
+.bit-cell.hi{box-shadow:0 0 12px var(--acc);border-color:var(--acc);transform:translateY(-3px)}
+
+/* Timeline lanes */
+.tl-row{display:grid;grid-template-columns:125px 1fr;gap:10px;align-items:center;margin:8px 0}
+.tl-lbl{font-size:12.5px;font-weight:700;color:var(--ink)}
+.tl-track{height:28px;background:var(--card);border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden}
+.tl-msg{
+  position:absolute;top:4px;height:18px;padding:0 8px;border-radius:5px;font-size:11px;font-weight:700;
+  display:flex;align-items:center;color:#081020;white-space:nowrap;transition:left .8s linear;
+}
+
+/* OSI envelopes */
+.osi-stack{display:flex;flex-direction:column;gap:6px;max-width:560px;margin:0 auto}
+.osi-layer{
+  display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);font-size:13.5px;transition:.25s;
+}
+.osi-layer.active{border-color:var(--acc);background:rgba(56,189,248,.16);transform:translateX(8px)}
+.osi-num{
+  width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#081020;font-weight:800;display:grid;place-items:center;font-size:12px;flex:none;
+}
+
+/* Queue buffer */
+.q-belt{
+  display:flex;gap:6px;align-items:center;min-height:42px;padding:6px 10px;border-radius:10px;
+  border:2px dashed var(--acc2);background:rgba(167,139,250,.06);flex-wrap:wrap;
+}
+.q-item{
+  width:22px;height:22px;border-radius:6px;background:var(--acc2);color:#081020;
+  font-size:11px;font-weight:800;display:grid;place-items:center;animation:popIn .2s ease-out;
+}
+
+/* Circuit breaker states */
+.cb-states{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:10px 0}
+.cb-pill{
+  padding:12px 20px;border-radius:14px;border:2px solid var(--line);background:var(--card);
+  font-weight:800;font-size:14px;opacity:.45;transition:.3s;text-align:center;
+}
+.cb-pill.on-closed{opacity:1;border-color:var(--good);color:var(--good);box-shadow:0 0 18px rgba(52,211,153,.35)}
+.cb-pill.on-open{opacity:1;border-color:var(--bad);color:var(--bad);box-shadow:0 0 18px rgba(251,113,133,.35)}
+.cb-pill.on-half{opacity:1;border-color:var(--warn);color:var(--warn);box-shadow:0 0 18px rgba(251,191,36,.35)}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* Full 45-Min Step-by-Step Interview Blueprints */
+.blueprint{
+  border:2px solid var(--acc);border-radius:16px;margin:18px 0;overflow:hidden;
+  background:linear-gradient(160deg,rgba(56,189,248,.07),var(--card) 55%);
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.blueprint summary{
+  cursor:pointer;padding:14px 18px;font-weight:800;font-size:15.5px;color:var(--acc);
+  background:rgba(56,189,248,.10);border-bottom:1px solid var(--line);list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.blueprint summary::-webkit-details-marker{display:none}
+.blueprint summary:after{content:"▾";font-size:16px;transition:.2s}
+.blueprint[open] summary:after{transform:rotate(180deg)}
+.bp-body{padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.bp-step{
+  background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--acc2);
+  border-radius:0 12px 12px 0;padding:12px 15px;
+}
+.bp-step ul{margin:6px 0 0;padding-left:20px}
+.bp-step li{margin:4px 0}
+.bp-num{
+  display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--acc2);margin-bottom:4px;
+}
+</style></head>
+<body><div class="wrap">
+<aside>
+  <div class="courses">
+    <h3>Courses</h3>
+    <a class="on" href="java-spring-v2.html"><span>🍃</span><span>Java + Spring Boot v2<span class="meta">9 chapters · 30 topics · 11 interactive labs</span></span></a>
+    <a href="java-oops-v2.html"><span>☕</span><span>Java OOP v2 (Tutor)<span class="meta">8 chapters · 20 topics · 4 labs</span></span></a>
+    <a href="english-v2.html"><span>🚀</span><span>HLD English v2 (Tutor)<span class="meta">18 chapters · 158 topics · 40 animations</span></span></a>
+    <a href="lld-v2.html"><span>📐</span><span>LLD v2 (Tutor)<span class="meta">11 chapters · 53 topics · 16 animations</span></span></a>
+    <a href="java-interview.html"><span>⚡</span><span>Java + Spring v1<span class="meta">Original edition</span></span></a>
+    <div class="hr"></div>
+  </div>
+  <h3>Your Java + Spring Progress</h3>
+  <div class="bar"><i id="pbar"></i></div>
+  <div style="font-size:13.5px"><span class="pct" id="ppct">0%</span> <span style="color:var(--muted)">· <span id="pcount">0 / 30</span></span></div>
+  <input class="search-box" type="search" placeholder="🔍 Search (e.g. Transactional, HashMap, N+1)..." oninput="filterNav(this.value)">
+  <h3>Chapters</h3><nav id="nav"><a href="#ch1" class="navitem ch-link"><span class="dot"></span><span>1. Core Java Mastery</span></a>
+    <a href="#j-string" class="navitem navsub" id="nav-j-string"><span class="dot"></span><span>1.1 String Pool & Immutability</span></a>
+    <a href="#j-passby" class="navitem navsub" id="nav-j-passby"><span class="dot"></span><span>1.2 Pass-by-Value Trap</span></a>
+    <a href="#j-staticfinal" class="navitem navsub" id="nav-j-staticfinal"><span class="dot"></span><span>1.3 static, final & Exceptions</span></a>
+    <a href="#ch2" class="navitem ch-link"><span class="dot"></span><span>2. Collections & Java 8–21</span></a>
+    <a href="#j-hashmap" class="navitem navsub" id="nav-j-hashmap"><span class="dot"></span><span>2.1 HashMap & Treeify Internals</span></a>
+    <a href="#j-chm" class="navitem navsub" id="nav-j-chm"><span class="dot"></span><span>2.2 ConcurrentHashMap & Lists</span></a>
+    <a href="#j-streams" class="navitem navsub" id="nav-j-streams"><span class="dot"></span><span>2.3 Streams, Lambdas & Optional</span></a>
+    <a href="#j-modern" class="navitem navsub" id="nav-j-modern"><span class="dot"></span><span>2.4 Java 17–21 (Records & VThreads)</span></a>
+    <a href="#ch3" class="navitem ch-link"><span class="dot"></span><span>3. JVM & Garbage Collection</span></a>
+    <a href="#j-jvm" class="navitem navsub" id="nav-j-jvm"><span class="dot"></span><span>3.1 JVM Heap, Metaspace & GC</span></a>
+    <a href="#j-oom" class="navitem navsub" id="nav-j-oom"><span class="dot"></span><span>3.2 Memory Leaks & OOM Triage</span></a>
+    <a href="#ch4" class="navitem ch-link"><span class="dot"></span><span>4. Multithreading & JMM</span></a>
+    <a href="#j-thread" class="navitem navsub" id="nav-j-thread"><span class="dot"></span><span>4.1 Thread Lifecycle & synchronized</span></a>
+    <a href="#j-volatile" class="navitem navsub" id="nav-j-volatile"><span class="dot"></span><span>4.2 volatile & Happens-Before</span></a>
+    <a href="#j-deadlock" class="navitem navsub" id="nav-j-deadlock"><span class="dot"></span><span>4.3 Deadlock & Lock Ordering</span></a>
+    <a href="#ch5" class="navitem ch-link"><span class="dot"></span><span>5. Concurrency Utilities</span></a>
+    <a href="#j-exec" class="navitem navsub" id="nav-j-exec"><span class="dot"></span><span>5.1 ExecutorService & ThreadPools</span></a>
+    <a href="#j-cf" class="navitem navsub" id="nav-j-cf"><span class="dot"></span><span>5.2 CompletableFuture Async</span></a>
+    <a href="#j-locks" class="navitem navsub" id="nav-j-locks"><span class="dot"></span><span>5.3 ReentrantLock, Atomic & Latch</span></a>
+    <a href="#ch6" class="navitem ch-link"><span class="dot"></span><span>6. Spring Core & Boot Internals</span></a>
+    <a href="#s-ioc" class="navitem navsub" id="nav-s-ioc"><span class="dot"></span><span>6.1 IoC & Dependency Injection</span></a>
+    <a href="#s-bean" class="navitem navsub" id="nav-s-bean"><span class="dot"></span><span>6.2 Bean Scopes & Full Lifecycle</span></a>
+    <a href="#s-ann" class="navitem navsub" id="nav-s-ann"><span class="dot"></span><span>6.3 Essential Spring Annotations</span></a>
+    <a href="#s-auto" class="navitem navsub" id="nav-s-auto"><span class="dot"></span><span>6.4 How Auto-Configuration Works</span></a>
+    <a href="#s-aop" class="navitem navsub" id="nav-s-aop"><span class="dot"></span><span>6.5 Spring AOP & Dynamic Proxies</span></a>
+    <a href="#ch7" class="navitem ch-link"><span class="dot"></span><span>7. REST, JPA, @Transactional & Security</span></a>
+    <a href="#s-rest" class="navitem navsub" id="nav-s-rest"><span class="dot"></span><span>7.1 REST, Filters & Global Errors</span></a>
+    <a href="#s-txn" class="navitem navsub" id="nav-s-txn"><span class="dot"></span><span>7.2 @Transactional & Proxy Trap</span></a>
+    <a href="#s-jpa" class="navitem navsub" id="nav-s-jpa"><span class="dot"></span><span>7.3 Spring Data JPA & N+1 Problem</span></a>
+    <a href="#s-sec" class="navitem navsub" id="nav-s-sec"><span class="dot"></span><span>7.4 Spring Security & Stateless JWT</span></a>
+    <a href="#ch8" class="navitem ch-link"><span class="dot"></span><span>8. Production Spring Boot</span></a>
+    <a href="#s-hikari" class="navitem navsub" id="nav-s-hikari"><span class="dot"></span><span>8.1 HikariCP, Redis Cache & Profiles</span></a>
+    <a href="#s-resil" class="navitem navsub" id="nav-s-resil"><span class="dot"></span><span>8.2 Resilience4j, Actuator & Testing</span></a>
+    <a href="#ch9" class="navitem ch-link"><span class="dot"></span><span>🏆 9. Top 30 Java & Spring Interview Q&A</span></a>
+    <a href="#q-core" class="navitem navsub" id="nav-q-core"><span class="dot"></span><span>9.1 Round 1: Core Java & Collections (10 Qs)</span></a>
+    <a href="#q-conc" class="navitem navsub" id="nav-q-conc"><span class="dot"></span><span>9.2 Round 2: JVM & Concurrency (10 Qs)</span></a>
+    <a href="#q-spring" class="navitem navsub" id="nav-q-spring"><span class="dot"></span><span>9.3 Round 3: Spring Boot & Production (10 Qs)</span></a>
+    <a href="#q-quiz" class="navitem navsub" id="nav-q-quiz"><span class="dot"></span><span>9.4 Interactive 12-Q Mastery Quiz</span></a></nav>
+  <button class="reset" onclick="resetAll()">↺ Reset Java + Spring v2</button>
+</aside>
+<main>
+  <div class="topbar">
+    <div class="langbar">
+      <a href="index.html">← Home</a>
+      <a href="java-spring-v2.html" class="on">🍃 Java + Spring Boot v2</a>
+      <a href="java-oops-v2.html">☕ Java OOP v2</a>
+      <a href="lld-v2.html">📐 LLD v2</a>
+      <a href="english-v2.html">🚀 HLD v2</a>
+    </div>
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">☀️ Light Mode</button>
+  </div>
+  <header class="hero">
+    <span class="v2-pill">✨ Version 2 · Complete Java &amp; Spring Boot Tutor + Top 30 Interview Q&amp;A</span>
+    <h1>Java &amp; Spring Boot: Zero to Senior Interview Master</h1>
+    <p class="sub">Crystal-clear plain English covering <b>Core Java</b>, <b>Collections &amp; Streams</b>, <b>JVM &amp; GC</b>, <b>Multithreading</b>, <b>Spring Core &amp; AOP</b>, <b>@Transactional</b>, <b>JPA N+1</b>, <b>Spring Security JWT</b>, <b>Production Tuning</b>, and the <b>Top 30 Interview Questions</b> — with 11 interactive animations &amp; labs!</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>9</b><span>Chapters</span></div>
+      <div class="hstat"><b>30</b><span>Master Modules</span></div>
+      <div class="hstat"><b>11</b><span>Interactive Labs</span></div>
+      <div class="hstat"><b>30+</b><span>Interview Q&amp;A</span></div>
+    </div>
+  </header>
+  <section class="chapter" id="ch1"><div class="ch-head"><span class="tag">Chapter 1 · Core Java</span><h2>1. Core Java Mastery</h2><p class="ch-intro">The foundational Core Java mechanics interviewers use in the first 10 minutes to separate real Java engineers from surface-level coders.</p></div>
+
+  <article class="topic" id="j-string">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">1.1 · Strings</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>String Pool, Immutability &amp; StringBuilder</h3>
+      <p class="part-sub">1.1 · Strings — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Java Strings are immutable objects cached in the String Constant Pool so identical literals share one memory slot; use <code>StringBuilder</code> (non-thread-safe, fast) for loops instead of <code>+</code> concatenation.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>The String Pool is a shared library of reusable rubber stamps: printing <code>"OK"</code> 10,000 times reuses 1 stamp instead of carving 10,000 new stamps!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-sp">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: String Constant Pool (== vs .equals())</span>
+    <div class="anim-controls">
+      <button class="abtn primary" onclick="strTest('lit')">String s1="hi"; s2="hi" (s1==s2?)</button>
+      <button class="abtn danger" onclick="strTest('new')">String s3 = new String("hi") (s1==s3?)</button>
+    </div>
+  </div>
+  <div class="aflow">
+    <div class="anode ok" id="sp-pool">String Pool<small>"hi" @#0x10</small></div>
+    <div class="anode" id="sp-heap">Regular Heap<small>new String("hi") @#0x99</small></div>
+  </div>
+  <div class="anim-status" id="sp-status">Test why <code>==</code> checks memory address while <code>.equals()</code> checks text content!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>Why Immutable?</b> String Pool safety, cached <code>hashCode()</code> for ultra-fast HashMap keys, thread-safety, and security (URLs/DB passwords cannot be swapped mid-call).</li><li><b><code>String</code> vs <code>StringBuilder</code> vs <code>StringBuffer</code>:</b> Immutable vs Mutable fast (use in loops) vs Mutable synchronized (legacy, rarely needed).</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Concatenating inside a 10,000-iteration loop with <code>s += item</code> creates 10,000 temporary String objects (O(N²)); <code>StringBuilder</code> does it in O(N)!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Comparing Strings with <code>==</code> works by accident for literals and mysteriously fails when Strings arrive from JSON/DB!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Always compare Strings with <code>.equals()</code>, and always use <code>StringBuilder</code> in loops.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What does <code>s3.intern()</code> do?</summary><div class="ans">It checks the String Pool for an equal String and returns the pooled reference (adding it to the pool if absent).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-string">
+      <label for="c-j-string">Mark "String Pool, Immutability &amp; StringBuilder" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="j-passby">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">1.2 · Classic Trap</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Java Is ALWAYS Pass-by-Value!</h3>
+      <p class="part-sub">1.2 · Classic Trap — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Java NEVER passes variables by reference — for primitives it copies the value, and for objects it copies the <i>value of the reference (memory address)</i>.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>You photocopy a map showing where your house is and hand the copy to a friend. Your friend can paint your house blue (mutate object fields), but if they scribble a DIFFERENT address on their photocopy (reassign parameter), YOUR original map still points to your house!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <div class="ascii">void trick(List&lt;String&gt; list) {
+    list.add("A");        // ✅ Mutates the caller's actual List on the Heap!
+    list = new ArrayList&lt;&gt;(); // ❌ Only reassigns the LOCAL copy of the reference!
+}</div>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Explaining this clearly in 20 seconds ('Java passes object references by value') is one of the fastest ways to earn instant credibility in a Java interview.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Believing Java is pass-by-reference leads to writing swap methods like <code>swap(User a, User b)</code> that do literally nothing!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Java is 100% Pass-by-Value: mutating fields affects the caller; reassigning the parameter never does.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Why can't you write a classic C++ <code>swap(int a, int b)</code> in Java?</summary><div class="ans">Because <code>a</code> and <code>b</code> are copied values — swapping local copies has zero effect outside the method.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-passby">
+      <label for="c-j-passby">Mark "Java Is ALWAYS Pass-by-Value!" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="j-staticfinal">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">1.3 · Keywords &amp; Errors</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>static, final &amp; Checked vs. Unchecked Exceptions</h3>
+      <p class="part-sub">1.3 · Keywords &amp; Errors — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text"><code>static</code> belongs to the Class (not instances); <code>final</code> prevents reassignment/overriding/subclassing; Checked Exceptions force compile-time handling while Unchecked (<code>RuntimeException</code>) represent programming or domain failures.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>A Checked Exception is a mandatory seatbelt alarm you MUST deal with before driving; an Unchecked Exception is hitting a pothole at runtime!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>Checked (<code>IOException</code>, <code>SQLException</code>):</b> Must be caught or declared in <code>throws</code>.</li><li><b>Unchecked (<code>RuntimeException</code>, <code>NullPointerException</code>, <code>IllegalArgumentException</code>):</b> Preferred in modern Spring Boot apps — also the ONLY ones that trigger <code>@Transactional</code> rollback by default!</li><li><b>Always use <code>try-with-resources</code></b> (<code>AutoCloseable</code>) to auto-close DB connections and file streams!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Throwing a custom unchecked <code>OrderNotFoundException extends RuntimeException</code> keeps Spring service signatures clean and maps cleanly to HTTP 404 via <code>@RestControllerAdvice</code>.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Catching <code>Exception</code> and doing nothing (<code>catch(Exception e) {}</code>) hides production outages.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Use Unchecked custom domain exceptions in Spring + <code>try-with-resources</code> for all I/O.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can a <code>finally</code> block be skipped?</summary><div class="ans">Only if the JVM crashes, <code>System.exit(0)</code> is called, or the thread is killed — otherwise <code>finally</code> ALWAYS executes, even after a <code>return</code> statement!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-staticfinal">
+      <label for="c-j-staticfinal">Mark "static, final &amp; Checked vs. Unchecked Exceptions" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch2"><div class="ch-head"><span class="tag">Chapter 2 · Collections &amp; Modern Java</span><h2>2. Collections Internals &amp; Java 8–21</h2><p class="ch-intro">How <code>HashMap</code> and <code>ConcurrentHashMap</code> really work under the hood, plus Streams, Optional, Records, and Java 21 Virtual Threads.</p></div>
+
+  <article class="topic" id="j-hashmap">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">2.1 · #1 Collections Q</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>HashMap Internals (Buckets, Load Factor &amp; Treeify)</h3>
+      <p class="part-sub">2.1 · #1 Collections Q — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Java's <code>HashMap</code> is an array of buckets indexed by <code>hash(key) &amp; (n-1)</code>; collisions form a LinkedList that Java 8 automatically upgrades into a balanced Red-Black Tree at 8 nodes (when capacity ≥ 64).</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Like 16 mail cubbies sorted by last-name hash: usually 1 letter sits per cubby (O(1) lookup!). If 8 letters pile into one cubby, Java automatically alphabetizes them into a mini search tree (O(log N))!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-hm">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: Java 8+ HashMap Bucket &amp; Treeify (at 8 Nodes!)</span>
+    <div class="anim-controls">
+      <button class="abtn primary" onclick="hmAdd()">➕ Insert Colliding Key into Bucket #3</button>
+      <button class="abtn" onclick="hmReset()">↺ Reset Bucket</button>
+    </div>
+  </div>
+  <div class="aflow">
+    <div class="anode ok">hash(key) &amp; (n-1)<small>Index = Bucket #3</small></div>
+    <div class="apipe live"></div>
+    <div class="anode ok" id="hm-bkt">Bucket #3: LinkedList (2 nodes)<small>Lookup: O(2)</small></div>
+  </div>
+  <div class="anim-status" id="hm-status">Keep clicking <b>Insert Colliding Key</b> until you hit 8 nodes to watch Java 8 upgrade the bucket into a Red-Black Tree!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>Default Capacity &amp; Load Factor:</b> Starts at <b>16 buckets</b>, load factor <b>0.75</b> → resizes (doubles to 32, 64…) at 12 entries (<code>16 × 0.75</code>).</li><li><b>Why power-of-2 capacity?</b> So <code>hash &amp; (n - 1)</code> works as a super-fast bitwise modulo!</li><li><b>Thread Safety:</b> <code>HashMap</code> is NOT thread-safe — concurrent puts can corrupt links or lose entries. Use <code>ConcurrentHashMap</code>!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Pre-sizing <code>new HashMap&lt;&gt;(expectedSize)</code> avoids expensive array re-hashing when loading 100,000 items.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Using a mutable key in a <code>HashMap</code> permanently orphans the entry if a field used in <code>hashCode()</code> changes.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>HashMap = Array of Buckets + 0.75 Load Factor + Java 8 Treeify at 8 nodes (O(1) avg, O(log N) worst).</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>How does <code>LinkedHashMap</code> power an LRU Cache in 5 lines of Java?</summary><div class="ans">Pass <code>accessOrder = true</code> and override <code>removeEldestEntry(e) -&gt; size() &gt; capacity</code>!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-hashmap">
+      <label for="c-j-hashmap">Mark "HashMap Internals (Buckets, Load Factor &amp; Treeify)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="j-chm">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">2.2 · Thread-Safe Collections</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>ConcurrentHashMap, ArrayList vs. LinkedList &amp; Fail-Fast</h3>
+      <p class="part-sub">2.2 · Thread-Safe Collections — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text"><code>ConcurrentHashMap</code> delivers high-concurrency thread safety using lock-free reads and fine-grained CAS + per-bucket <code>synchronized</code> writes (Java 8+) — never locking the entire map!</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p><code>Collections.synchronizedMap()</code> puts ONE lock on the entire supermarket door (1 shopper at a time). <code>ConcurrentHashMap</code> puts tiny locks only on the single shelf bin being updated!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b><code>ConcurrentHashMap</code> rules:</b> Does NOT allow <code>null</code> keys or values (so <code>get(k) == null</code> unambiguously means "absent" under concurrency!).</li><li><b><code>ArrayList</code> vs <code>LinkedList</code>:</b> Use <code>ArrayList</code> 99% of the time (contiguous CPU-cache-friendly memory, O(1) random access); <code>LinkedList</code> has terrible cache locality.</li><li><b>Fail-Fast vs Fail-Safe Iterators:</b> <code>ArrayList</code>/<code>HashMap</code> throw <code>ConcurrentModificationException</code> if modified while iterating; <code>CopyOnWriteArrayList</code> and <code>ConcurrentHashMap</code> are weakly consistent / fail-safe!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Use <code>map.computeIfAbsent(key, k -> new AtomicLong())</code> on <code>ConcurrentHashMap</code> for atomic, race-free initialization!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Calling <code>if (!chm.containsKey(k)) chm.put(k, v)</code> is STILL a race condition! Use atomic <code>putIfAbsent</code> or <code>computeIfAbsent</code>.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Always use <code>ConcurrentHashMap</code> (with atomic <code>computeIfAbsent</code>) for shared caches, and <code>ArrayList</code> over <code>LinkedList</code>.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is <code>CopyOnWriteArrayList</code> best for?</summary><div class="ans">Tiny lists that are read 10,000× more often than modified (like Event Listener / Observer lists) — reads are 100% lock-free!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-chm">
+      <label for="c-j-chm">Mark "ConcurrentHashMap, ArrayList vs. LinkedList &amp; Fail-Fast" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="j-streams">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">2.3 · Functional Java</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Streams, Lambdas &amp; Optional</h3>
+      <p class="part-sub">2.3 · Functional Java — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Java Streams process collections declaratively using lazy intermediate operations (<code>filter</code>, <code>map</code>, <code>flatMap</code>) triggered by a terminal operation (<code>toList</code>, <code>reduce</code>, <code>groupingBy</code>); <code>Optional&lt;T&gt;</code> explicitly models nullable return values.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>A Stream is a factory conveyor belt that doesn't even switch on until a packing box (Terminal Op) is placed at the end!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-st">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: Java Stream Lazy Pipeline (Filter → Map → Collect)</span>
+    <div class="anim-controls">
+      <button class="abtn danger" onclick="streamRun(false)">💤 Intermediate Ops ONLY (No Terminal)</button>
+      <button class="abtn primary" onclick="streamRun(true)">⚡ Add .toList() (Terminal Op!)</button>
+    </div>
+  </div>
+  <div class="aflow">
+    <div class="anode" id="st-1">.filter(price &gt; 100)<small>Intermediate (Lazy)</small></div>
+    <div class="apipe live"></div>
+    <div class="anode" id="st-2">.map(Order::id)<small>Intermediate (Lazy)</small></div>
+    <div class="apipe live"></div>
+    <div class="anode" id="st-3">.toList()<small>Terminal (Triggers!)</small></div>
+  </div>
+  <div class="anim-status" id="st-status">Compare building a Stream pipeline WITHOUT vs WITH a terminal operation!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b><code>map</code> vs <code>flatMap</code>:</b> <code>map</code> transforms 1 item → 1 item; <code>flatMap</code> transforms 1 item → Stream of items and flattens nested lists (<code>List&lt;List&lt;Item&gt;&gt; → List&lt;Item&gt;</code>)!</li><li><b><code>Optional</code> best practices:</b> Use ONLY as method return types (never as fields or method params!), and prefer <code>orElseGet(() -> expensive())</code> over <code>orElse(expensive())</code> (which ALWAYS executes even when present!).</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>orders.stream().filter(o -> o.paid()).collect(Collectors.groupingBy(Order::city, Collectors.counting()))</code> replaces 25 lines of nested loops cleanly.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Using <code>parallelStream()</code> inside a Spring web request steals threads from the shared JVM <code>ForkJoinPool.commonPool()</code> and stalls other HTTP requests!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Streams are lazy &amp; single-use; use <code>orElseGet()</code> for lazy fallbacks; avoid <code>parallelStream()</code> for blocking I/O!</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is the trap with <code>optional.orElse(createDefault())</code>?</summary><div class="ans"><code>createDefault()</code> is ALWAYS evaluated eagerly — even if the Optional is present! Always use <code>orElseGet(() -> createDefault())</code> for method calls.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-streams">
+      <label for="c-j-streams">Mark "Streams, Lambdas &amp; Optional" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="j-modern">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">2.4 · Java 17–21</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Modern Java (17–21): Records, Pattern Matching &amp; Virtual Threads</h3>
+      <p class="part-sub">2.4 · Java 17–21 — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Modern LTS Java (17 &amp; 21) brings immutable <code>record</code>s, <code>sealed</code> hierarchies, exhaustive Pattern Matching <code>switch</code>, and Project Loom <b>Virtual Threads</b> (<code>spring.threads.virtual.enabled=true</code>).</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Traditional OS threads are heavy delivery trucks (1 MB RAM each, max ~2,000 per server). Java 21 Virtual Threads are lightweight drones (a few KB each — you can fly 1,000,000 at once!)</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>Virtual Threads (Java 21):</b> Managed by the JVM, not the OS! When a virtual thread blocks on a JDBC query or HTTP call, it automatically unmounts from its OS carrier thread so another virtual thread runs — giving WebFlux-level scalability with simple synchronous Spring MVC code!</li><li><b>Pinning Watchout:</b> Avoid long blocking I/O inside <code>synchronized</code> blocks on Java 21 (use <code>ReentrantLock</code> instead so virtual threads don't pin the carrier thread; fixed further in Java 24!).</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Enabling 1 line in Spring Boot 3.2+: <code>spring.threads.virtual.enabled=true</code> switches Tomcat &amp; <code>@Async</code> to Virtual Threads immediately!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Using heavy OS thread pools for thousands of slow downstream HTTP calls wastes gigabytes of RAM sitting idle.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Java 21 Virtual Threads = simple blocking code + millions of concurrent I/O tasks with zero reactive WebFlux headaches.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Do Virtual Threads make CPU-bound math faster?</summary><div class="ans">No! Virtual Threads scale <i>I/O-bound</i> waiting (DB, HTTP, Redis). For CPU-bound math, you are still limited by physical CPU cores.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-modern">
+      <label for="c-j-modern">Mark "Modern Java (17–21): Records, Pattern Matching &amp; Virtual Threads" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch3"><div class="ch-head"><span class="tag">Chapter 3 · JVM Internals</span><h2>3. JVM Memory Model &amp; Garbage Collection</h2><p class="ch-intro">How the JVM allocates memory, runs Generational GC, and how to diagnose production OutOfMemoryErrors.</p></div>
+
+  <article class="topic" id="j-jvm">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">3.1 · Heap &amp; GC</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>JVM Memory Areas &amp; Garbage Collectors (G1GC vs. ZGC)</h3>
+      <p class="part-sub">3.1 · Heap &amp; GC — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">The JVM divides memory into thread-private Stacks, shared Heap (Young Gen: Eden + Survivors, and Old Gen), and native-memory Metaspace (class metadata), automatically reclaiming unreachable objects via Garbage Collection.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Eden is your kitchen countertop (95% of wrappers get tossed in seconds); Survivor is a 1-day shelf; Old Gen is the pantry for long-lived jars!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-jvm">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: JVM Generational Heap &amp; Garbage Collection</span>
+    <div class="anim-controls">
+      <button class="abtn primary" onclick="jvmAlloc()">📦 Allocate Request Objects (Eden)</button>
+      <button class="abtn" onclick="jvmMinorGc()">🧹 Trigger Minor GC</button>
+    </div>
+  </div>
+  <div class="aflow">
+    <div class="anode ok" id="jv-eden">Eden (Young)<small id="jv-edens">0% full</small></div>
+    <div class="apipe live"></div>
+    <div class="anode" id="jv-surv">Survivor S0/S1<small id="jv-survs">Empty</small></div>
+    <div class="apipe live"></div>
+    <div class="anode ok" id="jv-old">Old Gen (Tenured)<small id="jv-olds">Long-lived beans</small></div>
+  </div>
+  <div class="anim-status" id="jv-status">Most Java objects die young (Weak Generational Hypothesis)! Allocate objects and trigger Minor GC to watch promotion.</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>G1GC (Default in Java 11–21):</b> Region-based collector balancing throughput and predictable pauses (~10–50 ms).</li><li><b>ZGC (Java 17/21 Generational ZGC):</b> Ultra-low-latency concurrent collector with <b>&lt;1 ms pauses</b> even on 100 GB heaps!</li><li><b>Metaspace (Java 8+):</b> Replaced old PermGen; stores class bytecode metadata in native OS memory.</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>If p99 latency spikes to 800 ms every 5 minutes in a Spring Boot service, check GC logs first — switching to Generational ZGC or tuning <code>-Xmx</code> often eliminates GC pauses completely!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Ignoring GC tuning causes Stop-The-World pauses that trigger Kubernetes liveness probe restarts and cascading timeouts.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Short-lived objects die fast in Eden (Minor GC); survivors promote to Old Gen; pick G1GC by default or ZGC for strict sub-ms p99!</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Does <code>System.gc()</code> guarantee immediate Garbage Collection?</summary><div class="ans">No — it is only a polite hint to the JVM (and can even be disabled with <code>-XX:+DisableExplicitGC</code>).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-jvm">
+      <label for="c-j-jvm">Mark "JVM Memory Areas &amp; Garbage Collectors (G1GC vs. ZGC)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="j-oom">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">3.2 · Production Triage</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Memory Leaks &amp; OutOfMemoryError Debugging</h3>
+      <p class="part-sub">3.2 · Production Triage — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Even with Garbage Collection, Java suffers memory leaks whenever objects are no longer needed but remain accidentally referenced (e.g., unbounded static Maps, unclosed ThreadLocals, or forgotten listeners).</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>A garbage truck can't haul away trash bags if you tied them permanently to your front porch (a <code>static HashMap</code>)!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>Top 4 Java Memory Leaks:</b> (1) Unbounded <code>static</code> caches without eviction/TTL, (2) <code>ThreadLocal.set()</code> without <code>remove()</code> inside Tomcat thread pools, (3) Unclosed streams/DB connections, (4) Listeners never unregistered.</li><li><b>How to Debug:</b> Always run production JVMs with <code>-XX:+HeapDumpOnOutOfMemoryError</code> and open the <code>.hprof</code> dump in <b>Eclipse MAT</b> or VisualVM to see the Dominator Tree!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Storing a user's JWT context in a <code>ThreadLocal</code> in a Servlet Filter and forgetting <code>ThreadLocal.remove()</code> in a <code>finally</code> block both leaks RAM AND leaks User A's identity to User B on the reused Tomcat thread!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Without <code>-XX:+HeapDumpOnOutOfMemoryError</code>, the container crashes and vanishes with zero forensic evidence.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Always clear <code>ThreadLocal</code> in <code>finally</code>, bound every cache, and enable automatic Heap Dumps on OOM.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is the difference between <code>OutOfMemoryError: Java heap space</code> and <code>Metaspace</code>?</summary><div class="ans">Heap space = too many live objects / leak. Metaspace = too many dynamically generated classes (e.g., proxy/classloader leak on redeploy).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-oom">
+      <label for="c-j-oom">Mark "Memory Leaks &amp; OutOfMemoryError Debugging" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch4"><div class="ch-head"><span class="tag">Chapter 4 · Multithreading &amp; JMM</span><h2>4. Multithreading &amp; Java Memory Model</h2><p class="ch-intro">Master monitor locks, CPU cache visibility (<code>volatile</code>), Happens-Before guarantees, and Deadlock prevention.</p></div>
+
+  <article class="topic" id="j-thread">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">4.1 · Synchronization</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Thread Lifecycle &amp; synchronized Monitor Locks</h3>
+      <p class="part-sub">4.1 · Synchronization — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">A Java Thread moves through <code>NEW → RUNNABLE → BLOCKED / WAITING / TIMED_WAITING → TERMINATED</code>; <code>synchronized</code> acquires an intrinsic monitor lock providing BOTH mutual exclusion (atomicity) AND memory visibility.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p><code>synchronized</code> is a bathroom lock: only 1 thread enters at a time, and when it unlocks, the next thread sees the exact fresh state left behind!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>Instance <code>synchronized</code> method</b> locks on <code>this</code>; <b><code>static synchronized</code></b> locks on <code>MyClass.class</code> (two completely separate locks!).</li><li><b><code>sleep()</code> vs <code>wait()</code>:</b> <code>Thread.sleep()</code> keeps holding the lock; <code>object.wait()</code> RELEASES the lock so another thread can call <code>notifyAll()</code>!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Prefer <code>synchronized (specificLockObject)</code> over locking on <code>this</code> so external callers cannot accidentally deadlock on your object monitor.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Calling <code>wait()</code> inside an <code>if</code> instead of a <code>while</code> loop fails on spurious wakeups!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p><code>synchronized</code> = Atomicity + Visibility; always check wait conditions inside a <code>while</code> loop.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Runnable vs Callable?</summary><div class="ans"><code>Runnable.run()</code> returns <code>void</code> and cannot throw checked exceptions; <code>Callable&lt;V&gt;.call()</code> returns a result <code>V</code> and can throw checked exceptions.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-thread">
+      <label for="c-j-thread">Mark "Thread Lifecycle &amp; synchronized Monitor Locks" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="j-volatile">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">4.2 · Memory Model</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>volatile &amp; Happens-Before Guarantee</h3>
+      <p class="part-sub">4.2 · Memory Model — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text"><code>volatile</code> guarantees cross-thread visibility (every write flushes to Main RAM, every read fetches fresh from RAM) and prevents CPU instruction reordering — but does NOT make compound actions like <code>count++</code> atomic.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p><code>volatile</code> is a live digital scoreboard visible to the whole stadium instead of each player keeping a private notepad in their pocket!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-vol">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: volatile &amp; CPU Cache Visibility</span>
+    <div class="anim-controls">
+      <button class="abtn danger" onclick="volTest(false)">💥 boolean running = true (No volatile)</button>
+      <button class="abtn primary" onclick="volTest(true)">✅ volatile boolean running = true</button>
+    </div>
+  </div>
+  <div class="aflow">
+    <div class="anode ok" id="vl-c1">CPU Core 1<small>Sets flag = false</small></div>
+    <div class="apipe live"></div>
+    <div class="anode ok" id="vl-ram">Main RAM<small>Shared Memory</small></div>
+    <div class="apipe live"></div>
+    <div class="anode ok" id="vl-c2">CPU Core 2<small>while(flag) { ... }</small></div>
+  </div>
+  <div class="anim-status" id="vl-status">Test how CPU L1/L2 caches hide updates between threads unless you use <code>volatile</code>!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>Perfect for:</b> Simple boolean stop flags (<code>volatile boolean shutdown = false</code>) and Double-Checked Locking Singleton.</li><li><b>NOT enough for:</b> <code>count++</code> or check-then-act (use <code>AtomicInteger</code> or locks!).</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Every write to a <code>volatile</code> variable <b>Happens-Before</b> every subsequent read of that variable — guaranteeing all prior writes are visible too.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Using <code>volatile int counter</code> and running <code>counter++</code> from 10 threads STILL loses updates!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p><code>volatile</code> = Visibility + Ordering (NO compound atomicity).</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Does <code>volatile</code> ever block/suspend a thread?</summary><div class="ans">No! It is 100% lock-free — it only emits memory barriers so CPU caches stay coherent.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-volatile">
+      <label for="c-j-volatile">Mark "volatile &amp; Happens-Before Guarantee" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="j-deadlock">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">4.3 · Deadlocks</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Deadlock Causes, Detection &amp; Prevention</h3>
+      <p class="part-sub">4.3 · Deadlocks — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">A Deadlock occurs when Thread A holds Lock 1 waiting for Lock 2 while Thread B holds Lock 2 waiting for Lock 1 — freezing both threads forever.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Two polite drivers meeting on a narrow 1-lane bridge, both refusing to reverse until the other reverses first — stuck forever!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>4 Coffman Conditions:</b> Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait.</li><li><b>#1 Fix (Break Circular Wait):</b> <b>Consistent Lock Ordering!</b> Always acquire locks in sorted ID order (<code>lock(min(a,b))</code> then <code>lock(max(a,b))</code>).</li><li><b>#2 Fix:</b> <code>lock.tryLock(500, TimeUnit.MILLISECONDS)</code> with timeout + backoff!</li><li><b>Detection in Production:</b> Run <code>jstack &lt;pid&gt;</code> — the JVM explicitly prints <code>Found 1 Java-level deadlock!</code></li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>In bank transfers <code>transfer(fromAcc, toAcc, amt)</code>, always lock the account with the smaller <code>accountId</code> first — 100% deadlock-free!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Undetected deadlocks slowly freeze every Tomcat worker thread until your entire microservice stops responding.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Prevent deadlocks with Consistent Lock Ordering or <code>tryLock(timeout)</code>; diagnose with <code>jstack</code>.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is a Livelock vs Starvation?</summary><div class="ans"><b>Livelock:</b> Threads keep actively retrying and backing off for each other without making progress. <b>Starvation:</b> A low-priority thread never gets CPU/lock time because greedy threads keep cutting in line (fix with fair locks).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-deadlock">
+      <label for="c-j-deadlock">Mark "Deadlock Causes, Detection &amp; Prevention" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch5"><div class="ch-head"><span class="tag">Chapter 5 · java.util.concurrent</span><h2>5. Modern Concurrency Utilities</h2><p class="ch-intro">Production Java rarely uses raw <code>new Thread()</code> — master ThreadPools, CompletableFuture, ReentrantLock, Atomic CAS, and Semaphores.</p></div>
+
+  <article class="topic" id="j-exec">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">5.1 · Thread Pools</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>ExecutorService &amp; ThreadPoolExecutor Sizing</h3>
+      <p class="part-sub">5.1 · Thread Pools — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text"><code>ExecutorService</code> reuses a managed pool of worker threads to avoid the high cost of creating/destroying OS threads per task — ALWAYS configure a bounded queue and explicit rejection policy in production!</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Instead of hiring and firing a new chef for every single pizza order, a restaurant keeps a fixed team of 8 chefs pulling orders from a bounded ticket rack!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-tp">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: ThreadPoolExecutor (Core=2, Queue=2, Max=4)</span>
+    <div class="anim-controls">
+      <button class="abtn primary" onclick="tpSubmit()">➕ Submit Task</button>
+      <button class="abtn" onclick="tpReset()">↺ Reset Pool</button>
+    </div>
+  </div>
+  <div class="aflow">
+    <div class="anode ok" id="tp-core">Core Threads (2)<small id="tp-cs">0/2 busy</small></div>
+    <div class="apipe live"></div>
+    <div class="anode ok" id="tp-q">Bounded Queue (2)<small id="tp-qs">0/2 queued</small></div>
+    <div class="apipe live"></div>
+    <div class="anode ok" id="tp-max">Extra up to Max (4)<small id="tp-ms">0/2 extra</small></div>
+  </div>
+  <div class="anim-status" id="tp-status">Click <b>Submit Task</b> 7 times to see the exact order Java fills Core → Queue → Max → Rejection!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>Why AVOID <code>Executors.newFixedThreadPool()</code> &amp; <code>newCachedThreadPool()</code>?</b> <code>newFixedThreadPool</code> uses an <b>unbounded</b> queue (causes OOM under spikes!); <code>newCachedThreadPool</code> spawns unlimited threads (crashes OS!). Always construct <code>new ThreadPoolExecutor(...)</code> with explicit bounds!</li><li><b>Sizing Rule of Thumb:</b> CPU-bound tasks → <code>N_cores + 1</code>. I/O-bound tasks → higher (or use Java 21 <b>Virtual Threads</b>!).</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Setting <code>CallerRunsPolicy</code> creates natural backpressure when the pool is saturated instead of throwing exceptions.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Forgetting to call <code>executor.shutdown()</code> leaks non-daemon threads and prevents the JVM from exiting cleanly.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Always use bounded queues + explicit max threads + <code>ThreadPoolExecutor</code> (or Java 21 Virtual Threads for I/O).</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What happens if an uncaught exception occurs inside <code>executor.submit()</code>?</summary><div class="ans">It is silently swallowed inside the returned <code>Future</code> until you call <code>future.get()</code>! Always log exceptions or handle them in <code>CompletableFuture.exceptionally()</code>.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-exec">
+      <label for="c-j-exec">Mark "ExecutorService &amp; ThreadPoolExecutor Sizing" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="j-cf">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">5.2 · Async Pipelines</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>CompletableFuture (Non-Blocking Chaining)</h3>
+      <p class="part-sub">5.2 · Async Pipelines — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text"><code>CompletableFuture&lt;T&gt;</code> lets you run asynchronous tasks in parallel, chain transformations (<code>thenApply</code>, <code>thenCompose</code>), combine multiple API calls (<code>allOf</code>), and attach timeouts/fallbacks cleanly.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Cooking dinner in parallel: boil pasta, simmer sauce, and toast garlic bread at the same time (<code>allOf</code>), then plate everything once all 3 finish — cutting total time from 30 min to 12 min!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <div class="ascii">CompletableFuture&lt;User&gt; u = CompletableFuture.supplyAsync(() -> userApi.get(id), ioPool);
+CompletableFuture&lt;List&lt;Order&gt;&gt; o = CompletableFuture.supplyAsync(() -> orderApi.get(id), ioPool);
+Dashboard d = u.thenCombine(o, Dashboard::new).orTimeout(2, TimeUnit.SECONDS).join();</div><ul><li><b>ALWAYS pass a custom Executor!</b> Otherwise <code>supplyAsync()</code> defaults to the shared <code>ForkJoinPool.commonPool()</code>!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Fetching User Profile (40 ms) + Recommendations (60 ms) + Cart (30 ms) in parallel via <code>CompletableFuture</code> drops API latency from 130 ms down to 60 ms!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Blocking on 3 sequential HTTP calls triples latency and wastes threads.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Parallel fan-out with <code>CompletableFuture</code> + custom Executor + <code>.orTimeout()</code> + <code>.exceptionally()</code> fallback.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary><code>thenApply</code> vs <code>thenCompose</code>?</summary><div class="ans"><code>thenApply</code> is like <code>map</code> (returns value <code>R</code>). <code>thenCompose</code> is like <code>flatMap</code> (flattens nested <code>CompletableFuture&lt;R&gt;</code>).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-cf">
+      <label for="c-j-cf">Mark "CompletableFuture (Non-Blocking Chaining)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="j-locks">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">5.3 · Advanced Sync</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>ReentrantLock, ReadWriteLock, Atomic CAS &amp; Semaphores</h3>
+      <p class="part-sub">5.3 · Advanced Sync — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text"><code>java.util.concurrent</code> provides flexible locks (<code>tryLock</code> with timeout, fairness, separate Read/Write locks), lock-free hardware CAS (<code>AtomicLong</code>/<code>LongAdder</code>), and thread coordinators (<code>CountDownLatch</code>, <code>Semaphore</code>).</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>A <code>Semaphore(5)</code> is a parking gate with 5 permits: up to 5 cars enter concurrently, and the 6th waits until one exits! A <code>CountDownLatch(3)</code> is a rocket launch countdown waiting for 3 subsystems to report Ready!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b><code>ReentrantLock</code>:</b> Always unlock inside <code>finally {}</code>! Supports <code>tryLock(timeout)</code> and interruptible locking.</li><li><b><code>ReadWriteLock</code>:</b> Allows 100 readers simultaneously OR 1 exclusive writer (great for read-heavy config caches!).</li><li><b><code>AtomicInteger</code> (CAS):</b> Hardware Compare-And-Swap loop — lock-free and ultra-fast (use <code>LongAdder</code> under extreme contention!).</li><li><b><code>CountDownLatch</code> vs <code>CyclicBarrier</code>:</b> Latch is one-time use (main waits for N workers); Barrier is reusable (N workers wait for each other at a checkpoint!).</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Using <code>Semaphore(20)</code> acts as a clean Bulkhead limiting concurrent calls to a fragile legacy payment API to at most 20 at once.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Forgetting <code>lock.unlock()</code> in a <code>finally</code> block permanently locks out every other thread if an exception is thrown!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Counters → <code>Atomic* / LongAdder</code> · Timeouts/Fairness → <code>ReentrantLock</code> · Concurrency cap → <code>Semaphore</code> · Wait for N tasks → <code>CountDownLatch</code>.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is the ABA problem in CAS?</summary><div class="ans">Value changes A → B → A between a thread's read and CAS, fooling CAS into thinking nothing changed; solved by <code>AtomicStampedReference</code> (adds a version stamp).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-j-locks">
+      <label for="c-j-locks">Mark "ReentrantLock, ReadWriteLock, Atomic CAS &amp; Semaphores" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch6"><div class="ch-head"><span class="tag">Chapter 6 · Spring Boot Core</span><h2>6. Spring Core, Auto-Configuration &amp; AOP</h2><p class="ch-intro">Stop treating Spring Boot as magic — understand IoC, Bean Lifecycle, Auto-Configuration, and AOP Proxies cold.</p></div>
+
+  <article class="topic" id="s-ioc">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">6.1 · Core Engine</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>IoC Container &amp; Dependency Injection (Constructor vs. Field)</h3>
+      <p class="part-sub">6.1 · Core Engine — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Inversion of Control (IoC) means Spring's <code>ApplicationContext</code> creates, wires, and manages your objects (Beans) instead of your code calling <code>new</code> everywhere; always prefer <b>Constructor Injection</b>.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Instead of cooking your own ingredients from scratch (<code>new OrderRepo()</code>), Spring is a kitchen manager who preps and hands every chef the exact dependencies they declared in their constructor!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <div class="ascii">@Service
+public class OrderService {
+    private final OrderRepository repo; // final = immutable &amp; guaranteed non-null!
+    public OrderService(OrderRepository repo) { this.repo = repo; } // No @Autowired needed!
+}</div><ul><li><b>Why Constructor Injection beats <code>@Autowired</code> Field Injection:</b> (1) Supports <code>final</code> immutable fields, (2) Easy plain JUnit unit testing with <code>new OrderService(mockRepo)</code>, (3) Immediately catches Circular Dependencies at startup!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>With Constructor Injection, unit tests run in 5 milliseconds with zero Spring Boot context startup overhead!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Field injection hides dependencies (easy to accidentally inject 12 beans into a God Class) and forces slow reflection/Spring-context tests.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>ALWAYS use Constructor Injection with <code>private final</code> fields!</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>How do you resolve <code>NoUniqueBeanDefinitionException</code> when 2 beans implement the same interface?</summary><div class="ans">Mark one with <code>@Primary</code> as the default, or specify the exact bean with <code>@Qualifier("stripeGateway")</code>!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-s-ioc">
+      <label for="c-s-ioc">Mark "IoC Container &amp; Dependency Injection (Constructor vs. Field)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="s-bean">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">6.2 · Lifecycle &amp; Scopes</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Bean Scopes &amp; Full Spring Bean Lifecycle</h3>
+      <p class="part-sub">6.2 · Lifecycle &amp; Scopes — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Spring Beans default to <b>Singleton</b> scope (1 shared instance per <code>ApplicationContext</code>) and pass through a predictable lifecycle from constructor instantiation through AOP proxy wrapping to graceful <code>@PreDestroy</code> shutdown.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>A Spring Singleton bean is like a shared coffee machine in an office serving 200 employees concurrently — NEVER leave your personal mug state stored inside the machine!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-bean">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: Spring Bean Lifecycle (6 Phases!)</span>
+    <div class="anim-controls">
+      <button class="abtn primary" onclick="beanStep()">▶️ Next Lifecycle Phase</button>
+    </div>
+  </div>
+  <div class="aflow"><div class="anode ok" id="bn-stage">Click "Next Lifecycle Phase"<small>Start from Phase 1</small></div></div>
+  <div class="anim-status" id="bn-status">Step through Instantiate → DI → <code>@PostConstruct</code> → AOP Proxy → Live → <code>@PreDestroy</code>!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>Scopes:</b> <code>singleton</code> (default — MUST be stateless!), <code>prototype</code> (new instance per request to container), <code>request</code> (1 per HTTP request), <code>session</code> (1 per user session).</li><li><b>Classic Trap:</b> Injecting a <code>prototype</code> bean into a <code>singleton</code> bean only creates the prototype ONCE at startup! Fix: inject <code>ObjectProvider&lt;MyProto&gt;</code> and call <code>provider.getObject()</code>.</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Use <code>@PostConstruct</code> to validate required environment properties or warm an in-memory lookup table right after dependencies are injected.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Storing <code>private String currentUserId;</code> as a field on a Singleton <code>@Service</code> causes User A to see User B's private data under concurrent requests!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Spring Beans are Singletons by default → keep Services &amp; Controllers 100% stateless!</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is the difference between a Spring Singleton and the GoF Singleton pattern?</summary><div class="ans">GoF Singleton = 1 instance per JVM ClassLoader. Spring Singleton = 1 instance per Spring <code>ApplicationContext</code>.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-s-bean">
+      <label for="c-s-bean">Mark "Bean Scopes &amp; Full Spring Bean Lifecycle" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="s-ann">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">6.3 · Annotations</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Essential Spring Boot Annotations (What They Actually Do)</h3>
+      <p class="part-sub">6.3 · Annotations — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Stereotype annotations register classes as Spring Beans with distinct architectural meaning: <code>@RestController</code> (Web/JSON), <code>@Service</code> (Business Logic), <code>@Repository</code> (Data Access + SQL Exception Translation), and <code>@Configuration</code> + <code>@Bean</code> (Third-party libraries).</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Think of job badges: everyone is an employee (<code>@Component</code>), while <code>@Repository</code> gets an extra superpower — automatically translating ugly vendor SQL errors into clean Spring <code>DataAccessException</code>!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b><code>@Component</code> vs <code>@Bean</code>:</b> Use <code>@Component/@Service/@Repository</code> on YOUR own classes; use <code>@Bean</code> inside a <code>@Configuration</code> class to register third-party classes you cannot annotate (like <code>ObjectMapper</code>, <code>RestClient</code>, or <code>RedisTemplate</code>)!</li><li><b><code>@Configuration</code> proxy magic:</b> Calling another <code>@Bean</code> method inside a <code>@Configuration</code> class returns the SAME singleton bean via CGLIB interception!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>@ConfigurationProperties(prefix = "app.stripe")</code> binds typed, validated YAML configs onto an immutable Java <code>record</code> — much cleaner than scattering <code>@Value("${...}")</code> everywhere!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Using <code>@Controller</code> instead of <code>@RestController</code> forgets <code>@ResponseBody</code> and makes Spring look for an HTML template instead of returning JSON!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Your classes → <code>@Service/@Repository/@RestController</code>. 3rd-party classes → <code>@Configuration + @Bean</code>. Configs → <code>@ConfigurationProperties</code>.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Why use <code>@Repository</code> instead of plain <code>@Component</code> on DAO classes?</summary><div class="ans"><code>@Repository</code> enables Spring's PersistenceExceptionTranslationPostProcessor, converting low-level JPA/JDBC exceptions into Spring's unified unchecked <code>DataAccessException</code> hierarchy.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-s-ann">
+      <label for="c-s-ann">Mark "Essential Spring Boot Annotations (What They Actually Do)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="s-auto">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">6.4 · Under the Hood</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>How Spring Boot Auto-Configuration Actually Works</h3>
+      <p class="part-sub">6.4 · Under the Hood — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text"><code>@SpringBootApplication</code> combines <code>@SpringBootConfiguration</code>, <code>@ComponentScan</code>, and <code>@EnableAutoConfiguration</code> — which reads autoconfig classes from starter JARs and conditionally creates beans based on what's on your classpath.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Like a smart hotel room that detects you plugged in a PlayStation (<code>@ConditionalOnClass</code>) and automatically switches the TV to HDMI — unless you already manually selected another input (<code>@ConditionalOnMissingBean</code>)!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>Step 1:</b> Spring Boot reads <code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code> from every starter JAR on your classpath.</li><li><b>Step 2:</b> Evaluates conditions: <code>@ConditionalOnClass(DataSource.class)</code>, <code>@ConditionalOnMissingBean</code> (your custom bean ALWAYS wins!), <code>@ConditionalOnProperty</code>.</li><li><b>Pro Debugging Tip:</b> Run with <code>--debug</code> (or <code>debug=true</code>) to print the exact <b>ConditionEvaluationReport</b> showing every auto-config that matched or didn't!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Adding <code>spring-boot-starter-data-jpa</code> + PostgreSQL driver puts HikariCP &amp; Hibernate on the classpath, so Spring Boot auto-creates a production-ready <code>DataSource</code> and <code>EntityManagerFactory</code> with zero XML!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Putting your main <code>@SpringBootApplication</code> class inside a sub-package (like <code>com.app.web</code>) causes <code>@ComponentScan</code> to miss beans in <code>com.app.service</code>!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Auto-Configuration = Starter Classpath + <code>AutoConfiguration.imports</code> + <code>@Conditional*</code> annotations (and your custom <code>@Bean</code> always overrides!).</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>How do you exclude a specific auto-configuration (e.g., DataSourceAutoConfiguration)?</summary><div class="ans">Use <code>@SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})</code> or <code>spring.autoconfigure.exclude</code> in <code>application.yml</code>.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-s-auto">
+      <label for="c-s-auto">Mark "How Spring Boot Auto-Configuration Actually Works" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="s-aop">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">6.5 · Proxies</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Spring AOP &amp; Dynamic Proxies (JDK vs. CGLIB)</h3>
+      <p class="part-sub">6.5 · Proxies — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Aspect-Oriented Programming (AOP) separates cross-cutting concerns (Transactions, Caching, Security, Metrics) from business logic by wrapping your Spring Beans inside runtime Dynamic Proxies.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>A security checkpoint booth wrapped around your office door: every visitor passes through the booth (Proxy) automatically before entering your room (real Bean)!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>JDK Dynamic Proxy:</b> Creates a proxy implementing your bean's Java Interface.</li><li><b>CGLIB Proxy (Spring Boot default!):</b> Generates a runtime subclass of your bean class — which is why <code>@Transactional</code> or <code>@Cacheable</code> methods CANNOT be <code>final</code> or <code>private</code>!</li><li><b>Key Limitation:</b> Because AOP relies on a wrapper proxy, internal calls (<code>this.otherMethod()</code>) NEVER pass through the proxy!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>An <code>@Around("@annotation(LogExecutionTime)")</code> Aspect times every annotated service method automatically without polluting business code with <code>System.currentTimeMillis()</code>!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Marking a <code>@Transactional</code> method <code>private</code> or <code>final</code> silently prevents CGLIB from overriding it — zero compiler error, broken transactions!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Spring AOP = Runtime Proxy Wrapper (CGLIB subclass) → never <code>private</code>, never <code>final</code>, never <code>this.selfCall()</code>!</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is the difference between Advice, Pointcut, and JoinPoint in AOP?</summary><div class="ans"><b>JoinPoint</b> = a method execution; <b>Pointcut</b> = the expression picking WHICH methods to intercept; <b>Advice</b> = the code that runs (<code>@Before</code>, <code>@After</code>, <code>@Around</code>).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-s-aop">
+      <label for="c-s-aop">Mark "Spring AOP &amp; Dynamic Proxies (JDK vs. CGLIB)" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch7"><div class="ch-head"><span class="tag">Chapter 7 · Production Spring Boot</span><h2>7. REST, @Transactional, JPA &amp; Spring Security</h2><p class="ch-intro">The 4 highest-signal Spring Boot interview areas — with live interactive animations for the exact bugs interviewers love to test!</p></div>
+
+  <article class="topic" id="s-rest">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">7.1 · Web Layer</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>REST Controllers, Filters vs. Interceptors &amp; Global Exception Handling</h3>
+      <p class="part-sub">7.1 · Web Layer — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Spring MVC routes HTTP requests through Servlet Filters → <code>DispatcherServlet</code> → HandlerInterceptors → <code>@RestController</code>, using <code>@Valid</code> for DTO validation and <code>@RestControllerAdvice</code> for unified RFC-7807 error responses.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Filter is the building's main gate guard; DispatcherServlet is the lobby receptionist; Interceptor is the floor badge scanner; Controller is the exact office desk!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-rf">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: Spring Boot HTTP Request Lifecycle</span>
+    <div class="anim-controls">
+      <button class="abtn primary" onclick="reqFlowRun()">🚀 Send POST /api/v1/orders</button>
+    </div>
+  </div>
+  <div class="aflow">
+    <div class="anode" id="rf-1">Servlet Filter<small>JWT Auth</small></div>
+    <div class="apipe" id="rf-p1"></div>
+    <div class="anode" id="rf-2">DispatcherServlet<small>Route Match</small></div>
+    <div class="apipe" id="rf-p2"></div>
+    <div class="anode" id="rf-3">Interceptor<small>PreHandle</small></div>
+    <div class="apipe" id="rf-p3"></div>
+    <div class="anode" id="rf-4">@RestController<small>@Valid JSON</small></div>
+    <div class="apipe" id="rf-p4"></div>
+    <div class="anode" id="rf-5">AOP → @Service<small>@Transactional</small></div>
+  </div>
+  <div class="anim-status" id="rf-status">Click <b>Send POST /api/v1/orders</b> to trace every layer an HTTP request crosses in Spring Boot!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>Filter vs Interceptor:</b> <b>Filter</b> (Servlet spec) runs BEFORE Spring MVC (ideal for Spring Security, CORS, request logging). <b>Interceptor</b> (Spring MVC) knows which Controller method is about to run!</li><li><b>Global Error Handling:</b> Create ONE <code>@RestControllerAdvice</code> class with <code>@ExceptionHandler(OrderNotFoundException.class)</code> returning clean <code>ProblemDetail</code> (404/400/409) instead of messy <code>try/catch</code> in every controller!</li><li><b>NEVER expose JPA <code>@Entity</code> classes directly in REST APIs:</b> Always map to immutable <code>record</code> DTOs to prevent accidental mass-assignment vulnerabilities and lazy-loading JSON crashes!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>@RestControllerAdvice</code> turns Bean Validation failures (<code>@NotBlank</code>, <code>@Positive</code>) into clean HTTP 400 JSON with exact field error messages across all 50 endpoints automatically.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Returning raw JPA Entities in controllers leaks password hashes, triggers infinite JSON recursion on bidirectional relations, and couples your public API to DB columns!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>DTO <code>record</code>s + <code>@Valid</code> + <code>@RestControllerAdvice</code> = clean, secure REST APIs.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What HTTP status codes should a Spring REST API return?</summary><div class="ans"><code>200 OK</code> (GET/PUT), <code>201 Created</code> (POST), <code>204 No Content</code> (DELETE), <code>400 Bad Request</code> (validation), <code>401 Unauthorized</code> (not logged in), <code>403 Forbidden</code> (no permission), <code>404 Not Found</code>, <code>409 Conflict</code>, <code>429 Too Many Requests</code>.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-s-rest">
+      <label for="c-s-rest">Mark "REST Controllers, Filters vs. Interceptors &amp; Global Exception Handling" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="s-txn">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">7.2 · #1 Spring Trap</span>
+        <span class="lvl lvl-adv">Advanced</span>
+      </div>
+      <h3>@Transactional (Propagation, Isolation &amp; Proxy Pitfalls)</h3>
+      <p class="part-sub">7.2 · #1 Spring Trap — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text"><code>@Transactional</code> wraps a method in a database transaction via a Spring AOP Proxy — automatically committing on success and rolling back on unchecked <code>RuntimeException</code>s.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Like putting all items of a bank transfer inside one sealed envelope: either BOTH debit and credit stamp together (Commit) or the whole envelope is shredded (Rollback)!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-tx">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: The #1 Spring Trap — @Transactional Self-Invocation!</span>
+    <div class="anim-controls">
+      <button class="abtn danger" onclick="txnTest(true)">💥 Same Class: this.saveOrder()</button>
+      <button class="abtn primary" onclick="txnTest(false)">✅ Separate Bean: txService.saveOrder()</button>
+    </div>
+  </div>
+  <div class="aflow">
+    <div class="anode ok" id="tx-proxy">AOP Proxy<small>Starts DB Transaction</small></div>
+    <div class="apipe live"></div>
+    <div class="anode ok" id="tx-svc">OrderService<small>@Transactional method</small></div>
+  </div>
+  <div class="anim-status" id="tx-status">Test why calling a <code>@Transactional</code> method via <code>this.method()</code> inside the same class silently skips the transaction!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>Top 4 <code>@Transactional</code> Traps Interviewers Test:</b>
+          <ol><li><b>Self-Invocation:</b> <code>this.innerTxMethod()</code> bypasses the AOP proxy! Fix: move to another bean.</li><li><b>Checked Exceptions:</b> Spring does NOT roll back on Checked exceptions unless you write <code>@Transactional(rollbackFor = Exception.class)</code>!</li><li><b>Private/Final Methods:</b> Proxy cannot intercept them.</li><li><b>Calling External HTTP APIs Inside <code>@Transactional</code>:</b> Holds a precious HikariCP DB connection idle for 3 seconds while Stripe responds → exhausts the DB connection pool!</li></ol></li>
+          <li><b>Key Propagations:</b> <code>REQUIRED</code> (default: join existing or create new) · <code>REQUIRES_NEW</code> (suspend outer tx and start brand-new independent tx — e.g., audit log that MUST save even if outer order rolls back!).</li>
+          <li><b>Read Optimization:</b> Put <code>@Transactional(readOnly = true)</code> on read queries so Hibernate skips dirty-checking snapshots and Spring can route to Read Replicas!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Never wrap <code>stripeClient.charge()</code> inside <code>@Transactional</code> — keep DB transactions short (&lt;50 ms) and use the Transactional Outbox Pattern for external calls!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Holding a DB transaction open during a 5-second slow third-party HTTP call exhausts a 20-connection HikariCP pool with just 4 RPS!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Keep <code>@Transactional</code> short, public, in a separate bean, never wrap external HTTP calls, and add <code>readOnly = true</code> on reads!</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What Isolation Levels exist in Spring/SQL?</summary><div class="ans"><code>READ_COMMITTED</code> (PostgreSQL default — prevents dirty reads), <code>REPEATABLE_READ</code> (MySQL default), and <code>SERIALIZABLE</code> (strictest, lowest concurrency).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-s-txn">
+      <label for="c-s-txn">Mark "@Transactional (Propagation, Isolation &amp; Proxy Pitfalls)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="s-jpa">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">7.3 · Hibernate / JPA</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Spring Data JPA, Lazy vs. Eager &amp; Solving the N+1 Problem</h3>
+      <p class="part-sub">7.3 · Hibernate / JPA — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Spring Data JPA maps Java entities to SQL tables via Hibernate; the notorious <b>N+1 Query Problem</b> happens when 1 query fetches N parent rows and looping over a lazy collection fires N extra SQL queries.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Instead of driving to the grocery store ONCE with a list of 50 items (<code>JOIN FETCH</code>), N+1 drives back and forth 51 separate times for 1 item per trip!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-jpa">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: JPA N+1 Query Problem vs. JOIN FETCH</span>
+    <div class="anim-controls">
+      <button class="abtn danger" onclick="jpaTest(false)">💥 Default LAZY Loop (100 Orders)</button>
+      <button class="abtn primary" onclick="jpaTest(true)">⚡ JPQL JOIN FETCH / @EntityGraph</button>
+    </div>
+  </div>
+  <div class="aflow">
+    <div class="anode ok">orderRepo.findAll()<small>100 Orders</small></div>
+    <div class="apipe live"></div>
+    <div class="anode glow" id="jp-q">SQL Queries Fired<small>Click above to compare!</small></div>
+  </div>
+  <div class="anim-status" id="jp-status">See how looping over 100 lazy JPA entities silently fires 101 SQL queries — and how 1 line fixes it!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>Default Fetch Types:</b> <code>@ManyToOne</code> &amp; <code>@OneToOne</code> default to <b>EAGER</b> (DANGER! Always explicitly set <code>fetch = FetchType.LAZY</code>!). <code>@OneToMany</code> &amp; <code>@ManyToMany</code> default to <b>LAZY</b>.</li><li><b>3 Clean Fixes for N+1:</b> (1) JPQL <code>SELECT o FROM Order o JOIN FETCH o.items</code>, (2) <code>@EntityGraph(attributePaths = "items")</code>, (3) <code>@BatchSize(size = 50)</code> (turns 100 queries into 2 <code>WHERE id IN (...)</code> queries!).</li><li><b>Disable OSIV in Production!</b> Always set <code>spring.jpa.open-in-view=false</code> so Hibernate doesn't secretly hold DB connections open while Jackson serializes JSON!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Use DTO Projections (<code>interface OrderSummary { Long getId(); String getStatus(); }</code>) on read endpoints to fetch only the 3 columns you need instead of hydrating heavy managed Entities!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Leaving <code>@ManyToOne</code> EAGER + <code>open-in-view=true</code> causes silent N+1 storms and connection pool exhaustion in production.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Make ALL JPA relations <code>LAZY</code>, disable <code>open-in-view</code>, and solve N+1 with <code>JOIN FETCH</code> or <code>@EntityGraph</code>!</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is Optimistic Locking in JPA?</summary><div class="ans">Add a <code>@Version private Long version;</code> column! Hibernate automatically checks <code>WHERE id = ? AND version = ?</code> on UPDATE and throws <code>OptimisticLockException</code> if another user edited the row first!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-s-jpa">
+      <label for="c-s-jpa">Mark "Spring Data JPA, Lazy vs. Eager &amp; Solving the N+1 Problem" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="s-sec">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">7.4 · Security</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Spring Security Filter Chain &amp; Stateless JWT Auth</h3>
+      <p class="part-sub">7.4 · Security — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Spring Security protects endpoints via an ordered Servlet Filter Chain (<code>SecurityFilterChain</code> bean in Spring Security 6+) where a custom JWT filter verifies signed tokens and populates <code>SecurityContextHolder</code>.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Like airport security checkpoints BEFORE the boarding gates: your boarding pass (JWT) is verified at the filter gate, and only cleared passengers ever reach the Controller!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <div class="ascii">@Bean SecurityFilterChain security(HttpSecurity http) throws Exception {
+    return http.csrf(csrf -> csrf.disable()) // Stateless REST API!
+        .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .authorizeHttpRequests(a -> a.requestMatchers("/auth/**").permitAll().anyRequest().authenticated())
+        .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+        .build();
+}</div><ul><li><b>Spring Security 6+ Note:</b> <code>WebSecurityConfigurerAdapter</code> is REMOVED — always define a <code>SecurityFilterChain</code> <code>@Bean</code>!</li><li><b>Method-Level AuthZ:</b> Use <code>@PreAuthorize("hasRole('ADMIN') or #userId == authentication.name")</code>.</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Short-lived Access JWT (15 min) + HttpOnly Refresh Token (7 days, revocable in Redis/DB) gives both stateless speed and instant logout/revocation!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Storing sensitive secrets inside JWT payload (Base64 is NOT encryption!) exposes PII to anyone who decodes the token.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Spring Security 6 = <code>SecurityFilterChain</code> Bean + Stateless JWT Filter + <code>@PreAuthorize</code> + Short Access Token + Revocable Refresh Token.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Why disable CSRF for stateless JWT REST APIs?</summary><div class="ans">CSRF attacks exploit browser-automatically-sent session cookies. If you send JWTs in the <code>Authorization: Bearer</code> header (not cookies), browsers never attach them automatically.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-s-sec">
+      <label for="c-s-sec">Mark "Spring Security Filter Chain &amp; Stateless JWT Auth" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch8"><div class="ch-head"><span class="tag">Chapter 8 · Production Engineering</span><h2>8. Production Spring Boot (HikariCP, Caching, Resilience &amp; Testing)</h2><p class="ch-intro">The real-world production tuning details that immediately signal Senior Backend Engineer experience.</p></div>
+
+  <article class="topic" id="s-hikari">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">8.1 · Performance</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>HikariCP Connection Pooling, Spring Cache + Redis &amp; Profiles</h3>
+      <p class="part-sub">8.1 · Performance — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Spring Boot uses <b>HikariCP</b> to pool DB connections, <code>@Cacheable / @CacheEvict</code> backed by Redis for sub-ms reads, and Spring Profiles (<code>dev</code>, <code>staging</code>, <code>prod</code>) for environment-specific configuration.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Opening a brand-new TCP + TLS + Auth DB connection on every API call is like building a new highway every time you drive to work — HikariCP keeps 10–20 warm lanes ready!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>HikariCP Sizing Trap:</b> BIGGER pool is NOT faster! Too many connections cause DB CPU context-switching thrashing. Formula: <code>connections ≈ (DB_CPU_cores × 2) + 1</code> (often just 10–20 per app instance, and remember <code>instances × poolSize &lt; DB max_connections</code>!).</li><li><b>Spring Cache + Redis:</b> <code>@Cacheable(value = "products", key = "#id")</code> caches results automatically (remember: same AOP self-invocation rule applies, and always configure a TTL!).</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Setting <code>server.shutdown=graceful</code> ensures Kubernetes rolling deploys finish in-flight HTTP requests before terminating the Pod (zero 502 errors during deploys!).</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Setting HikariCP <code>maximum-pool-size: 200</code> across 20 pods requests 4,000 connections and immediately crashes PostgreSQL!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Keep HikariCP pools small (10–20), enable <code>server.shutdown=graceful</code>, and always set Redis TTLs on <code>@Cacheable</code>!</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is the difference between <code>@CachePut</code> and <code>@Cacheable</code>?</summary><div class="ans"><code>@Cacheable</code> skips the method on cache HIT. <code>@CachePut</code> ALWAYS runs the method and updates the cache with the fresh return value!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-s-hikari">
+      <label for="c-s-hikari">Mark "HikariCP Connection Pooling, Spring Cache + Redis &amp; Profiles" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="s-resil">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">8.2 · Reliability &amp; Testing</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Resilience4j, Actuator Observability &amp; Layered Testing</h3>
+      <p class="part-sub">8.2 · Reliability &amp; Testing — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Production Spring Boot apps protect downstream calls with <b>Resilience4j</b> (Timeouts, Circuit Breakers, Retries, Bulkheads), expose health/metrics via <b>Actuator + Micrometer</b>, and test fast using test slices (<code>@WebMvcTest</code>, <code>@DataJpaTest</code>) + <b>Testcontainers</b>.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Actuator is your car's dashboard (<code>/actuator/health/liveness</code>, <code>/readiness</code>, Prometheus metrics); Resilience4j is the airbag and fuse box!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>Resilience4j Order:</b> Always set strict <b>Timeouts</b> first, wrap with <b>Circuit Breaker</b> + <b>Retry</b> (ONLY for idempotent calls with exponential backoff + jitter!), and isolate pools with <b>Bulkhead</b>.</li><li><b>Smart Testing Pyramid:</b>
+          <ul><li><b>Unit Tests (70%):</b> Plain JUnit 5 + Mockito (0 ms Spring startup!).</li><li><b>Slice Tests (20%):</b> <code>@WebMvcTest</code> (Controller/JSON only) &amp; <code>@DataJpaTest</code> (JPA queries only).</li><li><b>Integration Tests (10%):</b> <code>@SpringBootTest</code> + <b>Testcontainers</b> (real Docker Postgres/Redis/Kafka — never rely solely on H2 in-memory DB because H2 SQL differs from Postgres!).</li></ul></li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Kubernetes probes hit <code>/actuator/health/readiness</code> so traffic never routes to a Pod until HikariCP and Redis are actually ready.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Exposing all Actuator endpoints (<code>*</code>) publicly on the internet leaks environment variables and heap dumps — always lock down Actuator on an internal port!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Resilience4j (Timeout + CB + Retry) + Micrometer/Actuator Probes + Testcontainers for real-DB integration tests.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Why prefer Testcontainers over H2 for Spring Data JPA tests?</summary><div class="ans">H2 doesn't support PostgreSQL-specific JSONB, native queries, or exact locking behavior — Testcontainers spins up a real Postgres container in 2 seconds so your tests match production 100%!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-s-resil">
+      <label for="c-s-resil">Mark "Resilience4j, Actuator Observability &amp; Layered Testing" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch9"><div class="ch-head"><span class="tag">Chapter 9 · Complete Interview Prep</span><h2>9. Top 30 Java &amp; Spring Boot Interview Questions</h2><p class="ch-intro">The 30 most-frequently-asked Java and Spring Boot interview questions across SDE-1, SDE-2, and Senior rounds — with crisp, direct answers and follow-up traps.</p></div>
+
+  <article class="topic" id="q-core">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">9.1 · Round 1 (Q1–Q10)</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Round 1: Core Java, Collections &amp; Streams (10 Must-Know Qs)</h3>
+      <p class="part-sub">9.1 · Round 1 (Q1–Q10) — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">The top 10 Core Java and Collections questions asked in nearly every backend technical screen.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Master these 10 answers cold and you'll breeze through Round 1 in 15 minutes!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ol>
+          <li><b>How does HashMap handle collisions?</b> Computes <code>hash(key) &amp; (n-1)</code>; collisions chain in a LinkedList and convert to a Red-Black Tree at 8 nodes (when capacity ≥ 64), shrinking back at 6.</li>
+          <li><b>Why override BOTH <code>equals()</code> and <code>hashCode()</code>?</b> Equal objects MUST produce identical hashCodes so HashMap/HashSet looks in the same bucket.</li>
+          <li><b>Why is <code>String</code> immutable?</b> String Constant Pool reuse, cached <code>hashCode()</code> for HashMaps, thread safety, and security (URLs/DB creds).</li>
+          <li><b><code>Comparable</code> vs <code>Comparator</code>?</b> <code>Comparable</code> defines natural ordering inside the class (<code>compareTo</code>); <code>Comparator</code> defines external custom sort rules (<code>compare</code>) — can have many!</li>
+          <li><b><code>HashMap</code> vs <code>ConcurrentHashMap</code> vs <code>Hashtable</code>?</b> HashMap = unsafe, allows 1 null key. Hashtable = legacy full-table lock. ConcurrentHashMap = Java 8+ lock-free reads + CAS/per-bucket sync writes, no nulls!</li>
+          <li><b>Fail-Fast vs Fail-Safe iterators?</b> Fail-Fast (<code>ArrayList</code>) tracks <code>modCount</code> and throws <code>ConcurrentModificationException</code>; Fail-Safe (<code>ConcurrentHashMap</code>, <code>CopyOnWriteArrayList</code>) iterates safely without throwing.</li>
+          <li><b><code>map()</code> vs <code>flatMap()</code> in Streams?</b> <code>map</code> is 1-to-1 transformation; <code>flatMap</code> is 1-to-many + flattens nested streams into a single stream.</li>
+          <li><b>Why prefer <code>Optional.orElseGet()</code> over <code>orElse()</code>?</b> <code>orElse()</code> eagerly executes its argument even when Optional has a value; <code>orElseGet(Supplier)</code> runs lazily only on empty!</li>
+          <li><b><code>final</code> vs <code>finally</code> vs <code>finalize()</code>?</b> <code>final</code> = constant/no-override/no-extend; <code>finally</code> = cleanup block always executed; <code>finalize()</code> = deprecated GC hook (use <code>try-with-resources</code>).</li>
+          <li><b>Java 17/21 killer features?</b> Immutable <code>record</code>s, <code>sealed</code> classes, Pattern Matching <code>switch</code>, Text Blocks, and Project Loom <b>Virtual Threads</b>!</li>
+        </ol>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Notice how every answer is 1–2 crisp sentences + the exact Java mechanism — never ramble in Round 1!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Vague answers like 'ConcurrentHashMap is just thread-safe HashMap' fail senior follow-ups; mention CAS + per-bucket locking and no-nulls!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Know HashMap internals, ConcurrentHashMap, equals/hashCode, Streams laziness, and Java 21 Virtual Threads cold.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Follow-up trap: Can <code>HashMap</code> have a <code>null</code> key?</summary><div class="ans">Yes — <code>HashMap</code> allows ONE <code>null</code> key (always placed in Bucket 0). <code>ConcurrentHashMap</code> and <code>TreeMap</code> throw <code>NullPointerException</code> on <code>null</code> keys!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-q-core">
+      <label for="c-q-core">Mark "Round 1: Core Java, Collections &amp; Streams (10 Must-Know Qs)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="q-conc">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">9.2 · Round 2 (Q11–Q20)</span>
+        <span class="lvl lvl-adv">Advanced</span>
+      </div>
+      <h3>Round 2: JVM, GC &amp; Multithreading (10 Senior Qs)</h3>
+      <p class="part-sub">9.2 · Round 2 (Q11–Q20) — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">The top 10 JVM and Concurrency questions used to evaluate SDE-2 and Senior Java engineers.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>This is where interviewers test whether you've actually debugged real production services!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ol start="11">
+          <li><b><code>volatile</code> vs <code>synchronized</code> vs <code>AtomicInteger</code>?</b> <code>volatile</code> = visibility/ordering only; <code>AtomicInteger</code> = lock-free CAS atomicity for 1 variable; <code>synchronized</code> = mutual exclusion + visibility for multi-line critical sections.</li>
+          <li><b>Why is <code>count++</code> not thread-safe even with <code>volatile</code>?</b> It is 3 steps (Read → Add → Write) — two threads can interleave and overwrite each other.</li>
+          <li><b>How do you prevent Deadlocks?</b> Acquire multiple locks in strictly sorted order (break Circular Wait) or use <code>tryLock(timeout)</code>. Diagnose with <code>jstack</code>.</li>
+          <li><b><code>sleep()</code> vs <code>wait()</code>?</b> <code>sleep()</code> pauses the thread while HOLDING the lock; <code>wait()</code> RELEASES the lock and waits for <code>notify()/notifyAll()</code>.</li>
+          <li><b>Why avoid <code>Executors.newFixedThreadPool()</code> in production?</b> It uses an unbounded <code>LinkedBlockingQueue</code> that can grow until <code>OutOfMemoryError</code> under spikes!</li>
+          <li><b>When does <code>ThreadPoolExecutor</code> spawn threads beyond <code>corePoolSize</code>?</b> ONLY AFTER the work queue is completely full!</li>
+          <li><b><code>CountDownLatch</code> vs <code>CyclicBarrier</code> vs <code>Semaphore</code>?</b> Latch = one-time wait for N tasks; Barrier = reusable N-thread rendezvous; Semaphore = cap max concurrent permits (Bulkhead).</li>
+          <li><b>How does Generational GC work?</b> New objects enter Eden → Minor GC clears ~95% → survivors copy between S0/S1 → long-lived objects promote to Old Gen (G1GC default, ZGC for &lt;1 ms pauses).</li>
+          <li><b>How can a Memory Leak happen in Java with GC?</b> Unbounded static Maps, uncleaned <code>ThreadLocal</code>s in thread pools, unclosed streams, or forgotten listeners keep references alive!</li>
+          <li><b>What do Java 21 Virtual Threads solve?</b> High-concurrency blocking I/O (DB/HTTP calls) — lightweight JVM-managed threads unmount on I/O, scaling to 1M+ threads without reactive WebFlux complexity!</li>
+        </ol>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Quoting <code>jstack</code> for deadlocks and <code>-XX:+HeapDumpOnOutOfMemoryError</code> + Eclipse MAT for OOM immediately proves real production experience.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Confusing <code>volatile</code> with thread-safe atomicity is one of the fastest ways to lose Senior leveling.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Master JMM visibility, Lock Ordering, bounded ThreadPools, Generational GC, and Virtual Threads.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Follow-up trap: What is a <code>ThreadLocal</code> memory leak in Tomcat?</summary><div class="ans">Tomcat reuses worker threads forever. If you set a user object in <code>ThreadLocal</code> and don't call <code>remove()</code> in a <code>finally</code> block, that object stays referenced forever AND leaks to the next HTTP request!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-q-conc">
+      <label for="c-q-conc">Mark "Round 2: JVM, GC &amp; Multithreading (10 Senior Qs)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="q-spring">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">9.3 · Round 3 (Q21–Q30)</span>
+        <span class="lvl lvl-adv">Advanced</span>
+      </div>
+      <h3>Round 3: Spring Boot, JPA &amp; Production Scenarios (10 Senior Qs)</h3>
+      <p class="part-sub">9.3 · Round 3 (Q21–Q30) — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">The top 10 Spring Boot, Hibernate/JPA, Security, and Production Architecture questions asked in backend interviews.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Every single one of these 10 shows up repeatedly at Flipkart, Amazon, Razorpay, Swiggy, PhonePe, and banks!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ol start="21">
+          <li><b>How does Spring Boot Auto-Configuration work?</b> <code>@EnableAutoConfiguration</code> loads <code>AutoConfiguration.imports</code> and registers beans conditionally (<code>@ConditionalOnClass</code>, <code>@ConditionalOnMissingBean</code>).</li>
+          <li><b>Constructor Injection vs Field Injection?</b> Constructor Injection enables <code>final</code> immutability, fails fast on circular dependencies, and allows plain JUnit tests without Spring context.</li>
+          <li><b>Why does <code>@Transactional</code> fail on self-invocation (<code>this.foo()</code>)?</b> Spring uses an AOP Proxy wrapper — internal calls bypass the proxy completely! Also fails on <code>private</code>/<code>final</code> methods and Checked exceptions (unless <code>rollbackFor</code> is set).</li>
+          <li><b><code>REQUIRED</code> vs <code>REQUIRES_NEW</code> propagation?</b> <code>REQUIRED</code> joins existing tx; <code>REQUIRES_NEW</code> suspends outer tx and starts an independent tx (e.g., audit logs that commit even if outer tx rolls back).</li>
+          <li><b>What is the JPA N+1 Problem &amp; how do you fix it?</b> 1 query fetches N rows + N lazy queries fetch child collections. Fix with <code>JOIN FETCH</code>, <code>@EntityGraph</code>, or <code>@BatchSize</code> (and make all relations <code>LAZY</code>!).</li>
+          <li><b>Why disable <code>spring.jpa.open-in-view=false</code>?</b> OSIV holds the DB connection open through view/JSON serialization — exhausting HikariCP under load and hiding accidental lazy N+1 queries!</li>
+          <li><b>Servlet Filter vs HandlerInterceptor?</b> Filter runs in the Servlet container BEFORE <code>DispatcherServlet</code> (Spring Security, CORS); Interceptor runs inside Spring MVC right around Controller methods.</li>
+          <li><b>How do you handle exceptions globally in Spring Boot REST APIs?</b> One <code>@RestControllerAdvice</code> class with <code>@ExceptionHandler</code> methods returning consistent <code>ProblemDetail</code> JSON &amp; proper HTTP status codes.</li>
+          <li><b>What happens when you inject a Prototype bean into a Singleton Service?</b> Only ONE prototype instance is created at startup! Use <code>ObjectProvider&lt;T&gt;</code> to get a fresh instance per call.</li>
+          <li><b>How do you make a Spring Boot microservice production-ready?</b> Small tuned HikariCP pool, <code>server.shutdown=graceful</code>, Actuator liveness/readiness probes, Resilience4j (Timeouts + Circuit Breaker), structured JSON logs with Trace IDs, and Testcontainers integration tests!</li>
+        </ol>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>If an interviewer asks 'Why is our Spring Boot app running out of DB connections at 200 RPS?', check: (1) External HTTP calls inside <code>@Transactional</code>, (2) <code>open-in-view=true</code>, (3) Missing DB indexes / N+1 queries, and (4) HikariCP pool size vs DB <code>max_connections</code>!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Knowing only annotations without understanding the AOP Proxy, Hibernate lazy fetching, and HikariCP connection lifecycle gets exposed immediately in senior rounds.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Proxy rules + N+1 fixes + OSIV off + Stateless Singletons + Bounded Pools = Spring Boot Senior Mastery!</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Follow-up trap: How do you fix a Circular Dependency between ServiceA and ServiceB?</summary><div class="ans">Best fix: refactor the shared logic into a 3rd class <code>ServiceC</code> (or use Spring Events / Observer)! Avoid <code>@Lazy</code> band-aids unless strictly temporary.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-q-spring">
+      <label for="c-q-spring">Mark "Round 3: Spring Boot, JPA &amp; Production Scenarios (10 Senior Qs)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="q-quiz">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">9.4 · Final Test</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Interactive 12-Question Java &amp; Spring Boot Mastery Quiz</h3>
+      <p class="part-sub">9.4 · Final Test — Clear plain-English Java & Spring Boot mastery with production traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">A scored interactive quiz testing the exact traps interviewers ask across HashMap, Concurrency, ThreadPools, @Transactional, JPA N+1, Spring Security, and Virtual Threads.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Your final dress rehearsal before walking into a Java + Spring Boot interview!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-jq">
+  <div class="anim-head">
+    <span class="anim-title">🎯 Interactive 12-Question Java &amp; Spring Boot Interview Quiz (<span id="jq-score">Score: 0 / 0</span>)</span>
+    <div class="anim-controls">
+      <button class="abtn primary" onclick="jqNext()">Next Question →</button>
+      <button class="abtn" onclick="jqReset()">↺ Restart</button>
+    </div>
+  </div>
+  <div id="jq-q" style="font-size:15px;font-weight:700;margin:8px 0 10px;color:var(--ink)">Loading...</div>
+  <div id="jq-opts" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div>
+  <div class="anim-status" id="jq-status">Test yourself on the 12 highest-frequency Java &amp; Spring Boot interview traps!</div>
+</div>
+
+    <div class="teach-body">
+      <p>Click through all 12 scenarios above — aim for <b>12 / 12</b> before your next interview!</p>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Every explanation reinforces the exact 'why' behind the answer so you can explain it effortlessly out loud.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Relying on passive reading without self-testing creates false confidence.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Aim for 12/12 here, then combine with HLD v2 and LLD v2 to crush every backend interview round!</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>How should I study all 4 v2 courses together?</summary><div class="ans">Start with Java OOP v2 (2 days) → Java + Spring Boot v2 (1 week) → LLD v2 (1 week) → HLD v2 (2–3 weeks). That complete stack prepares you for SDE-1 through Staff Backend interviews!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-q-quiz">
+      <label for="c-q-quiz">Mark "Interactive 12-Question Java &amp; Spring Boot Mastery Quiz" as mastered</label>
+    </div>
+  </article>
+
+</section>
+</main></div><script>
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  localStorage.setItem('jsb-v2-theme', document.body.classList.contains('light') ? 'light' : 'dark');
+  document.getElementById('theme-btn').textContent = document.body.classList.contains('light') ? '🌙 Dark Mode' : '☀️ Light Mode';
+}
+if(localStorage.getItem('jsb-v2-theme')==='light'){
+  document.body.classList.add('light');
+  setTimeout(()=>{ const b=document.getElementById('theme-btn'); if(b) b.textContent='🌙 Dark Mode'; },0);
+}
+function filterNav(q){
+  q = q.trim().toLowerCase();
+  document.querySelectorAll('#nav a.navitem').forEach(a=>{
+    a.style.display = (!q || a.textContent.toLowerCase().includes(q)) ? 'flex' : 'none';
+  });
+}
+const KEY = 'jsb-v2-progress';
+const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+const ALL_BOXES = Array.from(document.querySelectorAll('input[type="checkbox"][id^="c-"]'));
+const UNITS = ALL_BOXES.map(b => b.id.slice(2));
+function renderProgress(){
+  let done = 0;
+  UNITS.forEach(id=>{
+    const on = !!state[id]; if(on) done++;
+    const box = document.getElementById('c-'+id); if(box) box.checked = on;
+    const nv  = document.getElementById('nav-'+id); if(nv) nv.classList.toggle('done', on);
+  });
+  const pct = UNITS.length ? Math.round(done / UNITS.length * 100) : 0;
+  document.getElementById('pbar').style.width = pct + '%';
+  document.getElementById('ppct').textContent = pct + '%';
+  document.getElementById('pcount').textContent = done + ' / ' + UNITS.length + ' topics';
+}
+ALL_BOXES.forEach(box=>box.addEventListener('change', ()=>{ state[box.id.slice(2)]=box.checked; localStorage.setItem(KEY, JSON.stringify(state)); renderProgress(); }));
+function resetAll(){ if(!confirm('Reset Java + Spring Boot v2 progress?')) return; localStorage.removeItem(KEY); Object.keys(state).forEach(k=>delete state[k]); renderProgress(); }
+renderProgress();
+
+// 1. String Pool
+function strTest(mode){
+  const st=document.getElementById('sp-status');
+  if(mode==='lit'){
+    document.getElementById('sp-pool').className='anode ok glow';
+    document.getElementById('sp-heap').className='anode';
+    st.innerHTML='✅ <code>s1 == s2</code> is <b>TRUE!</b> Both String literals point to the EXACT SAME object inside the String Constant Pool!';
+  } else {
+    document.getElementById('sp-pool').className='anode ok';
+    document.getElementById('sp-heap').className='anode warn glow';
+    st.innerHTML='⚠️ <code>s1 == s3</code> is <b>FALSE</b> (<code>new String("hi")</code> forces a separate Heap copy!), while <code>s1.equals(s3)</code> is <b>TRUE</b>. Always use <code>.equals()</code>!';
+  }
+}
+
+// 2. HashMap Bucket & Treeify at 8
+let hmCount = 2;
+function hmAdd(){
+  hmCount++;
+  const b = document.getElementById('hm-bkt');
+  const st = document.getElementById('hm-status');
+  if(hmCount < 8){
+    b.className='anode ok glow';
+    b.innerHTML=`Bucket #3: LinkedList (${hmCount} nodes)<small>Lookup: O(${hmCount})</small>`;
+    st.innerHTML=`Collision #${hmCount} appended to LinkedList in Bucket #3. At 8 nodes (when table capacity ≥ 64), Java 8 automatically converts it into a Red-Black Tree!`;
+  } else {
+    b.className='anode warn glow';
+    b.innerHTML=`🌳 Bucket #3: Red-Black Tree (${hmCount} nodes!)<small>Lookup upgraded O(N) → O(log N)!</small>`;
+    st.innerHTML=`🌳 <b>TREEIFIED AT 8 NODES!</b> Java 8 converted the long LinkedList into a balanced Red-Black Tree — preventing O(N) hash-collision DoS attacks!`;
+  }
+}
+function hmReset(){ hmCount=2; document.getElementById('hm-bkt').className='anode ok'; document.getElementById('hm-bkt').innerHTML='Bucket #3: LinkedList (2 nodes)<small>Lookup: O(2)</small>'; }
+
+// 3. Stream Lazy Evaluation
+function streamRun(withTerminal){
+  ['st-1','st-2','st-3'].forEach(id=>document.getElementById(id).className='anode');
+  if(!withTerminal){
+    document.getElementById('st-status').innerHTML='💤 <b>ZERO ELEMENTS PROCESSED!</b> Intermediate ops (<code>filter</code>, <code>map</code>) are <b>LAZY</b> — nothing runs until a terminal op (<code>toList()</code>, <code>count()</code>) is called!';
+  } else {
+    document.getElementById('st-1').className='anode ok glow';
+    setTimeout(()=>{ document.getElementById('st-2').className='anode ok glow'; }, 300);
+    setTimeout(()=>{ document.getElementById('st-3').className='anode ok glow';
+      document.getElementById('st-status').innerHTML='⚡ <b>Terminal Op Triggered!</b> Elements streamed vertically (filter → map → collect) in a single pass with zero temporary intermediate lists!';
+    }, 600);
+  }
+}
+
+// 4. JVM Heap & GC
+let gcAge = 0;
+function jvmAlloc(){
+  gcAge++;
+  document.getElementById('jv-eden').className='anode warn glow';
+  document.getElementById('jv-edens').textContent='Filling up (' + (gcAge*30) + '% full)';
+  document.getElementById('jv-status').innerHTML='Allocated new short-lived request objects in <b>Eden Space (Young Gen)</b> — super fast bump-the-pointer allocation!';
+}
+function jvmMinorGc(){
+  document.getElementById('jv-eden').className='anode ok'; document.getElementById('jv-edens').textContent='Cleared (0%) ✅';
+  document.getElementById('jv-surv').className='anode glow'; document.getElementById('jv-survs').textContent='Survivors copied (age++)';
+  document.getElementById('jv-old').className='anode ok glow'; document.getElementById('jv-olds').textContent='Long-lived caches promoted!';
+  document.getElementById('jv-status').innerHTML='🧹 <b>Minor GC Complete (few ms)!</b> 95% of short-lived objects died in Eden; survivors aged in Survivor Space and long-lived objects promoted to <b>Old Gen</b>!';
+  gcAge = 0;
+}
+
+// 5. volatile Visibility
+function volTest(isVol){
+  const c1=document.getElementById('vl-c1'), c2=document.getElementById('vl-c2'), ram=document.getElementById('vl-ram');
+  if(!isVol){
+    c1.className='anode ok'; c1.innerHTML='CPU Core 1<small>flag = false (local cache)</small>';
+    ram.className='anode warn'; ram.innerHTML='Main RAM<small>flag = true (stale!)</small>';
+    c2.className='anode dead'; c2.innerHTML='CPU Core 2<small>STUCK READING flag = true! 💥</small>';
+    document.getElementById('vl-status').innerHTML='💥 <b>INFINITE LOOP!</b> Without <code>volatile</code>, Core 2 keeps reading its cached <code>flag = true</code> forever and never sees Core 1\'s write!';
+  } else {
+    c1.className='anode ok glow'; c1.innerHTML='CPU Core 1<small>Flushes flag = false → RAM</small>';
+    ram.className='anode ok glow'; ram.innerHTML='Main RAM<small>flag = false ✅</small>';
+    c2.className='anode ok glow'; c2.innerHTML='CPU Core 2<small>Reads fresh flag = false → Stops! ✅</small>';
+    document.getElementById('vl-status').innerHTML='✅ <b>HAPPENS-BEFORE VISIBILITY!</b> <code>volatile</code> forces Core 1 to flush to Main RAM and Core 2 to read fresh from RAM!';
+  }
+}
+
+// 6. ThreadPoolExecutor
+let tpTasks = 0;
+function tpSubmit(){
+  tpTasks++;
+  const st = document.getElementById('tp-status');
+  if(tpTasks <= 2){
+    document.getElementById('tp-core').className='anode ok glow'; document.getElementById('tp-cs').textContent=`${tpTasks}/2 busy`;
+    st.innerHTML=`Task #${tpTasks} running immediately on a <b>Core Thread</b>!`;
+  } else if(tpTasks <= 4){
+    document.getElementById('tp-q').className='anode warn glow'; document.getElementById('tp-qs').textContent=`${tpTasks-2}/2 queued`;
+    st.innerHTML=`Core threads busy → Task #${tpTasks} placed in <b>Bounded Queue</b> (NOT spawning max threads yet — classic Java trap!).`;
+  } else if(tpTasks <= 6){
+    document.getElementById('tp-max').className='anode glow'; document.getElementById('tp-ms').textContent=`${tpTasks-4}/2 extra spawned!`;
+    st.innerHTML=`Queue is FULL → ThreadPool now spawns extra threads up to <b>maxPoolSize</b> for Task #${tpTasks}!`;
+  } else {
+    document.getElementById('tp-max').className='anode dead';
+    st.innerHTML=`💥 <b>RejectedExecutionException!</b> Core full + Queue full + Max full → RejectionPolicy triggered (use CallerRunsPolicy or shed load)!`;
+  }
+}
+function tpReset(){
+  tpTasks=0;
+  ['tp-core','tp-q','tp-max'].forEach(id=>document.getElementById(id).className='anode ok');
+  document.getElementById('tp-cs').textContent='0/2 busy';
+  document.getElementById('tp-qs').textContent='0/2 queued';
+  document.getElementById('tp-ms').textContent='0/2 extra';
+}
+
+// 7. Spring Bean Lifecycle Stepper
+const BEAN_STEPS = [
+  '1. Instantiate: Spring calls your Bean Constructor (new OrderService(repo))',
+  '2. Populate Properties: Dependencies injected (Constructor / @Autowired)',
+  '3. @PostConstruct: Your custom init logic runs (warm caches, validate config)',
+  '4. BeanPostProcessor (AOP Proxy!): Spring wraps your bean in a @Transactional / @Cacheable Proxy!',
+  '5. ✅ READY: Bean serves live requests (Singleton shared across all HTTP threads!)',
+  '6. 🛑 @PreDestroy: On graceful shutdown, Spring closes connections cleanly!'
+];
+let beanIdx = -1;
+function beanStep(){
+  beanIdx = (beanIdx + 1) % BEAN_STEPS.length;
+  document.getElementById('bn-stage').innerHTML = `Phase ${beanIdx+1} / 6<small>${BEAN_STEPS[beanIdx].split(':')[0]}</small>`;
+  document.getElementById('bn-stage').className = beanIdx===4 ? 'anode ok glow' : 'anode glow';
+  document.getElementById('bn-status').innerHTML = '<b>' + BEAN_STEPS[beanIdx] + '</b>';
+}
+
+// 8. Spring Request Pipeline
+function reqFlowRun(){
+  const nodes = ['rf-1','rf-2','rf-3','rf-4','rf-5'];
+  const pipes = ['rf-p1','rf-p2','rf-p3','rf-p4'];
+  nodes.forEach(n=>document.getElementById(n).className='anode');
+  pipes.forEach(p=>document.getElementById(p).className='apipe');
+  const msgs = [
+    '1. Servlet Filter (Spring Security): Validates JWT token before Spring MVC even starts!',
+    '2. DispatcherServlet: Front Controller looks up which @RestController matches POST /orders',
+    '3. HandlerInterceptor: Runs preHandle() for logging, correlation IDs, or metrics',
+    '4. @RestController + @Valid: Deserializes JSON via Jackson & validates DTO fields',
+    '5. ✅ AOP Proxy → @Service (@Transactional) → JPA Repository → Returns 201 JSON!'
+  ];
+  nodes.forEach((id, i)=>setTimeout(()=>{
+    document.getElementById(id).className='anode ok glow';
+    if(i>0) document.getElementById(pipes[i-1]).className='apipe live';
+    document.getElementById('rf-status').innerHTML='<b>'+msgs[i]+'</b>';
+  }, i*480));
+}
+
+// 9. @Transactional Self-Invocation Trap
+function txnTest(selfCall){
+  const p=document.getElementById('tx-proxy'), s=document.getElementById('tx-svc'), st=document.getElementById('tx-status');
+  if(selfCall){
+    p.className='anode dead'; p.innerHTML='AOP Proxy<small>BYPASSED! 💥</small>';
+    s.className='anode warn glow'; s.innerHTML='this.saveOrder()<small>NO Transaction Started!</small>';
+    st.innerHTML='💥 <b>#1 SPRING BOOT TRAP!</b> Calling <code>this.saveOrder()</code> inside the same class bypasses the Spring AOP Proxy — so <code>@Transactional</code> is <b>COMPLETELY IGNORED</b> and DB changes never roll back!';
+  } else {
+    p.className='anode ok glow'; p.innerHTML='AOP Proxy ✅<small>BEGIN → COMMIT / ROLLBACK</small>';
+    s.className='anode ok glow'; s.innerHTML='orderTxService.saveOrder()<small>Protected in DB Transaction!</small>';
+    st.innerHTML='✅ <b>SAFE!</b> Moving <code>@Transactional</code> into a separate injected Spring bean routes the call through the AOP Proxy — automatic rollback on RuntimeException!';
+  }
+}
+
+// 10. JPA N+1 Problem
+function jpaTest(fixed){
+  const q=document.getElementById('jp-q'), st=document.getElementById('jp-status');
+  if(!fixed){
+    q.className='anode dead'; q.innerHTML='101 SQL Queries! 🐢<small>1 SELECT orders + 100 SELECT items</small>';
+    st.innerHTML='💥 <b>N+1 QUERY DISASTER!</b> Fetching 100 orders triggered 1 query for orders + 100 separate lazy queries for each order\'s items = <b>101 DB round trips!</b>';
+  } else {
+    q.className='anode ok glow'; q.innerHTML='1 SQL Query! ⚡<small>SELECT o FROM Order o JOIN FETCH o.items</small>';
+    st.innerHTML='✅ <b>SOLVED!</b> Using <code>JOIN FETCH</code> (or <code>@EntityGraph</code>) loads all 100 orders AND their items in <b>1 single SQL query!</b>';
+  }
+}
+
+// 11. Interactive 12-Question Java + Spring Boot Quiz
+const JQ = [
+  { q:'1. Why does calling this.save() inside the same @Service ignore @Transactional?', opts:['Spring bug','Self-invocation bypasses the Spring AOP Proxy','Database does not support it','Only works on private methods'], ans:1, why:'Spring implements @Transactional via a dynamic Proxy wrapping the bean; internal this.method() calls skip the proxy!' },
+  { q:'2. By default, which exception types trigger a @Transactional rollback in Spring?', opts:['All exceptions including Checked','Unchecked (RuntimeException & Error) ONLY','Only IOException','None unless configured'], ans:1, why:'Spring rolls back on RuntimeException & Error by default! For Checked exceptions, add rollbackFor = Exception.class.' },
+  { q:'3. In Java 8+ HashMap, when does a bucket LinkedList convert into a Red-Black Tree?', opts:['At 4 nodes','At 8 nodes (and table capacity ≥ 64)','At 100 nodes','Never'], ans:1, why:'TREEIFY_THRESHOLD = 8 and MIN_TREEIFY_CAPACITY = 64 turns worst-case O(N) collisions into O(log N).' },
+  { q:'4. Which Dependency Injection style is strongly recommended in Spring Boot?', opts:['Field Injection (@Autowired on field)','Constructor Injection (final fields)','Setter Injection','Static Injection'], ans:1, why:'Constructor Injection makes fields immutable (final), guarantees required dependencies exist, and makes plain JUnit unit testing trivial without Spring!' },
+  { q:'5. What is the default Bean Scope in Spring?', opts:['Prototype','Request','Singleton (1 instance per ApplicationContext)','Session'], ans:2, why:'Spring beans are Singletons by default — NEVER store mutable per-user state in @Service or @RestController fields!' },
+  { q:'6. In JPA, you fetch 50 Users and loop calling user.getOrders(), firing 51 SQL queries. What is this and how do you fix it?', opts:['Deadlock — add synchronized','N+1 Problem — fix with JOIN FETCH or @EntityGraph','OOM — increase heap','Stale cache — add Redis'], ans:1, why:'Classic N+1! Use JPQL JOIN FETCH, @EntityGraph, or @BatchSize to fetch in 1 query.' },
+  { q:'7. Does volatile make count++ thread-safe?', opts:['Yes, completely','NO — volatile guarantees visibility only, NOT atomicity (use AtomicInteger)','Only on 64-bit JVMs','Only with final'], ans:1, why:'count++ is 3 steps (read-add-write). volatile solves visibility across CPU caches, NOT compound atomicity!' },
+  { q:'8. In ThreadPoolExecutor, when do extra threads beyond corePoolSize get created?', opts:['Immediately on task #1','ONLY AFTER the work queue is completely FULL!','Never','Every 10 seconds'], ans:1, why:'Classic trap! If you use an unbounded LinkedBlockingQueue, maxPoolSize is NEVER reached!' },
+  { q:'9. What happens if you inject a Prototype-scoped bean directly into a Singleton @Service?', opts:['New prototype created every method call','The SAME single prototype instance is injected ONCE at startup!','Compile error','Spring crashes'], ans:1, why:'Because the Singleton is constructed only once! Use ObjectProvider<T> or @Lookup if you truly need a fresh prototype per call.' },
+  { q:'10. Where does Spring Security validate a JWT token in the request lifecycle?', opts:['Inside JPA Repository','Inside the Servlet Filter Chain (BEFORE DispatcherServlet)','After Controller returns','Inside Hibernate'], ans:1, why:'Spring Security runs as a DelegatingFilterProxy Servlet Filter before requests ever reach DispatcherServlet or Controllers.' },
+  { q:'11. How does @SpringBootApplication automatically configure DataSource, Tomcat & Jackson?', opts:['Manual XML files','@EnableAutoConfiguration scans META-INF/spring/...AutoConfiguration.imports + @ConditionalOnClass','JVM reflection hack','Hibernate generates it'], ans:1, why:'Spring Boot reads AutoConfiguration imports and conditionally creates beans only when matching jars/properties exist (@ConditionalOnClass, @ConditionalOnMissingBean).' },
+  { q:'12. What is the main advantage of Java 21 Virtual Threads (Project Loom) for Spring Boot?', opts:['Faster CPU math','Run millions of cheap I/O-waiting threads cleanly without reactive WebFlux complexity','Replaces Garbage Collector','Removes SQL joins'], ans:1, why:'Virtual Threads unmount from OS carrier threads during blocking DB/HTTP I/O — letting simple synchronous Spring MVC scale like async code!' }
+];
+let jqi=0, jqc=0, jqa=0, jql=false;
+function jqRender(){
+  const q=document.getElementById('jq-q'), o=document.getElementById('jq-opts');
+  if(!q||!o) return;
+  jql=false; const item=JQ[jqi]; q.textContent=item.q;
+  o.innerHTML=item.opts.map((x,i)=>`<button class="abtn" id="jqo-${i}" onclick="jqAns(${i})">${x}</button>`).join('');
+  document.getElementById('jq-score').textContent=`Score: ${jqc} / ${jqa}`;
+}
+function jqAns(i){
+  if(jql) return; jql=true; jqa++;
+  const item=JQ[jqi], ok=(i===item.ans); if(ok) jqc++;
+  document.getElementById('jqo-'+item.ans).classList.add('primary');
+  if(!ok) document.getElementById('jqo-'+i).classList.add('danger');
+  document.getElementById('jq-score').textContent=`Score: ${jqc} / ${jqa}`;
+  document.getElementById('jq-status').innerHTML=(ok?'✅ <b>Spot on!</b> ':'❌ <b>Not quite!</b> ')+item.why;
+}
+function jqNext(){ jqi=(jqi+1)%JQ.length; jqRender(); }
+function jqReset(){ jqi=0; jqc=0; jqa=0; jqRender(); }
+jqRender();
+</script><script src="auth-sync.js"></script>
+</body></html>

@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java OOP v2 — Zero to Master Interactive Tutor</title><style>
+:root{
+  --bg:#090e1c;--bg2:#0f172e;--card:#131c36;--card2:#1a2547;--ink:#edf2ff;--muted:#9aa8d4;
+  --line:#263460;--acc:#38bdf8;--acc2:#a78bfa;--good:#34d399;--bad:#fb7185;--warn:#fbbf24;
+  --code-bg:#0a1024;--radius:16px;--shadow:0 12px 32px rgba(0,0,0,.35);
+}
+body.light{
+  --bg:#f4f6fb;--bg2:#e9eef8;--card:#ffffff;--card2:#f1f5fc;--ink:#131c36;--muted:#4f5d80;
+  --line:#d5ddf0;--acc:#0284c7;--acc2:#7c3aed;--good:#059669;--bad:#e11d48;--warn:#d97706;
+  --code-bg:#edf2fa;--shadow:0 8px 24px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(1200px 600px at 10% -10%,rgba(56,189,248,.12) 0%,transparent 60%),
+             radial-gradient(900px 500px at 95% 5%,rgba(167,139,250,.10) 0%,transparent 55%),
+             var(--bg);
+  color:var(--ink);
+  font:16.5px/1.78 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+  transition:background .25s,color .25s;
+}
+a{color:var(--acc)}
+.wrap{display:grid;grid-template-columns:305px 1fr;gap:28px;max-width:1440px;margin:0 auto;padding:22px}
+aside{
+  position:sticky;top:20px;align-self:start;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;max-height:calc(100vh - 40px);overflow-y:auto;
+  box-shadow:var(--shadow);
+}
+main{min-width:0}
+@media(max-width:1000px){
+  .wrap{grid-template-columns:1fr;padding:14px}
+  aside{position:static;max-height:none}
+}
+
+/* Top bar */
+.topbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 18px}
+.langbar{display:flex;gap:8px;flex-wrap:wrap}
+.langbar a,.theme-btn{
+  text-decoration:none;padding:9px 18px;border-radius:99px;font-weight:700;font-size:13.5px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;transition:.2s;
+}
+.langbar a:hover,.theme-btn:hover{transform:translateY(-2px);border-color:var(--acc);color:var(--ink)}
+.langbar a.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#081020;border-color:transparent;
+  box-shadow:0 4px 18px rgba(56,189,248,.3)}
+
+/* Hero */
+header.hero{
+  border:1px solid var(--line);border-radius:24px;padding:34px 32px;margin-bottom:24px;
+  background:linear-gradient(135deg,var(--card2),var(--card));position:relative;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+header.hero:before{
+  content:"";position:absolute;inset:-45%;
+  background:conic-gradient(from 0deg,transparent,rgba(56,189,248,.16),transparent 40%);
+  animation:spin 18s linear infinite;pointer-events:none;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+header.hero>*{position:relative}
+.v2-pill{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;
+  letter-spacing:1.6px;text-transform:uppercase;padding:5px 13px;border-radius:99px;
+  background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(167,139,250,.2));
+  border:1px solid var(--acc);color:var(--acc);margin-bottom:12px;
+}
+h1{margin:0 0 10px;font-size:clamp(28px,4.5vw,42px);letter-spacing:-.6px;line-height:1.15}
+.sub{color:var(--muted);margin:0 0 18px;font-size:16.5px;max-width:760px}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.hstat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:110px}
+.hstat b{display:block;font-size:20px;color:var(--acc);line-height:1.2}
+.hstat span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+/* How to learn guide */
+.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 0}
+@media(max-width:860px){.guide-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.guide-grid{grid-template-columns:1fr}}
+.gcard{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.gcard b{display:block;color:var(--acc);font-size:14px;margin-bottom:4px}
+.gcard span{font-size:13.5px;color:var(--muted);line-height:1.5}
+
+/* Sidebar */
+.courses{margin:0 0 14px}
+aside h3{margin:0 0 8px;font-size:11.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.courses a{
+  display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--muted);
+  font-size:13px;font-weight:600;padding:7px 9px;border-radius:10px;border:1px solid transparent;transition:.15s;
+}
+.courses a:hover{background:var(--card2);color:var(--ink)}
+.courses a.on{background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(167,139,250,.16));border-color:var(--acc);color:var(--ink)}
+.courses a .meta{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.hr{height:1px;background:var(--line);margin:12px 0}
+.bar{height:11px;background:var(--code-bg);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));
+  transition:width .6s cubic-bezier(.2,.9,.2,1);box-shadow:0 0 14px rgba(56,189,248,.5)}
+.pct{font-weight:800;color:var(--acc)}
+.search-box{
+  width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--code-bg);color:var(--ink);font-size:13.5px;margin:10px 0 12px;outline:none;
+}
+.search-box:focus{border-color:var(--acc)}
+.navitem{
+  display:flex;gap:9px;align-items:flex-start;padding:6px 9px;border-radius:9px;color:var(--ink);
+  text-decoration:none;font-size:13.5px;transition:.18s;line-height:1.35;
+}
+.navitem:hover{background:var(--card2);transform:translateX(3px)}
+.navitem.ch-link{font-weight:700;margin-top:6px;color:var(--acc)}
+.navsub{margin-left:16px;font-size:12.8px;color:var(--muted);padding:5px 9px}
+.navsub:hover{color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--line);margin-top:6px;flex:none;transition:.25s}
+.navitem.done .dot{background:var(--good);box-shadow:0 0 9px var(--good)}
+.reset{
+  background:none;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:7px 10px;
+  cursor:pointer;font-size:12px;margin-top:8px;width:100%;font-weight:600;transition:.15s;
+}
+.reset:hover{color:var(--ink);border-color:var(--acc)}
+
+/* Sections & Topics */
+section.chapter{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:28px;margin-bottom:26px;box-shadow:var(--shadow);
+}
+@media(max-width:640px){section.chapter{padding:18px}}
+.tag{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--acc);border:1px solid var(--acc);background:rgba(56,189,248,.1);
+  padding:4px 11px;border-radius:99px;margin-bottom:10px;
+}
+section.chapter>h2{margin:0 0 8px;font-size:29px;letter-spacing:-.4px}
+.ch-intro{color:var(--muted);font-size:16px;margin:0 0 18px}
+.parts{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 6px}
+.parts a{
+  font-size:12.5px;text-decoration:none;background:var(--code-bg);border:1px solid var(--line);
+  color:var(--muted);padding:5px 11px;border-radius:99px;transition:.2s;font-weight:600;
+}
+.parts a:hover{color:var(--acc);border-color:var(--acc);transform:translateY(-2px)}
+.parts a.done{color:var(--good);border-color:var(--good)}
+
+article.topic{margin-top:34px;padding-top:10px;border-top:1px solid var(--line)}
+article.topic:first-of-type{border-top:none;margin-top:18px}
+.part{
+  padding:16px 20px;border-radius:14px;position:relative;overflow:hidden;margin-bottom:18px;
+  background:linear-gradient(100deg,var(--card2),var(--bg2));border:1px solid var(--line);
+}
+.part:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.part-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.part .pn{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);font-weight:800}
+.part h3{margin:4px 0 3px;font-size:23px;color:var(--ink)}
+.part-sub{margin:0;color:var(--muted);font-size:14.5px}
+
+.lvl{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.lvl-beg{background:rgba(52,211,153,.15);color:var(--good);border:1px solid rgba(52,211,153,.4)}
+.lvl-int{background:rgba(56,189,248,.15);color:var(--acc);border:1px solid rgba(56,189,248,.4)}
+.lvl-adv{background:rgba(167,139,250,.15);color:var(--acc2);border:1px solid rgba(167,139,250,.4)}
+.lvl-mas{background:rgba(251,191,36,.15);color:var(--warn);border:1px solid rgba(251,191,36,.4)}
+
+/* Tutor Cards */
+.card-lbl{font-size:11.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.def-card{
+  border:1px solid var(--acc);border-radius:16px;padding:18px 20px;margin:14px 0;
+  background:linear-gradient(155deg,rgba(56,189,248,.11),var(--bg2) 70%);
+}
+.def-card .card-lbl{color:var(--acc)}
+.def-text{font-size:17.5px;line-height:1.7;margin:0;color:var(--ink);font-weight:500}
+
+.analogy-box{
+  border-left:4px solid var(--acc2);background:rgba(167,139,250,.09);
+  border-radius:0 14px 14px 0;padding:15px 18px;margin:14px 0;
+}
+.analogy-box .card-lbl{color:var(--acc2)}
+.analogy-box p{margin:0}
+
+.example-box{
+  border:1px solid var(--line);border-left:4px solid var(--acc);background:var(--bg2);
+  border-radius:0 14px 14px 0;padding:15px 18px;margin:14px 0;
+}
+.example-box .card-lbl{color:var(--acc)}
+
+.break-box{
+  border-left:4px solid var(--bad);background:rgba(251,113,133,.09);
+  border-radius:0 14px 14px 0;padding:15px 18px;margin:14px 0;
+}
+.break-box .card-lbl{color:var(--bad)}
+.break-box p{margin:0}
+
+.rule-box{
+  border-left:4px solid var(--good);background:rgba(52,211,153,.10);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:14px 0;
+}
+.rule-box .card-lbl{color:var(--good)}
+.rule-box p{margin:0;font-weight:600;font-size:16px}
+
+.teach-body h4,.subh{margin:18px 0 8px;font-size:17px;color:var(--acc)}
+.teach-body p{margin:9px 0}
+.teach-body ul,.teach-body ol{margin:8px 0;padding-left:22px}
+.teach-body li{margin:6px 0}
+code{
+  background:var(--code-bg);border:1px solid var(--line);padding:2px 6px;border-radius:6px;
+  font-size:13.5px;color:var(--acc);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.ascii{
+  background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--acc);
+  border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto;
+  font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--ink);white-space:pre;
+}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--card2);color:var(--acc);font-weight:700}
+
+/* Q&A */
+.qa{border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden;background:var(--card2)}
+.qa summary{
+  cursor:pointer;padding:12px 15px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center;
+}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:before{
+  content:"Q";flex:none;width:24px;height:24px;border-radius:7px;background:var(--acc2);color:#090e1c;
+  display:grid;place-items:center;font-size:12px;font-weight:800;
+}
+.qa[open] summary{border-bottom:1px solid var(--line)}
+.qa .ans{padding:12px 16px 14px 48px;color:var(--ink);opacity:.93}
+
+.done-row{
+  display:flex;align-items:center;gap:11px;margin:18px 0 4px;padding:11px 15px;
+  border:1px dashed var(--line);border-radius:12px;background:var(--bg2);
+}
+.done-row input{width:19px;height:19px;accent-color:var(--good);cursor:pointer}
+.done-row label{cursor:pointer;font-weight:600;font-size:14.5px}
+
+/* ===== INTERACTIVE ANIMATION STAGES ===== */
+.anim-stage{
+  background:var(--code-bg);border:1px solid var(--line);border-radius:16px;
+  padding:18px;margin:16px 0;position:relative;overflow:hidden;
+}
+.anim-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.anim-title{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--acc)}
+.anim-controls{display:flex;gap:8px;flex-wrap:wrap}
+.abtn{
+  background:var(--card2);border:1px solid var(--line);color:var(--ink);padding:6px 13px;
+  border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.18s;
+}
+.abtn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
+.abtn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#081020;border-color:transparent}
+.abtn.primary:hover{color:#081020;filter:brightness(1.08)}
+.abtn.danger{border-color:var(--bad);color:var(--bad)}
+.abtn.active{border-color:var(--acc);background:rgba(56,189,248,.18);color:var(--acc)}
+.anim-status{
+  margin-top:12px;padding:9px 13px;border-radius:10px;background:var(--card);
+  border:1px solid var(--line);font-size:13.5px;color:var(--muted);min-height:38px;
+}
+.anim-status b{color:var(--ink)}
+
+/* Shared animated nodes & flow pipes */
+.aflow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 4px}
+.anode{
+  background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:10px 14px;
+  text-align:center;min-width:98px;font-size:13px;font-weight:700;transition:.3s;position:relative;
+}
+.anode small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
+.anode.glow{border-color:var(--acc);box-shadow:0 0 18px rgba(56,189,248,.45);transform:scale(1.05)}
+.anode.ok{border-color:var(--good);box-shadow:0 0 16px rgba(52,211,153,.35)}
+.anode.dead{border-color:var(--bad);background:rgba(251,113,133,.15);opacity:.65;text-decoration:line-through}
+.anode.warn{border-color:var(--warn);box-shadow:0 0 16px rgba(251,191,36,.35)}
+.apipe{width:46px;height:3px;background:var(--line);position:relative;border-radius:99px}
+.apipe.live{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.apipe.live:after{
+  content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 10px var(--acc);animation:dotMove 1.4s linear infinite;
+}
+.apipe.cut{background:repeating-linear-gradient(90deg,var(--bad) 0 6px,transparent 6px 12px)}
+@keyframes dotMove{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+
+.meter{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:6px}
+.meter>i{display:block;height:100%;background:var(--good);transition:width .35s,background .35s}
+
+/* Interactive visual grid helpers */
+.anim-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.anim-grid2{grid-template-columns:1fr}}
+.anim-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.anim-box h5{margin:0 0 10px;font-size:13px;color:var(--acc);text-transform:uppercase;letter-spacing:1px}
+
+/* Token bucket */
+.bucket{
+  width:120px;height:110px;border:3px solid var(--acc);border-top:none;border-radius:0 0 18px 18px;
+  margin:0 auto;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;
+  gap:6px;padding:10px;background:rgba(56,189,248,.05);
+}
+.tok{
+  width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--good),var(--acc));
+  box-shadow:0 0 8px rgba(52,211,153,.6);animation:popIn .25s ease-out;
+}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* LRU slots */
+.lru-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.lru-slot{
+  width:72px;height:66px;border-radius:12px;border:2px solid var(--acc);background:var(--card2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:18px;
+  transition:.3s;
+}
+.lru-slot small{font-size:10px;color:var(--muted);font-weight:600}
+.lru-slot.evict{border-color:var(--bad);background:rgba(251,113,133,.2)}
+
+/* Bloom filter bits */
+.bit-row{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.bit-cell{
+  width:34px;height:42px;border-radius:8px;border:1px solid var(--line);background:var(--card2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:14px;
+  transition:.25s;
+}
+.bit-cell small{font-size:9px;color:var(--muted)}
+.bit-cell.on{background:rgba(52,211,153,.22);border-color:var(--good);color:var(--good)}
+.bit-cell.hi{box-shadow:0 0 12px var(--acc);border-color:var(--acc);transform:translateY(-3px)}
+
+/* Timeline lanes */
+.tl-row{display:grid;grid-template-columns:125px 1fr;gap:10px;align-items:center;margin:8px 0}
+.tl-lbl{font-size:12.5px;font-weight:700;color:var(--ink)}
+.tl-track{height:28px;background:var(--card);border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden}
+.tl-msg{
+  position:absolute;top:4px;height:18px;padding:0 8px;border-radius:5px;font-size:11px;font-weight:700;
+  display:flex;align-items:center;color:#081020;white-space:nowrap;transition:left .8s linear;
+}
+
+/* OSI envelopes */
+.osi-stack{display:flex;flex-direction:column;gap:6px;max-width:560px;margin:0 auto}
+.osi-layer{
+  display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);font-size:13.5px;transition:.25s;
+}
+.osi-layer.active{border-color:var(--acc);background:rgba(56,189,248,.16);transform:translateX(8px)}
+.osi-num{
+  width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#081020;font-weight:800;display:grid;place-items:center;font-size:12px;flex:none;
+}
+
+/* Queue buffer */
+.q-belt{
+  display:flex;gap:6px;align-items:center;min-height:42px;padding:6px 10px;border-radius:10px;
+  border:2px dashed var(--acc2);background:rgba(167,139,250,.06);flex-wrap:wrap;
+}
+.q-item{
+  width:22px;height:22px;border-radius:6px;background:var(--acc2);color:#081020;
+  font-size:11px;font-weight:800;display:grid;place-items:center;animation:popIn .2s ease-out;
+}
+
+/* Circuit breaker states */
+.cb-states{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:10px 0}
+.cb-pill{
+  padding:12px 20px;border-radius:14px;border:2px solid var(--line);background:var(--card);
+  font-weight:800;font-size:14px;opacity:.45;transition:.3s;text-align:center;
+}
+.cb-pill.on-closed{opacity:1;border-color:var(--good);color:var(--good);box-shadow:0 0 18px rgba(52,211,153,.35)}
+.cb-pill.on-open{opacity:1;border-color:var(--bad);color:var(--bad);box-shadow:0 0 18px rgba(251,113,133,.35)}
+.cb-pill.on-half{opacity:1;border-color:var(--warn);color:var(--warn);box-shadow:0 0 18px rgba(251,191,36,.35)}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* Full 45-Min Step-by-Step Interview Blueprints */
+.blueprint{
+  border:2px solid var(--acc);border-radius:16px;margin:18px 0;overflow:hidden;
+  background:linear-gradient(160deg,rgba(56,189,248,.07),var(--card) 55%);
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.blueprint summary{
+  cursor:pointer;padding:14px 18px;font-weight:800;font-size:15.5px;color:var(--acc);
+  background:rgba(56,189,248,.10);border-bottom:1px solid var(--line);list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.blueprint summary::-webkit-details-marker{display:none}
+.blueprint summary:after{content:"▾";font-size:16px;transition:.2s}
+.blueprint[open] summary:after{transform:rotate(180deg)}
+.bp-body{padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.bp-step{
+  background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--acc2);
+  border-radius:0 12px 12px 0;padding:12px 15px;
+}
+.bp-step ul{margin:6px 0 0;padding-left:20px}
+.bp-step li{margin:4px 0}
+.bp-num{
+  display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--acc2);margin-bottom:4px;
+}
+</style></head>
+<body><div class="wrap">
+<aside>
+  <div class="courses">
+    <h3>Courses</h3>
+    <a class="on" href="java-oops-v2.html"><span>☕</span><span>Java OOP v2 (Tutor)<span class="meta">8 chapters · 20 topics · 4 interactive labs</span></span></a>
+    <a href="java-spring-v2.html"><span>🍃</span><span>Java + Spring Boot v2<span class="meta">9 chapters · Full Interview Edition</span></span></a>
+    <a href="english-v2.html"><span>🚀</span><span>HLD English v2 (Tutor)<span class="meta">18 chapters · 158 topics · 40 animations</span></span></a>
+    <a href="lld-v2.html"><span>📐</span><span>LLD v2 (Tutor)<span class="meta">11 chapters · 53 topics · 16 animations</span></span></a>
+    <a href="java-oops.html"><span>📖</span><span>Java OOP v1<span class="meta">Original edition</span></span></a>
+    <div class="hr"></div>
+  </div>
+  <h3>Your OOP Mastery Progress</h3>
+  <div class="bar"><i id="pbar"></i></div>
+  <div style="font-size:13.5px"><span class="pct" id="ppct">0%</span> <span style="color:var(--muted)">· <span id="pcount">0 / 20</span></span></div>
+  <input class="search-box" type="search" placeholder="🔍 Search OOP (e.g. hashCode, record)..." oninput="filterNav(this.value)">
+  <h3>Chapters</h3><nav id="nav"><a href="#ch1" class="navitem ch-link"><span class="dot"></span><span>1. Objects, Classes & Memory</span></a>
+    <a href="#o-why" class="navitem navsub" id="nav-o-why"><span class="dot"></span><span>1.1 Why OOP?</span></a>
+    <a href="#o-class" class="navitem navsub" id="nav-o-class"><span class="dot"></span><span>1.2 Classes, Objects & Stack/Heap</span></a>
+    <a href="#o-ctor" class="navitem navsub" id="nav-o-ctor"><span class="dot"></span><span>1.3 Constructors, this & super</span></a>
+    <a href="#ch2" class="navitem ch-link"><span class="dot"></span><span>2. Encapsulation & Access</span></a>
+    <a href="#o-encap" class="navitem navsub" id="nav-o-encap"><span class="dot"></span><span>2.1 Encapsulation</span></a>
+    <a href="#o-access" class="navitem navsub" id="nav-o-access"><span class="dot"></span><span>2.2 Access Modifiers</span></a>
+    <a href="#ch3" class="navitem ch-link"><span class="dot"></span><span>3. Inheritance</span></a>
+    <a href="#o-inherit" class="navitem navsub" id="nav-o-inherit"><span class="dot"></span><span>3.1 Inheritance & super</span></a>
+    <a href="#o-diamond" class="navitem navsub" id="nav-o-diamond"><span class="dot"></span><span>3.2 Diamond Problem & final</span></a>
+    <a href="#ch4" class="navitem ch-link"><span class="dot"></span><span>4. Polymorphism</span></a>
+    <a href="#o-overload" class="navitem navsub" id="nav-o-overload"><span class="dot"></span><span>4.1 Compile-Time Overloading</span></a>
+    <a href="#o-override" class="navitem navsub" id="nav-o-override"><span class="dot"></span><span>4.2 Runtime Overriding & Dispatch</span></a>
+    <a href="#ch5" class="navitem ch-link"><span class="dot"></span><span>5. Abstraction</span></a>
+    <a href="#o-abstract" class="navitem navsub" id="nav-o-abstract"><span class="dot"></span><span>5.1 Abstract Classes</span></a>
+    <a href="#o-iface" class="navitem navsub" id="nav-o-iface"><span class="dot"></span><span>5.2 Interfaces & Default Methods</span></a>
+    <a href="#o-abs-vs-iface" class="navitem navsub" id="nav-o-abs-vs-iface"><span class="dot"></span><span>5.3 Abstract Class vs Interface</span></a>
+    <a href="#ch6" class="navitem ch-link"><span class="dot"></span><span>6. Object Class & Immutability</span></a>
+    <a href="#o-object" class="navitem navsub" id="nav-o-object"><span class="dot"></span><span>6.1 toString, equals & hashCode</span></a>
+    <a href="#o-immutable" class="navitem navsub" id="nav-o-immutable"><span class="dot"></span><span>6.2 Immutability & Defensive Copy</span></a>
+    <a href="#o-copy" class="navitem navsub" id="nav-o-copy"><span class="dot"></span><span>6.3 Shallow vs Deep Copy</span></a>
+    <a href="#ch7" class="navitem ch-link"><span class="dot"></span><span>7. Modern Java OOP (8–21)</span></a>
+    <a href="#o-record" class="navitem navsub" id="nav-o-record"><span class="dot"></span><span>7.1 Records & Sealed Classes</span></a>
+    <a href="#o-enum" class="navitem navsub" id="nav-o-enum"><span class="dot"></span><span>7.2 Rich Enums & Functional Interfaces</span></a>
+    <a href="#ch8" class="navitem ch-link"><span class="dot"></span><span>🏆 8. Good Design & OOP Interview Q&A</span></a>
+    <a href="#o-compose" class="navitem navsub" id="nav-o-compose"><span class="dot"></span><span>8.1 Composition over Inheritance</span></a>
+    <a href="#o-solid" class="navitem navsub" id="nav-o-solid"><span class="dot"></span><span>8.2 SOLID Principles Quick Map</span></a>
+    <a href="#o-qa" class="navitem navsub" id="nav-o-qa"><span class="dot"></span><span>8.3 Top 20 Java OOP Interview Q&A + Quiz</span></a></nav>
+  <button class="reset" onclick="resetAll()">↺ Reset OOP v2 Progress</button>
+</aside>
+<main>
+  <div class="topbar">
+    <div class="langbar">
+      <a href="index.html">← Home</a>
+      <a href="java-oops-v2.html" class="on">☕ Java OOP v2</a>
+      <a href="java-spring-v2.html">🍃 Java + Spring Boot v2</a>
+      <a href="lld-v2.html">📐 LLD v2</a>
+      <a href="english-v2.html">🚀 HLD v2</a>
+    </div>
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">☀️ Light Mode</button>
+  </div>
+  <header class="hero">
+    <span class="v2-pill">✨ Version 2 · Personal Java OOP Tutor</span>
+    <h1>Java Object-Oriented Programming: Zero to Master</h1>
+    <p class="sub">Crystal-clear plain English from Stack/Heap memory and the 4 Pillars all the way to <code>equals/hashCode</code>, Immutability, Java 17–21 <code>record</code> &amp; <code>sealed</code> classes, and top OOP interview traps — with interactive animations!</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>8</b><span>Chapters</span></div>
+      <div class="hstat"><b>20</b><span>Master Modules</span></div>
+      <div class="hstat"><b>4</b><span>Interactive Labs</span></div>
+      <div class="hstat"><b>Java 8–21</b><span>Modern Ready</span></div>
+    </div>
+  </header>
+  <section class="chapter" id="ch1"><div class="ch-head"><span class="tag">Chapter 1 · Foundations</span><h2>1. Objects, Classes &amp; Memory</h2><p class="ch-intro">Understand how Java actually creates objects in Stack and Heap memory before touching a single framework.</p></div>
+
+  <article class="topic" id="o-why">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">1.1 · Why OOP</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Why Object-Oriented Programming Exists</h3>
+      <p class="part-sub">1.1 · Why OOP — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">OOP organizes software around real-world objects that combine data (state) and behavior (methods) together, instead of loose global variables and scattered functions.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Instead of dumping all kitchen ingredients, car keys, and clothes into one giant pile in the living room (procedural globals), OOP puts them in labeled rooms with doors (Objects)!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>Procedural code:</b> Functions pass raw data structures around; any function can accidentally corrupt any variable.</li><li><b>OOP code:</b> <code>BankAccount</code> owns its <code>balance</code> and protects it with <code>deposit()</code> and <code>withdraw()</code>.</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Modeling an e-commerce app with <code>Cart</code>, <code>Order</code>, <code>Product</code>, and <code>Payment</code> makes a 500,000-line codebase easy for 50 engineers to maintain.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Global mutable state turns large apps into fragile webs where changing one variable breaks 10 unrelated features.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>OOP groups data + the rules that protect that data into cohesive objects.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Is Java 100% pure OOP?</summary><div class="ans">Almost — primitives (<code>int</code>, <code>boolean</code>, <code>double</code>) exist for raw CPU performance alongside Wrapper classes (<code>Integer</code>, <code>Boolean</code>).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-why">
+      <label for="c-o-why">Mark "Why Object-Oriented Programming Exists" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-class">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">1.2 · Memory Model</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Classes, Objects &amp; Stack vs. Heap</h3>
+      <p class="part-sub">1.2 · Memory Model — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">A Class is a compile-time blueprint; an Object is a runtime instance allocated on the Heap, accessed via a reference variable stored on the Stack.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>The Heap is a warehouse holding actual furniture (Objects). The Stack holds sticky notes (Reference Variables) with the warehouse aisle number!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-mem">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: Stack References vs. Heap Objects</span>
+    <div class="anim-controls">
+      <button class="abtn primary" onclick="memAction('new')">1. Car c1 = new Car("Red")</button>
+      <button class="abtn" onclick="memAction('alias')">2. c2 = c1; c2.color="Blue"</button>
+      <button class="abtn danger" onclick="memAction('gc')">3. c1 = null; c2 = null</button>
+    </div>
+  </div>
+  <div class="anim-grid2">
+    <div class="anim-box">
+      <h5>📚 Stack (References)</h5>
+      <div class="aflow">
+        <div class="anode" id="mem-s1">c1<small id="mem-s1s">empty</small></div>
+        <div class="anode" id="mem-s2">c2<small id="mem-s2s">empty</small></div>
+      </div>
+    </div>
+    <div class="anim-box">
+      <h5>☁️ Heap (Actual Objects)</h5>
+      <div class="aflow"><div class="anode" id="mem-h1">Heap Memory<small id="mem-h1s">No objects yet</small></div></div>
+    </div>
+  </div>
+  <div class="anim-status" id="mem-status">Click Steps 1 → 3 to see how Java references on the Stack point to real Objects on the Heap!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>Stack:</b> Thread-private, stores method call frames, primitives (<code>int x = 5</code>), and object references. Fast LIFO cleanup when a method returns.</li><li><b>Heap:</b> Shared across all threads, stores every <code>new Object()</code>, cleaned up automatically by the Garbage Collector when unreachable.</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>Car c2 = c1</code> copies the <i>sticky note address</i>, NOT the car! Changing <code>c2.color</code> mutates the exact same car <code>c1</code> points to.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Forgetting that object assignment copies references causes mysterious 'why did my original list change?' bugs.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Primitives &amp; references live on the Stack; every <code>new Object()</code> lives on the Heap.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What causes StackOverflowError vs OutOfMemoryError?</summary><div class="ans"><code>StackOverflowError</code> = infinite recursion filling the Stack. <code>OutOfMemoryError</code> = creating too many live objects filling the Heap.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-class">
+      <label for="c-o-class">Mark "Classes, Objects &amp; Stack vs. Heap" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-ctor">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">1.3 · Initialization</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Constructors, this() &amp; super()</h3>
+      <p class="part-sub">1.3 · Initialization — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">A Constructor initializes a brand-new object's state; <code>this(...)</code> chains to another constructor in the same class, and <code>super(...)</code> invokes the parent class constructor.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Before you can furnish the 2nd floor of a house (Child), the builders MUST finish the 1st floor foundation (Parent via <code>super()</code>)!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <div class="ascii">class Account {
+    private final String id; private long balance;
+    public Account(String id) { this(id, 0L); }              // Constructor chaining!
+    public Account(String id, long bal) { this.id = id; this.balance = bal; }
+}</div>
+        <ul><li>If you write ANY constructor, Java stops generating the free default no-arg constructor!</li><li><code>this(...)</code> or <code>super(...)</code> MUST be line 1 of a constructor — you cannot call both in the same constructor.</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>A Spring/JPA entity often needs a <code>protected User() {}</code> no-arg constructor for reflection alongside your public validated constructor.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Adding a parameterized constructor without realizing Java removed the default constructor breaks Hibernate/Jackson deserialization.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Always initialize required invariants in the constructor; parent initializes first (<code>super()</code>), then child.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can a constructor be private?</summary><div class="ans">Yes! Used in Singleton, Builder, and static utility classes (like <code>Math</code>) to stop external callers from calling <code>new</code>.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-ctor">
+      <label for="c-o-ctor">Mark "Constructors, this() &amp; super()" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch2"><div class="ch-head"><span class="tag">Chapter 2 · Protection</span><h2>2. Encapsulation &amp; Access Modifiers</h2><p class="ch-intro">Keep internal state safe behind clean boundaries using Java access modifiers.</p></div>
+
+  <article class="topic" id="o-encap">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">2.1 · Pillar 1</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Encapsulation (Protect Your Invariants)</h3>
+      <p class="part-sub">2.1 · Pillar 1 — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Encapsulation hides an object's internal fields (<code>private</code>) and exposes only safe domain methods that enforce business rules on every state change.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>An ATM hides the cash box inside steel armor and only lets you interact through the keypad + PIN check!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <div class="ascii">public class Wallet {
+    private long balancePaise;
+    public void debit(long amt) {
+        if (amt <= 0 || amt > balancePaise) throw new IllegalStateException("Insufficient funds");
+        balancePaise -= amt;
+    }
+}</div>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Making <code>balancePaise</code> private guarantees NO code anywhere in your app can ever set a negative balance.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Public mutable fields allow any file to break business rules silently.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Fields <code>private</code>, behavior methods public, validate every transition.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Is encapsulation just getters and setters?</summary><div class="ans">No! Real encapsulation exposes domain operations (<code>wallet.debit()</code>) and protects invariants.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-encap">
+      <label for="c-o-encap">Mark "Encapsulation (Protect Your Invariants)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-access">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">2.2 · Visibility</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Java's 4 Access Modifiers</h3>
+      <p class="part-sub">2.2 · Visibility — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Java provides four visibility levels — <code>private</code>, package-private (default), <code>protected</code>, and <code>public</code> — to enforce least-privilege access.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Like room access in an office: <code>private</code> = your desk drawer, package-private = your team's floor, <code>protected</code> = your floor + branch offices (subclasses), <code>public</code> = the public lobby!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <table><thead><tr><th>Modifier</th><th>Same Class</th><th>Same Package</th><th>Subclass (Other Pkg)</th><th>Everywhere</th></tr></thead><tbody><tr><td><code>private</code></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr><tr><td><i>(default)</i></td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr><tr><td><code>protected</code></td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr><tr><td><code>public</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr></tbody></table>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Keep helper classes package-private so external packages can only talk to your clean public service interface.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Marking every class and method <code>public</code> exposes internal implementation details you can never safely refactor later.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Start as restrictive as possible (<code>private</code> → package-private → <code>public</code> only when needed).</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can a top-level Java class be private or protected?</summary><div class="ans">No — top-level classes can only be <code>public</code> or package-private. Only inner/nested classes can be <code>private</code> or <code>protected</code>.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-access">
+      <label for="c-o-access">Mark "Java's 4 Access Modifiers" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch3"><div class="ch-head"><span class="tag">Chapter 3 · Reuse &amp; Hierarchies</span><h2>3. Inheritance</h2><p class="ch-intro">How <code>extends</code> works, why Java forbids multiple class inheritance, and when to lock classes with <code>final</code>.</p></div>
+
+  <article class="topic" id="o-inherit">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">3.1 · Pillar 2</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Inheritance &amp; super</h3>
+      <p class="part-sub">3.1 · Pillar 2 — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Inheritance lets a subclass (<code>extends</code>) inherit non-private fields and methods from a single superclass to model a strict <b>IS-A</b> relationship.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>A <code>SavingsAccount</code> IS-A <code>BankAccount</code> — it inherits account number and balance, and adds interest rate rules.</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li>Every Java class implicitly extends <code>java.lang.Object</code>.</li><li><code>private</code> fields exist in memory for the subclass object but are only accessible via parent methods.</li><li><code>super.method()</code> calls the parent version when overriding.</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>CheckedException extends Exception</code> cleanly shares message/stack-trace machinery while specializing error meaning.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Using inheritance purely to copy-paste 2 utility methods ('Stack extends Vector' in old Java!) exposes broken parent methods to callers.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Use <code>extends</code> ONLY for true, shallow IS-A hierarchies; otherwise use Composition.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Are constructors inherited in Java?</summary><div class="ans">No! Subclasses invoke parent constructors via <code>super(...)</code>, they do not inherit them.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-inherit">
+      <label for="c-o-inherit">Mark "Inheritance &amp; super" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-diamond">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">3.2 · Traps</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>The Diamond Problem, Method Hiding &amp; final</h3>
+      <p class="part-sub">3.2 · Traps — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Java forbids extending two classes to avoid the Diamond Problem (ambiguous inherited state/methods), allows multiple interfaces instead, and uses <code>final</code> to prevent overriding or subclassing.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>If Mom says 'Bedtime 9 PM' and Dad says 'Bedtime 10 PM', the child has an ambiguous conflict (Diamond Problem!). Java avoids this by allowing only 1 parent class!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>Multiple Interfaces (Java 8+ default methods):</b> If two interfaces have the same <code>default void run()</code>, the compiler forces your class to explicitly override <code>run()</code> and resolve it (e.g., <code>InterfaceA.super.run()</code>)!</li><li><b><code>final class</code>:</b> Cannot be subclassed (e.g., <code>String</code>, <code>Integer</code>).</li><li><b><code>final method</code>:</b> Cannot be overridden by subclasses.</li><li><b>Static Method Hiding:</b> Redefining a <code>static</code> method in a subclass does NOT override it — which one runs depends on the <i>compile-time reference type</i>!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>String</code> is <code>final</code> so nobody can create a fake mutable <code>EvilString extends String</code> and break HashMap security!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Assuming static methods behave polymorphically causes subtle bugs when called via a parent reference.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>1 parent class (no Diamond Problem), many interfaces, and <code>final</code> locks down immutability and security.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can a <code>final</code> reference variable point to a mutable object?</summary><div class="ans">Yes! <code>final List&lt;String&gt; list = new ArrayList&lt;&gt;()</code> means you can't reassign <code>list = ...</code>, but you CAN still call <code>list.add("hi")</code>!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-diamond">
+      <label for="c-o-diamond">Mark "The Diamond Problem, Method Hiding &amp; final" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch4"><div class="ch-head"><span class="tag">Chapter 4 · Many Forms</span><h2>4. Polymorphism</h2><p class="ch-intro">Compile-Time Overloading vs. Runtime Overriding (Dynamic Method Dispatch) — the #1 Java OOP interview question.</p></div>
+
+  <article class="topic" id="o-overload">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">4.1 · Compile-Time</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Method Overloading (Static Binding)</h3>
+      <p class="part-sub">4.1 · Compile-Time — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Defining multiple methods with the <b>same name</b> in the same class with <b>different parameter lists</b> (count, types, or order) — resolved completely at compile time.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>A coffee machine with one button labeled 'Brew' that behaves differently depending on whether you pass <code>brew(Cup)</code> or <code>brew(Cup, ExtraShot)</code>.</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>Rule:</b> Parameter list MUST differ. Changing <b>only the return type</b> is a compile error!</li><li><b>Overload Resolution Order:</b> Exact match → Widening (<code>int → long</code>) → Autoboxing (<code>int → Integer</code>) → Varargs (<code>int...</code>).</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>System.out.println()</code> is overloaded 10 times for <code>int</code>, <code>String</code>, <code>boolean</code>, <code>Object</code>, etc.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Overloading with ambiguous types like <code>foo(String)</code> and <code>foo(Integer)</code> causes a compile error when someone calls <code>foo(null)</code>!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Overloading = same name, different params, decided by the compiler.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can you overload <code>main()</code> in Java?</summary><div class="ans">Yes, you can overload <code>main</code>, though the JVM always enters at <code>public static void main(String[] args)</code>.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-overload">
+      <label for="c-o-overload">Mark "Method Overloading (Static Binding)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-override">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">4.2 · Runtime</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Method Overriding &amp; Dynamic Method Dispatch</h3>
+      <p class="part-sub">4.2 · Runtime — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">A subclass provides its own implementation of an inherited instance method with the exact same signature — the JVM chooses which version to call at runtime based on the actual object on the Heap.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Holding a generic 'Remote Control' (Parent reference) pointed at a 'Sony TV' (Child object on Heap) — pressing Power executes Sony TV's power logic at runtime!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-disp">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: Runtime Overriding &amp; Dynamic Method Dispatch</span>
+    <div class="anim-controls">
+      <button class="abtn primary" onclick="dispRun('Dog')">🐶 a = new Dog()</button>
+      <button class="abtn primary" onclick="dispRun('Cat')">🐱 a = new Cat()</button>
+      <button class="abtn primary" onclick="dispRun('Duck')">🦆 a = new Duck()</button>
+    </div>
+  </div>
+  <div class="aflow">
+    <div class="anode ok">Stack: Animal a<small>Compile-time type: Animal</small></div>
+    <div class="apipe live"></div>
+    <div class="anode glow" id="dp-heap">Heap Object: new Dog()<small>Actual Runtime Type</small></div>
+    <div class="apipe live"></div>
+    <div class="anode ok" id="dp-out">Output: "Woof! 🐶"<small>Dog.speak() executed</small></div>
+  </div>
+  <div class="anim-status" id="dp-status">Click any subclass above — notice <code>a.speak()</code> dispatches based on the <b>Heap object</b>, NOT the Stack variable type!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>Rules:</b> Always add <code>@Override</code>! Return type can be the same or a subtype (<b>covariant return</b>); access modifier cannot be more restrictive (e.g., <code>protected → public</code> OK, <code>public → private</code> ❌); cannot throw broader checked exceptions.</li><li><b>Cannot Override:</b> <code>private</code>, <code>static</code>, or <code>final</code> methods!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>List&lt;String&gt; list = new ArrayList&lt;&gt;(); list.add("x");</code> dispatches to <code>ArrayList.add()</code> at runtime.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Forgetting <code>@Override</code> when you mistype a parameter (e.g., <code>equals(User u)</code> instead of <code>equals(Object o)</code>) silently creates an overload instead of overriding!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Overriding = same signature in subclass, decided at runtime by the actual Heap object (always annotate <code>@Override</code>!).</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Are fields polymorphic in Java?</summary><div class="ans">NO! Instance fields are resolved at compile time by the reference type — only overridden instance methods are polymorphic!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-override">
+      <label for="c-o-override">Mark "Method Overriding &amp; Dynamic Method Dispatch" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch5"><div class="ch-head"><span class="tag">Chapter 5 · Contracts</span><h2>5. Abstraction (Abstract Classes vs. Interfaces)</h2><p class="ch-intro">Hide complexity behind clean contracts and know instantly when to pick an Abstract Class vs. an Interface.</p></div>
+
+  <article class="topic" id="o-abstract">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">5.1 · Partial Blueprint</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Abstract Classes</h3>
+      <p class="part-sub">5.1 · Partial Blueprint — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">A class marked <code>abstract</code> that cannot be instantiated directly with <code>new</code>, designed to hold shared fields, constructors, and concrete helper methods while leaving specific <code>abstract</code> hooks for subclasses.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>A standard printed exam form with shared header fields (Name, Roll No, Date) and one blank section that each subject teacher fills in.</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li>Can have constructors (invoked by subclasses via <code>super()</code>), instance fields, and both concrete and <code>abstract</code> methods.</li><li>Ideal for the <b>Template Method Pattern</b> (shared fixed workflow + 1–2 subclass hooks).</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>AbstractHttpHandler</code> handles auth + logging once and leaves <code>abstract Response handle(Request)</code> for subclasses.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Trying to share state across unrelated classes via an Abstract Class wastes your single <code>extends</code> slot.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Abstract Class = shared mutable state or Template Method skeleton for tightly related IS-A subclasses.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can an abstract class have zero abstract methods?</summary><div class="ans">Yes — marking a class <code>abstract</code> simply prevents anyone from instantiating it directly with <code>new</code>.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-abstract">
+      <label for="c-o-abstract">Mark "Abstract Classes" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-iface">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">5.2 · Pure Contracts</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Interfaces, Default Methods &amp; Static Methods</h3>
+      <p class="part-sub">5.2 · Pure Contracts — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">An Interface defines a contract of methods a class agrees to implement; since Java 8, interfaces can also hold <code>default</code> and <code>static</code> methods (and <code>private</code> helper methods since Java 9).</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>USB-C is an interface: laptops, phones, and SSDs all implement it without sharing a single common ancestor!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li>All fields in an interface are implicitly <code>public static final</code> constants.</li><li><b>Why Java 8 added <code>default</code> methods:</b> So Java could add <code>List.stream()</code> and <code>List.forEach()</code> without breaking millions of existing custom <code>List</code> implementations worldwide!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>Comparable&lt;T&gt;</code>, <code>AutoCloseable</code>, and <code>PaymentGateway</code> are pure capability interfaces.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Putting mutable state or heavy logic inside interfaces blurs their role as clean contracts.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Interfaces define capabilities (CAN-DO) and enable multiple inheritance of types.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can an interface have a constructor?</summary><div class="ans">No — interfaces have no instance state to initialize.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-iface">
+      <label for="c-o-iface">Mark "Interfaces, Default Methods &amp; Static Methods" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-abs-vs-iface">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">5.3 · Interview Classic</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Abstract Class vs. Interface (Decision Table)</h3>
+      <p class="part-sub">5.3 · Interview Classic — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Choose Interface by default for contracts and dependency injection; choose Abstract Class only when tightly related subclasses genuinely share mutable instance state or a Template Method skeleton.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Interface = 'What role can you play?' (Playable, Serializable, Flyable). Abstract Class = 'What family were you born into?' (AbstractPaymentProcessor).</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <table><thead><tr><th>Dimension</th><th>Interface</th><th>Abstract Class</th></tr></thead><tbody><tr><td>Multiple inheritance</td><td>✅ Unlimited</td><td>❌ Single <code>extends</code> only</td></tr><tr><td>Instance fields</td><td>❌ Constants only</td><td>✅ Any fields (private/protected)</td></tr><tr><td>Constructors</td><td>❌ No</td><td>✅ Yes (for <code>super()</code>)</td></tr><tr><td>Java 8+ concrete code</td><td><code>default</code> / <code>static</code> / <code>private</code></td><td>Any methods</td></tr><tr><td>Default choice</td><td><b>Default 90% of the time</b></td><td>Shared state / Template Method</td></tr></tbody></table>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>JpaRepository</code> and <code>Comparator</code> are interfaces; <code>AbstractList</code> in the JDK is an abstract class sharing cursor boilerplate.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Choosing Abstract Class everywhere makes mocking in unit tests harder and blocks multiple inheritance.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Program to Interfaces by default; reach for Abstract Class only for shared state or Template Method.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can an abstract class implement an interface without implementing all its methods?</summary><div class="ans">Yes! The first concrete (non-abstract) subclass must implement the remaining methods.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-abs-vs-iface">
+      <label for="c-o-abs-vs-iface">Mark "Abstract Class vs. Interface (Decision Table)" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch6"><div class="ch-head"><span class="tag">Chapter 6 · Core Object Contract</span><h2>6. Object Class, Immutability &amp; Copying</h2><p class="ch-intro">The most tested practical Java OOP bugs: broken <code>equals/hashCode</code>, accidental mutation, and shallow-copy traps.</p></div>
+
+  <article class="topic" id="o-object">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">6.1 · Must-Know Contract</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>toString(), equals() &amp; hashCode()</h3>
+      <p class="part-sub">6.1 · Must-Know Contract — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Every Java object inherits <code>toString()</code>, <code>equals()</code>, and <code>hashCode()</code> from <code>Object</code> — by default <code>equals</code> checks memory address (<code>==</code>), so value classes must override BOTH <code>equals</code> and <code>hashCode</code> together.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p><code>hashCode()</code> is the library bookshelf number; <code>equals()</code> checks the exact book title on that shelf. Two identical books MUST go on the same shelf, or you'll never find them!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-eq">
+  <div class="anim-head">
+    <span class="anim-title">🎬 Interactive Animation: The equals() &amp; hashCode() HashMap Contract</span>
+    <div class="anim-controls">
+      <button class="abtn danger" onclick="eqRun(true)">💥 Override equals() ONLY (Bug!)</button>
+      <button class="abtn primary" onclick="eqRun(false)">✅ Override BOTH equals() &amp; hashCode()</button>
+    </div>
+  </div>
+  <div class="aflow">
+    <div class="anode ok">map.put(new User(1), "Alice")<small>Stored in Bucket #7</small></div>
+    <div class="apipe live"></div>
+    <div class="anode glow" id="eq-bkt">HashMap Lookup<small>Click above to test!</small></div>
+  </div>
+  <div class="anim-status" id="eq-status">Test what happens when you override <code>equals()</code> without overriding <code>hashCode()</code>!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>The Golden Contract:</b> If <code>a.equals(b) == true</code>, then <code>a.hashCode() == b.hashCode()</code> <b>MUST</b> be true! (The reverse is NOT required — two different objects can share a hashCode, called a collision.)</li><li><b>Use <code>Objects.equals()</code> &amp; <code>Objects.hash()</code></b> (or Java <code>record</code>!) to never mess it up.</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Overriding <code>toString()</code> turns useless logs like <code>User@6d06d69c</code> into readable <code>User{id=42, name='Alice'}</code>!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Overriding <code>equals()</code> without <code>hashCode()</code> breaks <code>HashMap</code> and <code>HashSet</code> silently — duplicates sneak in and <code>get()</code> returns <code>null</code>!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>ALWAYS override <code>equals()</code> and <code>hashCode()</code> together (or use a Java <code>record</code>!).</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is the difference between <code>==</code> and <code>.equals()</code>?</summary><div class="ans"><code>==</code> compares memory addresses for objects (and values for primitives). <code>.equals()</code> compares logical content (when overridden).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-object">
+      <label for="c-o-object">Mark "toString(), equals() &amp; hashCode()" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-immutable">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">6.2 · Thread-Safe Values</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Immutability &amp; Defensive Copying</h3>
+      <p class="part-sub">6.2 · Thread-Safe Values — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">An Immutable class guarantees its state can never change after construction — requiring <code>final</code> class, <code>private final</code> fields, no setters, and defensive copies of any mutable inputs/outputs.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Sealing a signed contract inside laminated glass: anyone can read it safely across 100 threads, and nobody can scribble changes on it!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <div class="ascii">public final class Order {
+    private final List&lt;String&gt; items;
+    public Order(List&lt;String&gt; items) { this.items = List.copyOf(items); } // Defensive copy IN!
+    public List&lt;String&gt; getItems() { return items; } // List.copyOf() is unmodifiable!
+}</div>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>If you skip <code>List.copyOf(items)</code> in the constructor, the caller can still call <code>originalList.add("free-iphone")</code> AFTER creating the <code>Order</code>!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Mutating a key after putting it in a <code>HashMap</code> changes its hashCode and permanently hides the entry inside the map.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>4 steps for true immutability: <code>final</code> class + <code>private final</code> fields + no setters + defensive copy mutable inputs &amp; outputs.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Why is String immutable in Java?</summary><div class="ans">1. Enables the String Constant Pool (saves huge RAM), 2. Safe for HashMap keys (caches its hashCode once!), 3. Thread-safe, 4. Security for file paths, URLs, and DB credentials.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-immutable">
+      <label for="c-o-immutable">Mark "Immutability &amp; Defensive Copying" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-copy">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">6.3 · Cloning Trap</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Shallow Copy vs. Deep Copy</h3>
+      <p class="part-sub">6.3 · Cloning Trap — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">A Shallow Copy creates a new outer object but copies only references to nested mutable objects (so both share them); a Deep Copy recursively duplicates nested mutable objects so the clone is 100% independent.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Shallow Copy = giving your friend a copy of your house key (both still share the same fridge!). Deep Copy = building an identical second house with its own fridge!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>Avoid <code>Object.clone()</code>:</b> It does a shallow copy by default and has notorious design flaws (checked <code>CloneNotSupportedException</code>, skips constructors).</li><li><b>Best Practice:</b> Write an explicit <b>Copy Constructor</b> (<code>new User(existingUser)</code>) that deep-copies mutable fields!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>new Order(oldOrder)</code> creates a brand-new <code>ArrayList</code> of copied <code>OrderItem</code>s so editing the draft order never touches the original.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Shallow-copying a template object with a mutable <code>List</code> causes edits in Instance B to corrupt Instance A!</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Prefer Copy Constructors over <code>clone()</code>, and deep-copy every mutable nested collection.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Do you need to deep-copy immutable fields like String or LocalDate?</summary><div class="ans">No! Immutable objects can never be changed, so sharing their reference is 100% safe and saves memory.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-copy">
+      <label for="c-o-copy">Mark "Shallow Copy vs. Deep Copy" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch7"><div class="ch-head"><span class="tag">Chapter 7 · Modern Java</span><h2>7. Modern Java OOP (Java 8–21)</h2><p class="ch-intro">Modern Java eliminated 80% of OOP boilerplate — know Records, Sealed Classes, and Functional Interfaces to shine in 2026 interviews.</p></div>
+
+  <article class="topic" id="o-record">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">7.1 · Java 16–21</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Records &amp; Sealed Classes (Algebraic Data Types)</h3>
+      <p class="part-sub">7.1 · Java 16–21 — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">A <code>record</code> is a concise, immutable data carrier that auto-generates constructor, accessors, <code>equals</code>, <code>hashCode</code>, and <code>toString</code>; a <code>sealed</code> class restricts exactly which subclasses are allowed to extend/implement it.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>A <code>record</code> is a pre-printed immutable ID card; a <code>sealed</code> interface is a VIP club with an exact guest list (<code>permits Success, Failure</code>) so the compiler knows every possible case!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <div class="ascii">public sealed interface PaymentResult permits Paid, Failed {}
+public record Paid(String txId, long paise) implements PaymentResult {}
+public record Failed(String reason) implements PaymentResult {}
+
+// Exhaustive Pattern Matching switch (Java 21 — no default needed!):
+String msg = switch (result) {
+    case Paid(var id, var amt) -> "Paid " + amt;
+    case Failed(var r)         -> "Failed: " + r;
+};</div>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Replacing 90-line DTO classes with 1-line <code>record CreateOrderRequest(String userId, List&lt;Item&gt; items) {}</code> cuts bugs and boilerplate dramatically.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Using mutable <code>@Data</code> Lombok classes for DTOs/events invites accidental mutation and broken hashCodes.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Data carrier → <code>record</code>. Closed set of domain outcomes → <code>sealed interface</code> + Pattern Matching <code>switch</code>.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can a Java <code>record</code> extend another class?</summary><div class="ans">No (it implicitly extends <code>java.lang.Record</code> and is <code>final</code>), but it CAN implement interfaces and have compact validation constructors!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-record">
+      <label for="c-o-record">Mark "Records &amp; Sealed Classes (Algebraic Data Types)" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-enum">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">7.2 · Clean Types</span>
+        <span class="lvl lvl-beg">Beginner</span>
+      </div>
+      <h3>Rich Enums &amp; Functional Interfaces</h3>
+      <p class="part-sub">7.2 · Clean Types — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Java Enums are full-fledged classes that can hold fields, constructors, and methods; a <code>@FunctionalInterface</code> has exactly ONE abstract method so it can be implemented cleanly with a Lambda expression.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>A Functional Interface is a 1-slot socket where you can plug in a 1-line Lambda (<code>x -> x * 2</code>) instead of writing a whole 10-line anonymous class!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>Built-in Functional Interfaces:</b> <code>Predicate&lt;T&gt;</code> (T → boolean), <code>Function&lt;T,R&gt;</code> (T → R), <code>Consumer&lt;T&gt;</code> (T → void), <code>Supplier&lt;T&gt;</code> (() → T).</li><li><b>Enum Singleton:</b> <code>enum Registry { INSTANCE; }</code> is Joshua Bloch's #1 recommended thread-safe, reflection-proof Singleton in Java!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>Comparator&lt;User&gt; byAge = (a, b) -> Integer.compare(a.age(), b.age());</code> uses a Functional Interface + Lambda cleanly.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Writing 50-line anonymous inner classes when a 1-line Lambda works clutters code and hurts readability.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Fixed constants with data → Rich Enum. Single-method interface → <code>@FunctionalInterface</code> + Lambda.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can a Functional Interface have <code>default</code> and <code>static</code> methods?</summary><div class="ans">Yes! It only needs exactly ONE <i>abstract</i> method — it can have as many <code>default</code> or <code>static</code> helpers as it wants.</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-enum">
+      <label for="c-o-enum">Mark "Rich Enums &amp; Functional Interfaces" as mastered</label>
+    </div>
+  </article>
+
+</section>
+<section class="chapter" id="ch8"><div class="ch-head"><span class="tag">Chapter 8 · Design &amp; Interview Q&amp;A</span><h2>8. Good Design &amp; Top Java OOP Interview Questions</h2><p class="ch-intro">Put everything together with Composition over Inheritance, SOLID, and an interactive Java OOP mastery quiz.</p></div>
+
+  <article class="topic" id="o-compose">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">8.1 · Golden Rule</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Composition over Inheritance</h3>
+      <p class="part-sub">8.1 · Golden Rule — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Assemble behavior by holding references to focused helper interfaces (HAS-A) instead of extending concrete parent classes (IS-A).</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Swap a car's GPS or tires anytime (Composition) instead of welding them permanently into the frame (Inheritance)!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li>Inheritance locks you at compile time and exposes parent internals.</li><li>Composition lets you swap behavior at runtime, mock easily in unit tests, and combine features without subclass explosion.</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p><code>OrderService</code> composes <code>PaymentGateway</code> + <code>InventoryClient</code> via constructor injection instead of extending <code>BasePaymentService</code>.</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Deep inheritance trees break whenever a subclass needs only half of the parent's behavior.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Prefer HAS-A (Composition + Interfaces) over IS-A (Class Inheritance).</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>When IS inheritance still the right choice?</summary><div class="ans">True permanent IS-A taxonomies with 1–2 levels (e.g., custom <code>Exception</code> hierarchy or a clean <code>sealed</code> domain type).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-compose">
+      <label for="c-o-compose">Mark "Composition over Inheritance" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-solid">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">8.2 · First Look</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>SOLID Principles — 30-Second Summary</h3>
+      <p class="part-sub">8.2 · First Look — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">Five OOP guidelines that keep Java codebases clean, modular, and easy to extend: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Five rules of a great kitchen: 1 job per tool (SRP), plug-in attachments (OCP), replacement parts fit safely (LSP), small focused menus (ISP), standard wall plugs (DIP)!</p>
+    </div>
+
+    
+
+    <div class="teach-body">
+      <ul><li><b>S:</b> One class = one reason to change.</li><li><b>O:</b> Extend via interfaces/strategies instead of editing existing <code>if-else</code>.</li><li><b>L:</b> Subclasses must never break parent promises (no surprise <code>UnsupportedOperationException</code>).</li><li><b>I:</b> Many small role interfaces beat one fat interface.</li><li><b>D:</b> Depend on interfaces and inject implementations via constructor!</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>See our companion <a href="lld-v2.html#ch6">LLD v2 Chapter 6</a> for full interactive SOLID animations and refactoring examples!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Ignoring SOLID turns growing Java apps into rigid, untestable monoliths.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>S=1 job · O=extend via interface · L=safe subtype · I=small interfaces · D=inject abstractions.</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Which SOLID principle matters most for unit testing?</summary><div class="ans"><b>Dependency Inversion (DIP)</b> — injecting interfaces via constructors lets you pass fake/mock objects in tests instantly!</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-solid">
+      <label for="c-o-solid">Mark "SOLID Principles — 30-Second Summary" as mastered</label>
+    </div>
+  </article>
+
+
+  <article class="topic" id="o-qa">
+    <div class="part">
+      <div class="part-top">
+        <span class="pn">8.3 · Rapid-Fire</span>
+        <span class="lvl lvl-int">Intermediate</span>
+      </div>
+      <h3>Top Java OOP Interview Questions &amp; Quiz</h3>
+      <p class="part-sub">8.3 · Rapid-Fire — Clear plain-English Java OOP mastery with examples & interview traps.</p>
+    </div>
+
+    <div class="def-card">
+      <div class="card-lbl">📖 Proper Definition</div>
+      <p class="def-text">High-frequency Java OOP interview questions covering binding, constructors, memory, interfaces, and immutability — ready to review in 5 minutes before any interview.</p>
+    </div>
+
+    <div class="analogy-box">
+      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
+      <p>Your pre-flight cockpit check right before a Java technical screen!</p>
+    </div>
+
+    
+<div class="anim-stage" id="anim-oq">
+  <div class="anim-head">
+    <span class="anim-title">🎯 Interactive Java OOP Interview Quiz (<span id="oq-score">Score: 0 / 0</span>)</span>
+    <div class="anim-controls">
+      <button class="abtn primary" onclick="oqNext()">Next Question →</button>
+      <button class="abtn" onclick="oqReset()">↺ Restart</button>
+    </div>
+  </div>
+  <div id="oq-q" style="font-size:15px;font-weight:700;margin:8px 0 10px;color:var(--ink)">Loading...</div>
+  <div id="oq-opts" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div>
+  <div class="anim-status" id="oq-status">Test your Java OOP mastery with these 8 classic interview traps!</div>
+</div>
+
+    <div class="teach-body">
+      <ul><li><b>Can a constructor be overridden?</b> No (constructors aren't inherited).</li><li><b>Can an abstract class have a <code>main()</code> method?</b> Yes — <code>main</code> is <code>static</code>, so it runs without instantiating the class.</li><li><b><code>this</code> vs <code>super</code>?</b> <code>this</code> refers to the current object; <code>super</code> refers to the immediate parent class members/constructor.</li><li><b>Covariant Return Type?</b> An overriding method can return a narrower subtype (e.g., parent returns <code>Animal</code>, child returns <code>Dog</code>).</li><li><b>Marker Interface?</b> An empty interface (like <code>Serializable</code> or <code>Cloneable</code>) tagging a class with metadata (mostly replaced by Annotations today!).</li></ul>
+    </div>
+
+    <div class="example-box">
+      <div class="card-lbl">💻 Real-World Worked Example</div>
+      <p>Pair this with <a href="java-spring-v2.html">Java + Spring Boot v2</a> to master Collections, Multithreading, JVM, and Spring Boot!</p>
+    </div>
+
+    <div class="break-box">
+      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
+      <p>Tripping on basic OOP traps (static method hiding, missing hashCode, shallow copy) ends Java interviews early.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="card-lbl">🎯 One-Line Memory Rule</div>
+      <p>Master Stack vs. Heap, Dynamic Dispatch, equals/hashCode, Immutability, and SOLID — and you'll ace every Java OOP screen!</p>
+    </div>
+
+    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is the difference between <code>final</code>, <code>finally</code>, and <code>finalize()</code>?</summary><div class="ans"><code>final</code> = constant/no-override/no-subclass; <code>finally</code> = cleanup block that always runs after try/catch; <code>finalize()</code> = deprecated GC hook (never use it — use <code>try-with-resources</code>!).</div></details></div>
+
+    <div class="done-row">
+      <input type="checkbox" id="c-o-qa">
+      <label for="c-o-qa">Mark "Top Java OOP Interview Questions &amp; Quiz" as mastered</label>
+    </div>
+  </article>
+
+</section>
+</main></div><script>
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  localStorage.setItem('joop-v2-theme', document.body.classList.contains('light') ? 'light' : 'dark');
+  document.getElementById('theme-btn').textContent = document.body.classList.contains('light') ? '🌙 Dark Mode' : '☀️ Light Mode';
+}
+if(localStorage.getItem('joop-v2-theme')==='light'){
+  document.body.classList.add('light');
+  setTimeout(()=>{ const b=document.getElementById('theme-btn'); if(b) b.textContent='🌙 Dark Mode'; },0);
+}
+function filterNav(q){
+  q = q.trim().toLowerCase();
+  document.querySelectorAll('#nav a.navitem').forEach(a=>{
+    a.style.display = (!q || a.textContent.toLowerCase().includes(q)) ? 'flex' : 'none';
+  });
+}
+const KEY = 'joop-v2-progress';
+const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+const ALL_BOXES = Array.from(document.querySelectorAll('input[type="checkbox"][id^="c-"]'));
+const UNITS = ALL_BOXES.map(b => b.id.slice(2));
+function renderProgress(){
+  let done = 0;
+  UNITS.forEach(id=>{
+    const on = !!state[id]; if(on) done++;
+    const box = document.getElementById('c-'+id); if(box) box.checked = on;
+    const nv  = document.getElementById('nav-'+id); if(nv) nv.classList.toggle('done', on);
+  });
+  const pct = UNITS.length ? Math.round(done / UNITS.length * 100) : 0;
+  document.getElementById('pbar').style.width = pct + '%';
+  document.getElementById('ppct').textContent = pct + '%';
+  document.getElementById('pcount').textContent = done + ' / ' + UNITS.length + ' topics';
+}
+ALL_BOXES.forEach(box=>box.addEventListener('change', ()=>{ state[box.id.slice(2)]=box.checked; localStorage.setItem(KEY, JSON.stringify(state)); renderProgress(); }));
+function resetAll(){ if(!confirm('Reset Java OOP v2 progress?')) return; localStorage.removeItem(KEY); Object.keys(state).forEach(k=>delete state[k]); renderProgress(); }
+renderProgress();
+
+// 1. Stack vs Heap
+function memAction(mode){
+  const st=document.getElementById('mem-status');
+  if(mode==='new'){
+    document.getElementById('mem-s1').className='anode ok glow'; document.getElementById('mem-s1s').textContent='addr → #0x4A';
+    document.getElementById('mem-s2').className='anode'; document.getElementById('mem-s2s').textContent='(empty)';
+    document.getElementById('mem-h1').className='anode ok glow'; document.getElementById('mem-h1s').textContent='Car{color="Red"} @#0x4A';
+    st.innerHTML='✅ <code>Car c1 = new Car("Red")</code>: Reference variable <code>c1</code> lives on the <b>Stack</b>; the actual <code>Car</code> object lives on the <b>Heap</b>!';
+  } else if(mode==='alias'){
+    document.getElementById('mem-s1').className='anode ok'; document.getElementById('mem-s1s').textContent='addr → #0x4A';
+    document.getElementById('mem-s2').className='anode warn glow'; document.getElementById('mem-s2s').textContent='addr → #0x4A (SAME!)';
+    document.getElementById('mem-h1').className='anode warn glow'; document.getElementById('mem-h1s').textContent='Car{color="Blue"} @#0x4A';
+    st.innerHTML='⚠️ <code>Car c2 = c1; c2.color = "Blue"</code>: Both Stack references point to the <b>EXACT SAME Heap object</b> — so <code>c1.color</code> is ALSO "Blue" now!';
+  } else {
+    document.getElementById('mem-s1').className='anode'; document.getElementById('mem-s1s').textContent='null';
+    document.getElementById('mem-s2').className='anode'; document.getElementById('mem-s2s').textContent='null';
+    document.getElementById('mem-h1').className='anode dead'; document.getElementById('mem-h1s').textContent='Unreachable → GC collects! 🗑️';
+    st.innerHTML='🗑️ Both references set to <code>null</code> → Heap object has 0 references → Garbage Collector automatically frees the memory!';
+  }
+}
+
+// 2. Dynamic Method Dispatch
+function dispRun(cls){
+  const map = {
+    Dog:  { out:'"Woof! 🐶"', note:'JVM checks the ACTUAL Heap object (Dog) at runtime — NOT the reference type (Animal)!' },
+    Cat:  { out:'"Meow! 🐱"', note:'Same reference type Animal a, completely different runtime method Cat.speak()!' },
+    Duck: { out:'"Quack! 🦆"', note:'Zero if/else needed — Dynamic Method Dispatch uses the vtable of Duck!' }
+  };
+  document.getElementById('dp-heap').innerHTML = `Heap Object: new ${cls}()<small>Actual Runtime Type</small>`;
+  document.getElementById('dp-out').innerHTML = `Output: ${map[cls].out}<small>${cls}.speak() executed</small>`;
+  document.getElementById('dp-out').className = 'anode ok glow';
+  document.getElementById('dp-status').innerHTML = '⚡ ' + map[cls].note;
+}
+
+// 3. equals & hashCode HashMap Bucket Visualizer
+function eqRun(broken){
+  const b=document.getElementById('eq-bkt'), st=document.getElementById('eq-status');
+  if(broken){
+    b.className='anode dead'; b.innerHTML='Bucket #7 vs Bucket #19<small>map.get(new User(1)) → NULL! 💥</small>';
+    st.innerHTML='💥 <b>CONTRACT BROKEN!</b> You overrode <code>equals()</code> but forgot <code>hashCode()</code>. <code>put()</code> stored the key in Bucket #7, but <code>get()</code> looked in Bucket #19 and returned <code>null</code>!';
+  } else {
+    b.className='anode ok glow'; b.innerHTML='Bucket #7 → FOUND! ✅<small>Same hashCode(1) + equals() == true</small>';
+    st.innerHTML='✅ <b>CONTRACT HONORED!</b> Equal objects return the exact same <code>hashCode()</code> → HashMap jumps straight to Bucket #7 and finds the value in O(1)!';
+  }
+}
+
+// 4. Java OOP Quiz
+const OQ = [
+  { q:'1. If a.equals(b) is true, what MUST be true about hashCode()?', opts:['hashCode can differ','a.hashCode() == b.hashCode() MUST be true','a == b must be true','Nothing'], ans:1, why:'Equal objects MUST have identical hashCodes, or HashMap/HashSet will look in the wrong bucket!' },
+  { q:'2. Can you override a static method in Java?', opts:['Yes, runtime polymorphism','No — it is Method Hiding (resolved at compile time)','Only if final','Only in interfaces'], ans:1, why:'Static methods belong to the class, not the object — redefining one in a subclass hides it (compile-time binding).' },
+  { q:'3. Which constructor call MUST be the very first statement in a subclass constructor?', opts:['this.init()','super(...) or this(...)','Object.create()','final()'], ans:1, why:'Java guarantees the parent part of an object is initialized first via super(...) (inserted implicitly if omitted).' },
+  { q:'4. Why does Java forbid multiple inheritance of classes (class C extends A, B)?', opts:['Too slow','The Diamond Problem (ambiguous state/method inheritance)','Memory limit','Interfaces did not exist'], ans:1, why:'If A and B both inherit from Base and have conflicting fields/methods, C would have an ambiguous state (Diamond Problem).' },
+  { q:'5. What makes a Java class truly Immutable?', opts:['Only private fields','final class + private final fields + no setters + defensive copies for mutable fields','Using static keyword','Implementing Serializable'], ans:1, why:'All 4 rules are needed — without defensive copying, callers can mutate internal Lists/Dates via getters!' },
+  { q:'6. What does Java 16+ record User(String id, String name) automatically generate?', opts:['Mutable setters','private final fields, constructor, getters, equals, hashCode, toString','SQL table','Singleton'], ans:1, why:'Java records are concise, immutable data carriers with automatic value-based equals/hashCode/toString!' },
+  { q:'7. What happens if you call a.speak() where Animal a = new Dog()?', opts:['Animal.speak() runs','Dog.speak() runs (Runtime Polymorphism)','Compile error','ClassCastException'], ans:1, why:'Overridden instance methods use Dynamic Method Dispatch based on the actual object on the Heap (Dog).' },
+  { q:'8. Abstract Class vs Interface: when should you prefer an Interface?', opts:['When you need mutable instance fields','As your default (90%) to define a capability contract (CAN-DO) allowing multiple inheritance','Never','Only for static constants'], ans:1, why:'Interfaces decouple callers from implementations and let classes implement multiple capabilities cleanly.' }
+];
+let oqi=0, oqc=0, oqa=0, oql=false;
+function oqRender(){
+  const q=document.getElementById('oq-q'), o=document.getElementById('oq-opts');
+  if(!q||!o) return;
+  oql=false; const item=OQ[oqi]; q.textContent=item.q;
+  o.innerHTML=item.opts.map((x,i)=>`<button class="abtn" id="oqo-${i}" onclick="oqAns(${i})">${x}</button>`).join('');
+  document.getElementById('oq-score').textContent=`Score: ${oqc} / ${oqa}`;
+}
+function oqAns(i){
+  if(oql) return; oql=true; oqa++;
+  const item=OQ[oqi], ok=(i===item.ans); if(ok) oqc++;
+  document.getElementById('oqo-'+item.ans).classList.add('primary');
+  if(!ok) document.getElementById('oqo-'+i).classList.add('danger');
+  document.getElementById('oq-score').textContent=`Score: ${oqc} / ${oqa}`;
+  document.getElementById('oq-status').innerHTML=(ok?'✅ <b>Correct!</b> ':'❌ <b>Not quite!</b> ')+item.why;
+}
+function oqNext(){ oqi=(oqi+1)%OQ.length; oqRender(); }
+function oqReset(){ oqi=0; oqc=0; oqa=0; oqRender(); }
+oqRender();
+</script><script src="auth-sync.js"></script>
+</body></html>

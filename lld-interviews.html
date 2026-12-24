@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLD Interview Questions — 20 Real Questions with Full Answers</title>
+<style>
+:root{
+  --bg:#0b1020;--card:#151d3b;--card2:#1b2450;--ink:#e8ecff;--muted:#9aa6d6;--line:#26305c;
+  --acc:#6ee7ff;--acc2:#a78bfa;--good:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1b2450 0%,transparent 60%),var(--bg);
+  color:var(--ink);font:16px/1.75 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+a{color:var(--acc)}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:28px;max-width:1400px;margin:0 auto;padding:24px}
+aside{position:sticky;top:24px;align-self:start;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;max-height:calc(100vh - 48px);overflow:auto}
+main{min-width:0}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none}}
+
+header.hero{border:1px solid var(--line);border-radius:24px;padding:34px;margin-bottom:26px;
+  background:linear-gradient(135deg,#16204a,#0e1430);position:relative;overflow:hidden}
+header.hero:before{content:"";position:absolute;inset:-40%;
+  background:conic-gradient(from 0deg,transparent,#6ee7ff33,transparent 40%);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+header.hero>*{position:relative}
+h1{margin:0 0 8px;font-size:34px;letter-spacing:-.5px}
+.sub{color:var(--muted);margin:0}
+
+.bar{height:12px;background:#0c1330;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));
+  transition:width .8s cubic-bezier(.2,.9,.2,1);box-shadow:0 0 18px #6ee7ff88}
+.pct{font-weight:700;color:var(--acc)}
+aside h3{margin:0 0 10px;font-size:12px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.navitem{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;color:var(--ink);
+  text-decoration:none;font-size:14px;transition:.2s}
+.navitem:hover{background:var(--card2);transform:translateX(3px)}
+.dot{width:9px;height:9px;border-radius:99px;background:var(--line);margin-top:8px;flex:none;transition:.3s}
+.navitem.done .dot{background:var(--good);box-shadow:0 0 10px var(--good)}
+.navsub{margin-left:19px;font-size:13px;padding:6px 10px}
+.reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;
+  cursor:pointer;font-size:12px;margin-top:12px;width:100%}
+.reset:hover{color:var(--ink);border-color:var(--acc)}
+
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:22px;opacity:1}
+h2{margin:0 0 4px;font-size:27px}
+h3.t{margin:26px 0 8px;font-size:19px;color:var(--acc)}
+h4{margin:18px 0 6px;font-size:16px;color:var(--acc2)}
+.tag{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);padding:3px 9px;border-radius:99px;margin-bottom:12px}
+p{margin:10px 0}
+ul,ol{margin:8px 0;padding-left:20px}
+li{margin:6px 0}
+code{background:#0c1330;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:13px;color:var(--acc)}
+
+.why{border-left:3px solid var(--acc2);background:#1a1f47;padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.why b{color:var(--acc2)}
+.warnbox{border-left:3px solid var(--warn);background:#2a2312;padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.key{border-left:3px solid var(--good);background:#12291f;padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0}
+.story{background:#0c1330;border:1px dashed var(--acc2);border-radius:12px;padding:14px 18px;margin:14px 0}
+.story b{color:var(--acc2)}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+@media(max-width:760px){.pc{grid-template-columns:1fr}}
+.pc>div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pc h5{margin:0 0 8px;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.pros h5{color:var(--good)}.cons h5{color:var(--bad)}
+.pc li{margin:11px 0}
+.pc li b{display:block;color:var(--ink)}
+.pc li span{color:var(--muted);font-size:14px}
+.pros li::marker{color:var(--good)}.cons li::marker{color:var(--bad)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--card2);color:var(--acc)}
+
+.stage{background:#0c1330;border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.node{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:center;
+  font-size:13px;min-width:96px;transition:.3s}
+.node small{display:block;color:var(--muted);font-size:11px}
+.node.hot{border-color:var(--bad);box-shadow:0 0 20px #fb718566;animation:pulse 1.4s infinite}
+.node.ok{border-color:var(--good);box-shadow:0 0 16px #34d39955}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.arrow{width:44px;height:2px;background:linear-gradient(90deg,var(--acc),transparent);position:relative}
+.arrow:after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:99px;background:var(--acc);
+  box-shadow:0 0 10px var(--acc);animation:travel 1.6s linear infinite}
+@keyframes travel{from{left:0;opacity:1}to{left:44px;opacity:0}}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:10px}
+.bars i{flex:1;background:linear-gradient(180deg,var(--acc),var(--acc2));border-radius:6px 6px 0 0;
+  animation:grow 2.4s ease-in-out infinite alternate}
+@keyframes grow{from{height:18%}to{height:100%}}
+.vh{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.vh{grid-template-columns:1fr}}
+.box{background:#0c1330;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.server{width:56px;background:linear-gradient(180deg,var(--acc2),#4c1d95);border-radius:8px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.vert .server{animation:tall 3s ease-in-out infinite alternate}
+@keyframes tall{from{height:44px}to{height:140px}}
+.horiz{display:flex;gap:8px;justify-content:center;align-items:flex-end;height:150px}
+.horiz .server{height:56px;animation:pop .6s ease-out}
+.horiz .server:nth-child(2){animation-delay:.6s}
+.horiz .server:nth-child(3){animation-delay:1.2s}
+.horiz .server:nth-child(4){animation-delay:1.8s}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.7)}to{opacity:1;transform:none}}
+
+.qa{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden;background:var(--card2)}
+.qa summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:before{content:"Q";flex:none;width:24px;height:24px;border-radius:8px;background:var(--acc2);color:#0b1020;
+  display:grid;place-items:center;font-size:12px;font-weight:800}
+.qa[open] summary{background:#1f2a5e}
+.qa .ans{padding:0 16px 16px 50px;color:#d6dcff}
+
+.done-row{display:flex;align-items:center;gap:12px;margin:22px 0;padding:14px;border:1px dashed var(--line);border-radius:12px}
+.done-row input{width:20px;height:20px;accent-color:var(--good)}
+.done-row label{cursor:pointer;font-weight:600}
+
+.part{margin:34px 0 6px;padding:16px 20px;border-radius:14px;position:relative;overflow:hidden;
+  background:linear-gradient(100deg,#1d2657,#141c3e);border:1px solid var(--line)}
+.part:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.part .pn{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc)}
+.part h3{margin:4px 0 2px;font-size:23px}
+.part p{margin:0;color:var(--muted);font-size:14px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.parts a{font-size:12.5px;text-decoration:none;background:#0c1330;border:1px solid var(--line);
+  color:var(--muted);padding:5px 11px;border-radius:99px;transition:.2s}
+.parts a:hover{color:var(--acc);border-color:var(--acc);transform:translateY(-2px)}
+.parts a.done{color:var(--good);border-color:var(--good)}
+
+.layers{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.layer{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);
+  border-radius:10px;padding:10px 14px;transition:.25s}
+.layer:hover{transform:translateX(6px);border-color:var(--acc)}
+.layer .num{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;font-weight:800;
+  background:linear-gradient(140deg,var(--acc),var(--acc2));color:#0b1020}
+.layer .nm{font-weight:700;min-width:120px}
+.layer .ds{color:var(--muted);font-size:14px}
+.ring{width:180px;height:180px;border:2px dashed var(--line);border-radius:50%;position:relative;margin:18px auto}
+.ring b{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--acc2);
+  box-shadow:0 0 12px var(--acc2);transform:translate(-50%,-50%);font-size:0}
+.ring i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--acc);
+  transform:translate(-50%,-50%);animation:blink 2.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px}
+.rm{border-left:2px solid var(--line);margin:18px 0 18px 10px;padding-left:22px}
+.rmi{position:relative;margin:0 0 18px;background:var(--card2);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;transition:.3s}
+.rmi:hover{border-color:var(--acc);transform:translateX(4px)}
+.rmi:before{content:"";position:absolute;left:-30px;top:20px;width:14px;height:14px;border-radius:99px;
+  background:var(--bg);border:2px solid var(--acc2);box-shadow:0 0 12px var(--acc2)}
+.rmi h5{margin:0 0 2px;font-size:16px;color:var(--ink)}
+.rmi .n{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:11.5px;background:#0c1330;border:1px solid var(--line);color:var(--muted);
+  padding:3px 9px;border-radius:99px}
+.lane{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+@media(max-width:860px){.lane{grid-template-columns:1fr 1fr}}
+.lane>div{background:#0c1330;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}
+.lane b{display:block;margin-bottom:6px}
+.langbar{display:flex;gap:10px;justify-content:center;margin:0 0 20px;flex-wrap:wrap}
+.langbar a{text-decoration:none;padding:11px 26px;border-radius:99px;font-weight:700;font-size:14.5px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);transition:.25s}
+.langbar a:hover{transform:translateY(-2px);border-color:var(--acc);color:var(--ink)}
+.langbar a.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0b1020;border-color:transparent;
+  box-shadow:0 4px 18px #6ee7ff44}
+.ascii{background:#080d22;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;
+  padding:16px 18px;margin:14px 0;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:#cfe3ff;white-space:pre}
+.ascii .hit{color:var(--good);font-weight:700}
+.ascii .miss{color:var(--bad);font-weight:700}
+.ascii .lbl{color:var(--muted)}
+.ascii b{color:var(--acc2)}
+.stepnum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;flex:none;
+  background:linear-gradient(140deg,var(--acc),var(--acc2));color:#0b1020;font-weight:800;font-size:13px;margin-right:9px}
+h4.step{display:flex;align-items:center;margin:24px 0 8px}
+.eq{text-align:center;background:#0c1330;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:17px;margin:14px 0}
+
+/* course switcher */
+.courses{margin:0 0 18px}
+.courses h3{margin:0 0 8px}
+.courses a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--muted);
+  font-size:13.5px;font-weight:600;padding:8px 10px;border-radius:10px;border:1px solid transparent;
+  transition:.15s;line-height:1.3}
+.courses a:hover{background:var(--card2);color:var(--ink)}
+.courses a.on{background:linear-gradient(135deg,#6ee7ff22,#a78bfa22);border-color:var(--acc);color:var(--ink)}
+.courses a .ic{font-size:16px;width:20px;text-align:center;flex:0 0 20px}
+.courses a .meta{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.2px}
+.courses a.soon{opacity:.45;cursor:not-allowed}
+.courses a.soon:hover{background:none;color:var(--muted)}
+.courses .hr{height:1px;background:var(--line);margin:12px 0}
+
+/* ===== compare + animation widgets ===== */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:820px){.vs{grid-template-columns:1fr}}
+.vs>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#0d1430}
+.vs .hd{font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;margin:0 0 10px;
+  display:flex;align-items:center;gap:7px}
+.vs .bad{border-color:#5c2230;background:linear-gradient(180deg,#2a1420,#0d1430 60%)}
+.vs .bad .hd{color:var(--bad)}
+.vs .good{border-color:#1f5340;background:linear-gradient(180deg,#0f2a20,#0d1430 60%)}
+.vs .good .hd{color:var(--good)}
+.vs .ascii{margin:0 0 8px;background:#060b1c}
+.vs p{margin:8px 0 0;font-size:14.5px;color:var(--muted)}
+.vs p b{color:var(--ink)}
+
+/* animated ripple: how far one change spreads */
+.seq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0;
+  padding:16px;border:1px solid var(--line);border-radius:14px;background:#0d1430}
+.seq .n{padding:8px 14px;border-radius:10px;border:1px solid var(--line);font:600 13.5px/1.3 ui-monospace,monospace;
+  background:#111a3a;opacity:.35;animation:lightup 4s infinite}
+.seq .n.hit{border-color:#5c2230}
+.seq .n:nth-child(1){animation-delay:0s}
+.seq .n:nth-child(2){animation-delay:.5s}
+.seq .n:nth-child(3){animation-delay:1s}
+.seq .n:nth-child(4){animation-delay:1.5s}
+.seq .n:nth-child(5){animation-delay:2s}
+.seq .n:nth-child(6){animation-delay:2.5s}
+.seq .n:nth-child(7){animation-delay:3s}
+@keyframes lightup{
+  0%,8%   {opacity:.3;  transform:translateY(0);   box-shadow:none}
+  14%,26% {opacity:1;   transform:translateY(-3px);box-shadow:0 6px 18px #fb718544}
+  40%,100%{opacity:.3;  transform:translateY(0);   box-shadow:none}
+}
+.seq .n.hit{color:var(--bad)}
+.seq .n.ok{color:var(--good);border-color:#1f5340}
+.seq .n.ok{animation:lightupok 4s infinite}
+@keyframes lightupok{
+  0%,8%   {opacity:.3;  transform:translateY(0);   box-shadow:none}
+  14%,26% {opacity:1;   transform:translateY(-3px);box-shadow:0 6px 18px #34d39944}
+  40%,100%{opacity:.3;  transform:translateY(0);   box-shadow:none}
+}
+.seq .ar{color:var(--muted);font-size:17px}
+.seq .cap{flex-basis:100%;font-size:12.5px;color:var(--muted);letter-spacing:.3px;margin-top:4px}
+
+/* animated flow: a request travelling along a chain */
+.pipe{position:relative;margin:16px 0;padding:18px 16px;border:1px solid var(--line);
+  border-radius:14px;background:#0d1430;overflow:hidden}
+.pipe .track{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.pipe .box{padding:9px 14px;border:1px solid var(--acc);border-radius:10px;
+  font:600 13px/1.3 ui-monospace,monospace;background:#111a3a;color:var(--ink)}
+.pipe .ln{flex:1;min-width:26px;height:2px;background:repeating-linear-gradient(90deg,
+  var(--line) 0 6px,transparent 6px 12px);position:relative}
+.pipe .ln:after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 10px var(--acc);animation:travel 2.6s linear infinite}
+.pipe .ln:nth-of-type(2):after{animation-delay:.2s}
+.pipe .ln:nth-of-type(3):after{animation-delay:.4s}
+@keyframes travel{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+.pipe .cap{font-size:12.5px;color:var(--muted);margin-top:10px}
+@media(prefers-reduced-motion:reduce){
+  .seq .n,.pipe .ln:after{animation:none;opacity:1}
+}
+
+/* ===== definition card ===== */
+.def{border:1px solid var(--acc);border-radius:18px;padding:22px 24px;margin:20px 0 26px;
+  background:linear-gradient(160deg,#14214e,#0d1430 70%);box-shadow:0 10px 30px #0004}
+.def .lbl{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--acc);
+  font-weight:800;margin:0 0 10px}
+.def .big{font-size:19px;line-height:1.7;margin:0;color:var(--ink);font-weight:500}
+.def .big b{color:var(--acc)}
+.def .row{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.def .k{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--acc2);
+  font-weight:800;margin-bottom:5px}
+.def .v{color:var(--ink);font-size:15.5px;line-height:1.75;opacity:.93}
+.def .v b{color:var(--ink);opacity:1}
+@media(max-width:700px){.def{padding:18px}.def .big{font-size:17px}}
+</style>
+</head><body>
+<div class="wrap">
+
+<aside>
+<div class="courses">
+  <h3>Courses</h3>
+  <a class="courses-link" href="english.html"><span class="ic">🧠</span><span>System Design — HLD<span class="meta">15 chapters · English</span></span></a>
+  <a class="courses-link" href="hinglish.html"><span class="ic">🇮🇳</span><span>System Design — Hinglish<span class="meta">The same course, in Hinglish</span></span></a>
+  <a class="courses-link" href="java-oops.html"><span class="ic">☕</span><span>Java OOP<span class="meta">Poora course · 13 topics</span></span></a>
+  <a class="courses-link" href="lld.html"><span class="ic">📐</span><span>LLD &amp; Design Patterns<span class="meta">SOLID, patterns, case studies</span></span></a>
+  <a class="courses-link" href="java-interview.html"><span class="ic">⚡</span><span>Java + Spring Interview<span class="meta">Core, concurrency, Spring Boot</span></span></a>
+  <a class="courses-link" href="hld-interviews.html"><span class="ic">🎯</span><span>HLD Interview Questions<span class="meta">24 questions · full designs</span></span></a>
+  <a class="courses-link on" href="lld-interviews.html"><span class="ic">🧩</span><span>LLD Interview Questions<span class="meta">20 real questions · full answers</span></span></a>
+  <a class="soon"><span class="ic">🤖</span><span>AI &amp; ML Systems<span class="meta">Coming soon</span></span></a>
+  <div class="hr"></div>
+</div>
+  <h3>Progress</h3>
+  <div class="bar"><i id="pbar"></i></div>
+  <div><span class="pct" id="ppct">0%</span> <span style="color:var(--muted)">· <span id="pcount">0 / 0</span></span></div>
+  <h3 style="margin-top:20px">Sections</h3>
+  <nav id="nav">
+    <a href="#r1" class="navitem" id="nav-r1"><span class="dot"></span><span>Round 1 · Object Design Classics</span></a>
+    <a href="#lq1" class="navitem navsub" id="nav-lq1"><span class="dot"></span><span>Q1 · Parking lot</span></a>
+    <a href="#lq2" class="navitem navsub" id="nav-lq2"><span class="dot"></span><span>Q2 · Elevator system</span></a>
+    <a href="#lq3" class="navitem navsub" id="nav-lq3"><span class="dot"></span><span>Q3 · Vending machine</span></a>
+    <a href="#lq4" class="navitem navsub" id="nav-lq4"><span class="dot"></span><span>Q4 · Splitwise</span></a>
+    <a href="#lq5" class="navitem navsub" id="nav-lq5"><span class="dot"></span><span>Q5 · Seat booking</span></a>
+    <a href="#r2" class="navitem" id="nav-r2"><span class="dot"></span><span>Round 2 · Real Product Design</span></a>
+    <a href="#lq6" class="navitem navsub" id="nav-lq6"><span class="dot"></span><span>Q6 · ATM</span></a>
+    <a href="#lq7" class="navitem navsub" id="nav-lq7"><span class="dot"></span><span>Q7 · Food delivery</span></a>
+    <a href="#lq8" class="navitem navsub" id="nav-lq8"><span class="dot"></span><span>Q8 · Board game</span></a>
+    <a href="#lq9" class="navitem navsub" id="nav-lq9"><span class="dot"></span><span>Q9 · Logging library</span></a>
+    <a href="#lq10" class="navitem navsub" id="nav-lq10"><span class="dot"></span><span>Q10 · Notification service</span></a>
+    <a href="#r3" class="navitem" id="nav-r3"><span class="dot"></span><span>Round 3 · Principles & Judgement</span></a>
+    <a href="#lq11" class="navitem navsub" id="nav-lq11"><span class="dot"></span><span>Q11 · Refactoring conditionals</span></a>
+    <a href="#lq12" class="navitem navsub" id="nav-lq12"><span class="dot"></span><span>Q12 · Making code testable</span></a>
+    <a href="#lq13" class="navitem navsub" id="nav-lq13"><span class="dot"></span><span>Q13 · Composition vs inheritance</span></a>
+    <a href="#lq14" class="navitem navsub" id="nav-lq14"><span class="dot"></span><span>Q14 · LRU cache</span></a>
+    <a href="#lq15" class="navitem navsub" id="nav-lq15"><span class="dot"></span><span>Q15 · Errors & validation</span></a>
+    <a href="#r4" class="navitem" id="nav-r4"><span class="dot"></span><span>Round 4 · Code Quality & the Round</span></a>
+    <a href="#lq16" class="navitem navsub" id="nav-lq16"><span class="dot"></span><span>Q16 · Patterns rapid-fire</span></a>
+    <a href="#lq17" class="navitem navsub" id="nav-lq17"><span class="dot"></span><span>Q17 · Thread-safe counter</span></a>
+    <a href="#lq18" class="navitem navsub" id="nav-lq18"><span class="dot"></span><span>Q18 · God class / SRP</span></a>
+    <a href="#lq19" class="navitem navsub" id="nav-lq19"><span class="dot"></span><span>Q19 · API design</span></a>
+    <a href="#lq20" class="navitem navsub" id="nav-lq20"><span class="dot"></span><span>Q20 · Running the round</span></a>
+  </nav>
+  <button class="reset" onclick="syncProgress()">Sync code</button>
+  <button class="reset" onclick="resetAll()">Reset progress</button>
+</aside>
+<main>
+<header class="hero">
+  <h1>LLD Interview Questions</h1>
+  <p class="sub">20 real low-level design questions, each with the full answer, the cross-questions the interviewer will ask next, and what loses marks.</p>
+</header>
+
+<section id="r1">
+  <span class="tag">Round 1</span>
+  <h2>Object Design Classics</h2>
+  <p>The five questions almost every LLD round starts from. They look simple; the marks are in the responsibilities, not the diagram.</p>
+
+  <div class="part" id="lq1"><span class="pn">Q1</span><h3>Design a parking lot</h3><p>The most asked LLD question. Easy to start, easy to over-engineer.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you find the <b>right objects and the right responsibilities</b> — and whether adding a new vehicle type or a new pricing rule means <b>adding a class or editing a switch statement</b>.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"Multiple floors?" "Vehicle types and do they map to spot sizes?" "How is pricing calculated — hourly, slab, flat?" "Is there a display board?" "Multiple entry and exit gates?" Each answer adds or removes a class.</div></div>
+    <div class="row"><div class="k">The core objects</div><div class="v"><code>ParkingLot</code>, <code>Floor</code>, <code>ParkingSpot</code> (with a size), <code>Vehicle</code> (with a type), <code>Ticket</code>, <code>SpotAssignmentStrategy</code>, <code>PricingStrategy</code>, <code>Gate</code>. Notice that two of those are <b>strategies</b>, not data.</div></div>
+    <div class="row"><div class="k">The one design decision</div><div class="v"><b>Spot assignment and pricing must be pluggable.</b> They are the two things that change — nearest-to-entrance vs nearest-to-lift, hourly vs slab vs weekend rate. Hard-coding either into <code>ParkingLot</code> is the mistake they're looking for.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">A giant <code>ParkingLot</code> class doing everything. <code>if (type == CAR) ... else if (type == BIKE)</code> in three places. Inheritance for vehicle types that differ only by a field. Forgetting concurrency — two cars, one spot.</div></div>
+  </div>
+
+  <h4>1. The class structure</h4>
+  <div class="ascii">ParkingLot
+  ├── List&lt;Floor&gt;
+  │      └── List&lt;ParkingSpot&gt;   (id, size, isFree, vehicle)
+  ├── SpotAssignmentStrategy     ← interface
+  ├── PricingStrategy            ← interface
+  └── TicketRepository
+
+Vehicle   (number, VehicleType)
+Ticket    (id, spot, vehicle, entryTime, exitTime)
+
+enum VehicleType  { BIKE, CAR, TRUCK }
+enum SpotSize     { SMALL, MEDIUM, LARGE }</div>
+  <div class="key"><b>Why <code>Vehicle</code> is not an inheritance hierarchy:</b> a <code>Car</code> and a <code>Bike</code> have no different <i>behaviour</i> — only a different size requirement. A <code>VehicleType</code> enum with a size mapping is simpler and doesn't force a new class for every new vehicle. Say this out loud; interviewers often expect <code>Car extends Vehicle</code> and are testing whether you justify it.</div>
+
+  <h4>2. The two strategies</h4>
+  <div class="ascii">interface SpotAssignmentStrategy {
+    Optional&lt;ParkingSpot&gt; findSpot(List&lt;Floor&gt; floors,
+                                   VehicleType type);
+}
+
+  NearestToEntranceStrategy
+  NearestToLiftStrategy
+  FirstAvailableStrategy
+
+interface PricingStrategy {
+    Money calculate(Ticket ticket);
+}
+
+  HourlyPricing
+  SlabPricing          (first 2h free, then ...)
+  WeekendPricing       (decorates another strategy)</div>
+  <p>A new pricing rule is now a <b>new class</b>, not an edit to an existing one — that's the Open/Closed Principle demonstrated with a concrete example rather than quoted.</p>
+
+  <h4>3. The concurrency question they will ask</h4>
+  <div class="ascii">two cars arrive at two gates, one spot left
+
+  gate A: findSpot() → spot 42
+  gate B: findSpot() → spot 42      <span class="miss">both get it</span>
+
+FIX: claiming a spot must be ATOMIC
+
+  synchronized on the spot, or
+  compareAndSet(isFree, true → false)
+
+  success → issue ticket
+  failure → find another spot</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"Why not Car extends Vehicle, Bike extends Vehicle?"</summary><div class="ans">Because inheritance should express different behaviour, and here there isn't any — a car and a bike are parked, charged and ticketed by exactly the same code, they just need a different spot size. Making them subclasses means a new class for every vehicle type the business invents, and almost always a switch on the concrete type somewhere, which is the thing inheritance was supposed to remove. An enum with an associated size keeps it to one line of change for a new type. I'd revisit that decision the moment a vehicle type genuinely behaves differently — an electric vehicle needing a charging spot and billing for electricity is a real example — and at that point a subclass or a capability interface earns its place.</div></details>
+  <details class="qa"><summary>"How does pricing handle a free first hour and a different weekend rate?"</summary><div class="ans">By composing strategies rather than adding conditions. The slab logic lives in a pricing strategy that knows about free periods and rate bands, and the weekend variation wraps it as a decorator that adjusts the result or swaps the rate table based on the entry time. That way the weekend rule doesn't need to know how slabs work, and the slab rule doesn't need to know what day it is. The alternative — one calculate method with nested conditionals for day, duration and vehicle type — is where these classes go to die, because every new promotion adds a branch and the existing branches become untestable in isolation.</div></details>
+  <details class="qa"><summary>"Where does the ticket live, and what happens if the system restarts?"</summary><div class="ans">Behind a repository interface, so the in-memory implementation used in an interview can be swapped for a database without touching the domain classes — and that separation is worth stating because it's what makes the design testable. On restart, the authoritative state has to be recoverable: active tickets tell you which spots are occupied, so spot state is derived from tickets rather than being a separate source of truth that can drift. If both are stored independently they will eventually disagree, and then you have cars parked in spots the system believes are free. I'd also make spot release idempotent, since an exit event can arrive twice.</div></details>
+  <details class="qa"><summary>"Add electric vehicle charging. What changes?"</summary><div class="ans">This is the question that tests whether the design was actually open for extension. A charging spot is a spot with an extra capability, so I'd model it as a property of the spot rather than a subclass of it, and add a strategy that prefers charging spots for vehicles that want them. Pricing gains a component for energy consumed, which composes with the existing time-based strategy rather than replacing it. What should not change is ParkingLot, Ticket or the gate flow. If I find myself editing those, the extension points were in the wrong place, and I'd say so rather than pretending the change was clean.</div></details>
+  <details class="qa"><summary>"How would you test this?"</summary><div class="ans">By testing the strategies in isolation, which is the main practical payoff of pulling them out. Pricing is a pure function from a ticket to an amount, so slab boundaries, exactly-one-hour, overnight and weekend cases are all simple unit tests with no parking lot involved. Assignment is a pure function from floor state to an optional spot, so full lots, partially full lots and size mismatches are equally easy. The lot itself then needs only a handful of integration-level tests for the park-and-exit flow, plus a concurrency test that two threads racing for the last spot produce exactly one ticket. If any of those required constructing the whole system, I'd treat that as a design smell rather than a testing problem.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq1"><label for="c-lq1">Q1 · Parking lot done</label></div>
+
+  <div class="part" id="lq2"><span class="pn">Q2</span><h3>Design an elevator system</h3><p>The question where the <b>state machine</b> is the answer and most people draw classes instead.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you separate <b>what an elevator does</b> (state and motion) from <b>who decides which elevator goes</b> (scheduling) — and whether you model the states explicitly instead of with booleans.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"How many elevators and how many floors?" "Are there external buttons per floor with direction, or just call?" "Any special modes — fire, maintenance, VIP?" "Is the goal minimum wait time or minimum travel?"</div></div>
+    <div class="row"><div class="k">The core objects</div><div class="v"><code>ElevatorCar</code> (state, current floor, direction, request set), <code>ElevatorController</code> / <code>Dispatcher</code> (chooses the car), <code>Request</code> (internal or external), <code>SchedulingStrategy</code>, <code>Button</code>/<code>Display</code>.</div></div>
+    <div class="row"><div class="k">The one design decision</div><div class="v"><b>The car doesn't choose itself.</b> A car knows how to move and stop; a dispatcher knows which car should take a request. Merging those is what makes these designs impossible to extend.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">Booleans like <code>isMoving</code>, <code>isDoorOpen</code>, <code>isIdle</code> — which allow impossible combinations. One class doing dispatch and motion. No handling of a request arriving while the car is already moving.</div></div>
+  </div>
+
+  <h4>1. The state machine — do this first</h4>
+  <div class="ascii">    IDLE
+      │ request assigned
+      ▼
+   MOVING_UP ◄──────► MOVING_DOWN
+      │                   │
+      │ reached a target  │
+      ▼                   ▼
+   DOORS_OPENING → DOORS_OPEN → DOORS_CLOSING
+                                     │
+                     more requests?  │
+                     yes → MOVING_*  │
+                     no  → IDLE ◄────┘
+
+   MAINTENANCE   (from any state, manual)
+   EMERGENCY     (from any state, overrides all)</div>
+  <div class="key"><b>Why an enum beats booleans:</b> three booleans give eight combinations, and at least five of them are nonsense — moving with the doors open, for example. One <code>ElevatorState</code> enum makes illegal states <b>unrepresentable</b>, and the transitions become a table you can test.</div>
+
+  <h4>2. The split that matters</h4>
+  <div class="ascii">ElevatorCar                 ElevatorController
+  state, floor, direction     List&lt;ElevatorCar&gt;
+  TreeSet&lt;Integer&gt; stops      SchedulingStrategy
+  step()                      requestFrom(floor, dir)
+  addStop(floor)              → picks a car
+  openDoors()                 → car.addStop(floor)
+
+  "HOW to move"               "WHICH car moves"</div>
+
+  <h4>3. The scheduling strategy</h4>
+  <div class="ascii">interface SchedulingStrategy {
+    Optional&lt;ElevatorCar&gt; select(List&lt;ElevatorCar&gt; cars,
+                                 Request request);
+}
+
+  NearestCarStrategy        simple, can be unfair
+  SameDirectionStrategy     prefer a car already going
+                            that way and passing this floor
+  LookStrategy (SCAN)       keep going until no more
+                            requests in that direction
+  LeastLoadStrategy</div>
+  <p>Say the real-world one out loud: elevators use a <b>LOOK/SCAN</b> approach — continue in the current direction serving every stop on the way, then reverse. It's the same family of algorithm as a disk scheduler, and naming that connection lands well.</p>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"A request comes in while the car is moving. What happens?"</summary><div class="ans">It's added to the car's stop set rather than queued separately, and whether it gets served on this pass depends on direction. If the car is going up and the new stop is above the current floor, it's inserted into the ordered set and served on the way — that's the whole point of keeping stops in a sorted structure rather than a FIFO queue. If it's behind the car or in the opposite direction, it waits for the reverse pass. A plain queue is the common wrong answer because it serves requests in arrival order, which makes the elevator pass a floor it's about to stop at and then come back for it.</div></details>
+  <details class="qa"><summary>"Why not just send the nearest car?"</summary><div class="ans">Because distance alone ignores direction and load, and that produces behaviour users experience as broken. A car one floor below you but travelling downwards with four stops queued will take far longer than a car three floors away moving up towards you. It also causes starvation: in a tall building, a request from a middle floor can keep losing to closer cars while the person waits several minutes. So a reasonable strategy scores candidates on estimated time to arrive rather than raw distance — direction, current stop list and door delays included — and I'd add an ageing factor so a long-waiting request eventually wins regardless.</div></details>
+  <details class="qa"><summary>"How do you handle the emergency or fire mode?"</summary><div class="ans">As a state transition available from any state, with priority over everything else — which is exactly why an explicit state machine is worth the effort, because the alternative is checking a boolean flag in every method and eventually missing one. In fire mode the car clears its stop list, travels to the designated floor, opens the doors and refuses new requests until reset. The important design property is that the dispatcher must immediately stop considering that car as a candidate, which falls out naturally if the dispatcher filters on state rather than tracking availability separately. Maintenance mode is the same shape with a different destination and a manual reset.</div></details>
+  <details class="qa"><summary>"Where does concurrency come in?"</summary><div class="ans">In two places. Requests arrive from many floors simultaneously while the controller is reading car state to make a decision, so the assignment of a request to a car has to be atomic — otherwise two requests can be dispatched based on the same stale view. And each car's stop set is mutated by both the request thread and the motion loop, so it needs to be thread-safe or confined to a single owner. The cleanest model is to give each car its own single-threaded loop and have the controller hand it messages, so the car's internal state is never touched by two threads — the actor approach, which removes most of the locking rather than managing it.</div></details>
+  <details class="qa"><summary>"How would you simulate and test this without real hardware?"</summary><div class="ans">By making time injectable rather than reading the clock inside the logic — a step method driven by a simulated clock lets you advance time deterministically and assert the car's position and state at each tick. That turns scenarios like "two requests from opposite directions while the car is mid-travel" into reproducible unit tests instead of timing-dependent ones. The scheduling strategies are the easiest part, since each is a pure function from car states and a request to a chosen car. I'd also write a small simulation that generates random request patterns and measures average wait time, which is how you'd actually compare two strategies rather than arguing about them.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq2"><label for="c-lq2">Q2 · Elevator system done</label></div>
+
+  <div class="part" id="lq3"><span class="pn">Q3</span><h3>Design a vending machine</h3><p>The classic State pattern question — and the one place State genuinely earns its place.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you model behaviour that <b>changes with state</b> using the State pattern instead of a growing <code>if</code> ladder in every method.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"Does it give change, and can it run out of change?" "Card payments or coins only?" "What happens on a failed dispense?" "Can a selection be cancelled mid-transaction?" The refund and change questions are where the real complexity is.</div></div>
+    <div class="row"><div class="k">The core objects</div><div class="v"><code>VendingMachine</code> (holds current state), <code>VendingMachineState</code> (interface), the concrete states, <code>Inventory</code>, <code>CoinBox</code> / <code>PaymentProcessor</code>, <code>Product</code>, <code>Slot</code>.</div></div>
+    <div class="row"><div class="k">The one design decision</div><div class="v">Every operation — insert coin, select, dispense, cancel — behaves differently depending on the state. That's the textbook trigger for <b>State</b>: each state is a class, and the machine delegates to it.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">A <code>switch (currentState)</code> inside every method. Forgetting the "sold out", "insufficient change" and "cancel mid-transaction" paths. Not handling a dispense failure after the money was taken — which is the same unknown-state problem as a payment timeout.</div></div>
+  </div>
+
+  <h4>1. The states, and why a switch fails</h4>
+  <div class="ascii">IDLE  →  HAS_MONEY  →  DISPENSING  →  IDLE
+  ▲          │                           ▲
+  │          └─ cancel → refund ─────────┘
+  │
+  └─ SOLD_OUT / OUT_OF_SERVICE
+
+WITHOUT State pattern:
+
+  insertCoin()  { if(IDLE){...} else if(HAS_MONEY){...}
+                  else if(DISPENSING){...} ... }
+  selectItem()  { if(IDLE){...} else if(HAS_MONEY){...} ... }
+  dispense()    { if(IDLE){...} ... }
+  cancel()      { if(IDLE){...} ... }
+         ↑
+  4 methods × 5 states = <span class="miss">20 branches, and a new state edits all 4</span></div>
+
+  <h4>2. With the State pattern</h4>
+  <div class="ascii">interface VendingMachineState {
+    void insertCoin(VendingMachine m, Coin c);
+    void selectItem(VendingMachine m, String code);
+    void dispense(VendingMachine m);
+    void cancel(VendingMachine m);
+}
+
+class IdleState implements VendingMachineState {
+    public void insertCoin(VendingMachine m, Coin c) {
+        m.addToBalance(c);
+        m.setState(new HasMoneyState());
+    }
+    public void selectItem(VendingMachine m, String code) {
+        throw new IllegalStateException("Insert money first");
+    }
+    ...
+}</div>
+  <div class="key"><b>The win:</b> a new state is a <b>new class</b>, and the existing states don't change. Each state's rules sit together instead of being scattered across four methods — which also means each state is independently testable.</div>
+
+  <h4>3. The failure path they will ask about</h4>
+  <div class="warnbox"><b>Money taken, item jammed.</b> This is the vending-machine version of a payment timeout, and it's where good answers separate themselves.
+  <br><br>The transaction must not be considered complete until the dispense is <b>confirmed</b>. On failure: refund automatically, mark the slot as faulty so the next customer isn't offered it, and log it. The money and the item are two steps that can't be made atomic — so the design has to choose which way to fail, and <b>failing in the customer's favour</b> is the correct business answer.</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"Isn't the State pattern overkill here?"</summary><div class="ans">It would be if the behaviour were the same across states, but here every operation genuinely means something different depending on where you are — inserting a coin while dispensing isn't the same as inserting one while idle. The test I'd apply is whether the conditional appears in more than one method: a single switch in one place is fine, four parallel switches that must be kept in agreement is the smell. The cost is a handful of small classes, which is real but bounded, and the payoff is that a new state like card-payment-pending doesn't require revisiting every method and hoping you found them all.</div></details>
+  <details class="qa"><summary>"The machine can't make change. What should happen?"</summary><div class="ans">It should refuse the selection before taking the money rather than discovering the problem afterwards, so the check belongs in the selection step and depends on the coin box contents, not just the price. That means the coin box needs to answer "can I make this amount from what I hold" using the denominations available, which is a small greedy algorithm and is worth implementing rather than waving at — it's also where interviewers like to push, because greedy fails for some denomination sets. If change genuinely can't be made after money is taken, the honest options are to refund fully or to offer the item with credit, and that's a business decision I'd ask about rather than invent.</div></details>
+  <details class="qa"><summary>"Two people interact with it at once — is that a concern?"</summary><div class="ans">A physical machine has one customer at a time, so the simple answer is that the state machine is single-threaded by nature. But the moment there's a card reader, a remote inventory sync or a telemetry upload, there are concurrent operations touching the same inventory and state. The safe model is to keep the transaction state owned by one thread and treat everything else as messages into it, rather than scattering locks. If the design later serves multiple slots or multiple machines from one service, then the inventory decrement must be atomic for the same reason as a flash sale — read-then-write will oversell.</div></details>
+  <details class="qa"><summary>"How do you add card payments?"</summary><div class="ans">By separating payment from the state machine, so the machine deals in "payment authorised" rather than in coins. A payment processor interface with coin and card implementations keeps the states unchanged, and card adds one new state — authorised-but-not-captured — because card payments have a two-step authorise and capture flow where cash does not. That's the honest extension: not free, but contained. It also makes the failure path more important rather than less, since a card can be charged and the dispense still fail, so the capture should happen after a successful dispense wherever the provider allows it.</div></details>
+  <details class="qa"><summary>"How would you test the state transitions?"</summary><div class="ans">As a table, because a state machine's correctness is exactly the set of allowed and forbidden transitions. For every state and every operation there's an expected outcome — either a new state and an effect, or a rejection — so the tests enumerate that grid rather than testing a few happy paths. Each state class is instantiable on its own with a mock machine, so no setup sequence is needed to reach a state, which is the main testability win over the switch version. Then a small number of end-to-end tests cover realistic sequences, including the awkward ones: cancel after partial payment, selection when sold out, and dispense failure after payment.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq3"><label for="c-lq3">Q3 · Vending machine done</label></div>
+
+  <div class="part" id="lq4"><span class="pn">Q4</span><h3>Design Splitwise</h3><p>Expense splitting between friends. The LLD question with real algorithmic depth.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you model <b>balances rather than transactions</b>, and whether you can design the split logic so a new split type doesn't touch existing code.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"Which split types — equal, exact, percentage, shares?" "Do we need groups or just pairs?" "Multiple currencies?" "Do we simplify debts, and is that opt-in?" "Can an expense be edited or deleted after the fact?"</div></div>
+    <div class="row"><div class="k">The core objects</div><div class="v"><code>User</code>, <code>Group</code>, <code>Expense</code> (amount, paidBy, splits), <code>Split</code> (user, amount), <code>SplitStrategy</code> (interface), <code>BalanceSheet</code> / <code>ExpenseManager</code>, <code>Settlement</code>.</div></div>
+    <div class="row"><div class="k">The one design decision</div><div class="v">Store a <b>net balance per pair</b>, updated as expenses arrive — not a list of transactions recomputed on every read. The data structure is effectively <code>Map&lt;UserId, Map&lt;UserId, Money&gt;&gt;</code>.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">A single <code>addExpense</code> method with <code>if (type == EQUAL) ... else if (PERCENT)</code>. Using doubles for money. Ignoring the rounding problem when 100 splits three ways. Not asking whether debts should be simplified.</div></div>
+  </div>
+
+  <h4>1. The split strategy</h4>
+  <div class="ascii">interface SplitStrategy {
+    List&lt;Split&gt; split(Money total, List&lt;User&gt; users,
+                      List&lt;Double&gt; values);
+    void validate(Money total, List&lt;Split&gt; splits);
+}
+
+  EqualSplit       total / n, remainder handled
+  ExactSplit       values must sum to total
+  PercentSplit     percentages must sum to 100
+  ShareSplit       2:1:1 → proportional</div>
+  <div class="key"><b>Validation belongs in the strategy</b>, because each type has a different rule: exact splits must sum to the total, percentages to 100, shares to nothing in particular. Putting validation in <code>ExpenseManager</code> forces it to know about every split type — which is the coupling the strategy was meant to remove.</div>
+
+  <h4>2. The balance structure</h4>
+  <div class="ascii">Alice pays 900, split equally among A, B, C
+
+  balances[B][A] += 300
+  balances[C][A] += 300
+
+Bob pays 300, split equally
+
+  balances[A][B] += 100   → A owes B 100
+  but B already owes A 300
+          ↓ net it
+  balances[B][A] = 200
+  balances[A][B] = 0</div>
+  <p>Netting on write keeps reads trivial — "what do I owe Bob" is one lookup, not a scan over every expense ever recorded.</p>
+
+  <h4>3. The rounding problem — mention it unprompted</h4>
+  <div class="ascii">₹100 split 3 ways
+
+  100 / 3 = 33.333...
+  33.33 × 3 = 99.99       <span class="miss">1 paisa missing</span>
+
+FIX: work in paise (integers), distribute the
+     remainder deterministically
+
+  10000 paise / 3 = 3333 each, remainder 1
+  → one person (rotating, or the payer) takes 3334
+  → total is exactly 10000  <span class="hit">✓</span></div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"How does debt simplification work?"</summary><div class="ans">It reduces the number of payments needed without changing anyone's net position. You compute each person's net balance across the group — total owed to them minus total they owe — which gives a set of creditors and debtors, and then you match the largest debtor against the largest creditor repeatedly until everyone is at zero. That's a greedy algorithm and it isn't guaranteed to produce the theoretical minimum number of transactions, which is NP-hard in general, but it's close enough and fast. The important product caveat is that simplification creates debts between people who never transacted directly, which some users find confusing, so it's usually opt-in per group.</div></details>
+  <details class="qa"><summary>"Someone edits an expense from last month. What happens?"</summary><div class="ans">The balances have to be adjusted by the delta rather than recomputed from scratch if the net-balance structure is the only record — which is the main argument for keeping the expense list as the source of truth and treating balances as a derived view. The cleanest model is an append-only ledger of expenses and settlements, with balances rebuildable from it, so an edit is recorded as a correcting entry rather than a mutation. That also gives you history, which users expect, and makes a disputed balance explainable. If balances were the only state and someone edited an old expense, there'd be no way to audit how the current number was reached.</div></details>
+  <details class="qa"><summary>"How do you handle multiple currencies?"</summary><div class="ans">By never storing an amount without its currency and never summing across currencies implicitly. Balances are then per pair per currency, so Alice can owe Bob in rupees and dollars simultaneously, which is the honest model. Conversion, if offered, has to record the rate used at the time of the expense rather than converting at read time, because otherwise everyone's historical balances move whenever the exchange rate does. Settlement is where it gets awkward — paying off a dollar debt in rupees needs an agreed rate — so I'd treat that as an explicit settlement with a recorded rate rather than something the system decides.</div></details>
+  <details class="qa"><summary>"Where could concurrency break this?"</summary><div class="ans">Two expenses added at the same moment that both touch the same pair's balance. A read-modify-write on a balance map is the classic lost update — both read 300, both add their own amount, and one write overwrites the other. The fix is the same as anywhere else: make the update atomic, either with a database-level conditional update or by appending to a ledger and deriving the balance rather than mutating a stored number. Appending is the more robust option here because it's naturally concurrent-safe and gives the audit trail the previous question needed. I'd also make expense creation idempotent on a client-generated id, since a retried request shouldn't double-charge the group.</div></details>
+  <details class="qa"><summary>"What's the actual data model if this were a real database?"</summary><div class="ans">Users, groups and group membership as ordinary tables; an expenses table with the payer, total, currency and split type; and a splits table with one row per participant and their share, which is what makes arbitrary split types work without schema changes. Settlements are their own table rather than negative expenses, because they mean something different to a user. Balances are then either computed from splits and settlements or kept as a materialised table updated transactionally alongside the insert — I'd start with computed and add the materialised view when group sizes make it slow. The index that matters most is on group and user, since almost every read is scoped that way.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq4"><label for="c-lq4">Q4 · Splitwise done</label></div>
+
+  <div class="part" id="lq5"><span class="pn">Q5</span><h3>Design BookMyShow — seat booking</h3><p>Where LLD meets a genuine concurrency problem: two people, one seat.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you design the <b>seat lock with a timeout</b> correctly — and whether you know that "check if free, then book" is a race that will double-book seats.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"How long is a seat held during payment?" "Can a user book multiple seats atomically — all or nothing?" "Are there seat types and dynamic pricing?" "What happens if payment fails halfway?"</div></div>
+    <div class="row"><div class="k">The core objects</div><div class="v"><code>Movie</code>, <code>Theatre</code>, <code>Screen</code>, <code>Show</code>, <code>Seat</code>, <code>ShowSeat</code> (the seat <i>for a show</i>, with status), <code>Booking</code>, <code>SeatLockProvider</code>, <code>PaymentService</code>, <code>PricingStrategy</code>.</div></div>
+    <div class="row"><div class="k">The object people miss</div><div class="v"><b><code>ShowSeat</code>, not <code>Seat</code>.</b> A seat is physical and permanent; its availability belongs to a specific show. Putting a status field on <code>Seat</code> means seat A12 can only be booked for one show ever — and that mistake is very common.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">Status checked then set, without atomicity. Locks with no expiry, so an abandoned checkout holds seats forever. Booking seats one at a time when the user asked for four together. No idempotency on the booking request.</div></div>
+  </div>
+
+  <h4>1. The seat lifecycle</h4>
+  <div class="ascii">AVAILABLE
+   │ user selects, lock acquired (TTL 10 min)
+   ▼
+LOCKED (by user X, expires at T)
+   │                       │
+   │ payment success       │ timeout / cancel
+   ▼                       ▼
+BOOKED                 AVAILABLE</div>
+
+  <h4>2. Why the lock must be atomic and time-bound</h4>
+  <div class="ascii"><b>WRONG</b>
+  if (seat.isAvailable())       ← A and B both pass
+      seat.setLocked(user)      ← both lock it
+                                 <span class="miss">double booked</span>
+
+<b>RIGHT</b> — one conditional write
+  UPDATE show_seat
+     SET status='LOCKED', locked_by=?, expires_at=?
+   WHERE id=? AND (status='AVAILABLE'
+                   OR (status='LOCKED' AND expires_at &lt; now()))
+
+  rows updated = 1 → you have it
+  rows updated = 0 → someone else does</div>
+  <div class="key"><b>Note the expiry inside the WHERE clause.</b> It means an expired lock is reclaimed by the next person who tries, with no cleanup job required for correctness — the job becomes an optimisation rather than a dependency. That detail is worth saying out loud.</div>
+
+  <h4>3. Booking four seats together</h4>
+  <div class="ascii">user wants A1, A2, A3, A4 — all or nothing
+
+  lock all four in ONE transaction
+     ↓
+  all four acquired?  → proceed to payment
+  any one failed?     → release the others, tell the user
+     ↓
+  deadlock risk: two users want overlapping seats
+     ↓
+  FIX: always lock in a deterministic order
+       (sort seat ids) → no circular wait</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"Why not just use a database transaction and lock the rows?"</summary><div class="ans">You can, and SELECT FOR UPDATE on the chosen seats inside a transaction is a perfectly correct way to prevent double booking at the moment of booking. The problem is duration: the user then holds database row locks for the entire payment flow, which can be minutes, and holding transactions open across an external call is how you exhaust the connection pool and stall the whole service. So the design uses a short transaction to set an application-level lock with an expiry, and the payment happens outside any transaction. That's the key insight — the lock has to outlive the transaction but not outlive the user's attention span.</div></details>
+  <details class="qa"><summary>"The user pays but the lock has just expired. What now?"</summary><div class="ans">This is the race worth raising unprompted. The confirmation step must re-check that the lock is still held by this user before marking the seats booked, and if it has expired and been taken by someone else, the payment has to be refunded with a clear message — unpleasant but honest, and far better than double-booking. To make it rare, the lock TTL should comfortably exceed the payment window and can be extended while the user is actively on the payment page. The confirmation also has to be idempotent on the booking id, because the payment provider's callback and the user's own return can both arrive and must not produce two bookings.</div></details>
+  <details class="qa"><summary>"A popular show opens and thousands hit it at once. Does this hold up?"</summary><div class="ans">The locking is correct under that load but the contention isn't free — thousands of conditional updates against the same few hundred rows will serialise on row locks and latency will climb. The practical answer is the same shape as a flash sale: hold seat availability in an in-memory structure that can answer the browse requests cheaply, so only genuine booking attempts reach the database, and admit users in controlled batches rather than letting everyone hit the seat map simultaneously. I'd also shard by show, since seats for different shows never contend, which makes the hot rows a per-show problem rather than a global one.</div></details>
+  <details class="qa"><summary>"How do you handle the seat map display being stale?"</summary><div class="ans">By accepting that it will be and designing the interaction around it, because a seat map is read far more often than it's booked and keeping it perfectly current would mean serialising reads against bookings. The map can be served from a cache with a short TTL or pushed over a socket for live updates, and the authoritative check happens at lock time — so a user occasionally picks a seat that's just gone and is told immediately. What matters is that the failure is fast and clear rather than discovered after payment, which is why the lock attempt happens the moment they select, not at checkout.</div></details>
+  <details class="qa"><summary>"Where would pricing live?"</summary><div class="ans">In a strategy, because pricing is the thing most likely to change and most likely to vary by dimension — seat type, show time, day of week, demand, offers and coupons. Putting it in the booking flow means every pricing experiment touches the booking code. The strategy takes the show, the selected seats and the user context, and returns a priced breakdown rather than a single number, since users expect to see the base price, convenience fee and taxes separately. I'd also snapshot the price onto the booking at lock time, so a price change mid-checkout doesn't surprise the user or create a mismatch with what they were charged.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq5"><label for="c-lq5">Q5 · Seat booking done</label></div>
+</section>
+
+<section id="r2">
+  <span class="tag">Round 2</span>
+  <h2>Real Product Design</h2>
+  <p>Systems you have used. Here the interviewer already knows the product, so the scoring is entirely about how you decompose it.</p>
+
+  <div class="part" id="lq6"><span class="pn">Q6</span><h3>Design an ATM</h3><p>State machine plus a cash-dispensing algorithm plus a failure path that must not lose money.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you treat <b>"cash dispensed" and "account debited" as two steps that can't be made atomic</b> — and design accordingly, rather than assuming both succeed.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"Withdrawal only, or deposits and transfers too?" "Which denominations are stocked?" "Must we dispense the exact amount or can we refuse?" "Is the bank service remote — can it time out?" The last one is the important question.</div></div>
+    <div class="row"><div class="k">The core objects</div><div class="v"><code>ATM</code> (holds state), <code>ATMState</code> (interface + concrete states), <code>CardReader</code>, <code>CashDispenser</code>, <code>DenominationBin</code>, <code>BankService</code> (remote), <code>Transaction</code>, <code>DispenseStrategy</code>.</div></div>
+    <div class="row"><div class="k">The two sub-problems</div><div class="v"><b>1.</b> The state machine: idle → card inserted → authenticated → selecting → dispensing → idle. <b>2.</b> The dispense algorithm: make ₹3,700 from the notes actually in the bins.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">Debiting the account before the cash is confirmed out. A greedy dispense algorithm with no fallback when it fails. No handling of a timeout from the bank. Not checking bin stock before accepting the request.</div></div>
+  </div>
+
+  <h4>1. The dispense algorithm, and where greedy fails</h4>
+  <div class="ascii">want ₹3,700
+bins: 2000 × 1,  500 × 1,  100 × 20
+
+GREEDY: take 2000 → remaining 1700
+        take 500  → remaining 1200
+        take 100 × 12 → 0          <span class="hit">✓ works here</span>
+
+want ₹300
+bins: 200 × 1, 100 × 1, 500 × 5
+
+GREEDY: take 200 → remaining 100
+        take 100 → 0               <span class="hit">✓</span>
+
+but with bins 400×1, 300×1, 100×0 and want 600:
+GREEDY takes 400 → 200 left → <span class="miss">stuck</span>
+        correct answer: 300 + 300
+
+→ greedy is only safe for canonical denomination
+  sets. the robust version is a small DP /
+  backtracking search over available counts.</div>
+  <div class="key"><b>Say this explicitly:</b> greedy works for standard Indian or US denominations because they're canonical, but it isn't correct in general, and it fails the moment a bin runs out. A dynamic-programming or backtracking fallback over the <b>actual counts in the bins</b> is the correct answer — and noting the distinction is what separates a real answer from a memorised one.</p></div>
+
+  <h4>2. The order of operations — the whole question</h4>
+  <div class="ascii"><b>WRONG</b>
+  debit account → dispense cash
+                     ↓ jam
+  <span class="miss">money gone from the account, not in the hand</span>
+
+<b>RIGHT</b>
+  1. authorise + HOLD the amount (not debit)
+  2. dispense cash
+  3. confirmed? → debit (capture the hold)
+     failed?    → release the hold, log a jam
+  4. unknown?   → leave as PENDING,
+                  reconcile against the cash count</div>
+
+  <h4>3. Reconciliation</h4>
+  <div class="warnbox"><b>The machine knows how many notes it holds.</b> At the end of the day the physical count must equal the opening count minus everything dispensed. Any difference is a jam, a miscount or a fraud, and it is found by <b>reconciliation</b>, not by logs — because every failure mode here reports success somewhere. This is the same lesson as the payment system: the only thing that catches silent wrongness is comparing against an independent source.</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"The bank service times out after you dispensed cash. What do you do?"</summary><div class="ans">The cash is physically gone, so the transaction cannot be abandoned — it has to be recorded locally as dispensed-but-unconfirmed and retried against the bank with the same transaction id, so an idempotent capture doesn't double-debit if the first call actually succeeded. That local record is the critical piece: if the machine loses it, the bank has no debit and the customer has the money. For the opposite case — the bank debited but the cash jammed — the hold-then-capture ordering means we release rather than capture, and the customer is made whole. In both directions the rule is that a timeout is unknown rather than failed, and reconciliation settles it.</div></details>
+  <details class="qa"><summary>"How do you check whether the amount can be dispensed at all?"</summary><div class="ans">Before authorising anything, by asking the dispenser whether the requested amount is constructible from current bin counts — which is a cheap call to the same algorithm that will do the real dispense, run in a dry-run mode. That ordering matters: refusing up front with "try a multiple of 500" is a good experience, while authorising and then failing is a bad one and creates a reversal. I'd also enforce the obvious constraints at the same point — per-transaction limits, daily limits, and the machine's own minimum note — so every reason for refusal is discovered in one place rather than at four different stages of the flow.</div></details>
+  <details class="qa"><summary>"Where does the State pattern actually help here?"</summary><div class="ans">In the same place as the vending machine: every input means something different depending on where the session is. Pressing cancel while idle does nothing, while authenticated it ejects the card, and during dispensing it must be ignored entirely. Without explicit states those rules get scattered across handlers and the dangerous one — accepting input mid-dispense — is easy to miss. States also make the security rules enforceable, since an operation like selecting an amount simply doesn't exist on the unauthenticated state object rather than being guarded by a flag someone might forget to check.</div></details>
+  <details class="qa"><summary>"How would you handle the card being taken out mid-transaction?"</summary><div class="ans">As a transition that the current state handles explicitly, because the correct response differs — during authentication it's a harmless abort, during dispensing it must not stop the cash flow or cancel the debit, since the money is already committed. The general principle is that physical events don't get to interrupt a committed financial step; they get recorded and handled after it completes. There's also a timeout dimension: a session left idle must expire and the card be captured or ejected per bank policy, which is another state transition rather than a background thread poking at shared flags.</div></details>
+  <details class="qa"><summary>"How do you test the dispense algorithm properly?"</summary><div class="ans">With property-based tests rather than a handful of examples, because the interesting failures come from unusual bin states. The properties are straightforward: if the algorithm returns a combination, the notes must sum exactly to the requested amount and must not exceed the available count of any denomination; and if it returns nothing, there should genuinely be no valid combination, which you can verify with a slow exhaustive search in the test. Then I'd add specific regression cases for the known traps — an empty bin forcing a non-greedy path, an amount not constructible at all, and the exact-change boundary — plus a test that the dry run and the real dispense always agree.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq6"><label for="c-lq6">Q6 · ATM done</label></div>
+
+  <div class="part" id="lq7"><span class="pn">Q7</span><h3>Design a food delivery system (LLD)</h3><p>Orders, restaurants, delivery partners — the question is where the state lives.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you model the <b>order lifecycle as an explicit state machine with allowed transitions</b>, and whether assignment of delivery partners is pluggable rather than hard-coded.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"Is this the ordering flow, the assignment logic, or both?" "Can an order contain items from multiple restaurants?" "Is cancellation allowed after the restaurant accepts?" "Scheduled orders?"</div></div>
+    <div class="row"><div class="k">The core objects</div><div class="v"><code>Customer</code>, <code>Restaurant</code>, <code>MenuItem</code>, <code>Cart</code>, <code>Order</code> (with <code>OrderState</code>), <code>OrderItem</code>, <code>DeliveryPartner</code>, <code>AssignmentStrategy</code>, <code>PricingEngine</code>, <code>NotificationService</code>.</div></div>
+    <div class="row"><div class="k">The one design decision</div><div class="v">The <b>order state machine</b>, with transitions validated in one place. Every bug in a real food app is an invalid transition — delivered before picked up, cancelled after delivery, two partners assigned.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">Boolean flags instead of a state enum. Assignment logic inside <code>Order</code>. Pricing scattered across cart, order and invoice. No idempotency on order placement — a double-tap creating two orders.</div></div>
+  </div>
+
+  <h4>1. The order state machine</h4>
+  <div class="ascii">CREATED → PAYMENT_PENDING → CONFIRMED
+                 │                 │
+                 ▼                 ▼
+             CANCELLED      RESTAURANT_ACCEPTED
+                                   │
+                                   ▼
+                              PREPARING
+                                   │
+                            PARTNER_ASSIGNED
+                                   │
+                              PICKED_UP
+                                   │
+                              DELIVERED
+
+cancellable: CREATED, PAYMENT_PENDING, CONFIRMED
+             RESTAURANT_ACCEPTED (with a fee)
+NOT cancellable: PICKED_UP onwards</div>
+  <div class="key"><b>Put the transition table in one place</b> — a map from state to its allowed next states — and validate every change against it. The alternative, checking conditions wherever a status is set, guarantees that one path eventually skips a check.</div>
+
+  <h4>2. Assignment as a strategy</h4>
+  <div class="ascii">interface AssignmentStrategy {
+    Optional&lt;DeliveryPartner&gt; assign(Order o,
+                                     List&lt;DeliveryPartner&gt; nearby);
+}
+
+  NearestPartnerStrategy
+  BatchingStrategy       two orders, same direction
+  RatingWeightedStrategy
+  SurgeAwareStrategy
+
+→ the assignment claim must be ATOMIC
+  (same race as a driver in a cab app:
+   two orders, one partner)</div>
+
+  <h4>3. Where the money logic goes</h4>
+  <div class="ascii">PricingEngine — one place, composable rules
+
+  item total
+  + taxes
+  + delivery fee     (distance, surge)
+  + packaging
+  − coupon           (strategy: flat, percent, free delivery)
+  − wallet credit
+  = payable
+
+each rule is a class; order of application matters
+and must be explicit, not accidental</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"The customer cancels while the food is being cooked. What happens?"</summary><div class="ans">That's a transition the table has to allow with consequences attached, not a simple status change. The restaurant has incurred cost, so the business rule is usually a partial refund or a cancellation fee, and that rule belongs with the pricing engine rather than inside the order object. Operationally several things must then happen together — refund initiated, restaurant notified, any assigned partner released — and since those touch different services it's a saga with compensating actions rather than a transaction. The important design property is that cancellation is recorded as an event with a reason, because the refund amount has to be explainable later when the customer disputes it.</div></details>
+  <details class="qa"><summary>"Two orders are assigned the same delivery partner. How did that happen and how do you stop it?"</summary><div class="ans">It happened because availability was read, a decision was made, and the write happened later — the same read-then-write race as booking a seat. The fix is an atomic claim: update the partner's record to assigned only if they're currently free, and treat zero rows affected as "someone else got them" rather than retrying blindly. Assignment also needs a timeout, because a partner who doesn't accept within some window must be released and the order offered to the next candidate, and that release has to be idempotent since the acceptance and the timeout can race. I'd keep this logic in the assignment service rather than in Order, which is why it's a separate collaborator.</div></details>
+  <details class="qa"><summary>"How do you avoid two orders being created when the user double-taps?"</summary><div class="ans">With an idempotency key generated by the client for the checkout attempt, stored with a unique constraint, so the second request returns the first order rather than creating another. This matters more than it sounds because the duplicate usually isn't a double-tap — it's a retry after a timeout where the first request actually succeeded, and the customer has no way to tell. The cart can also carry a version so a stale checkout request for a cart that has since changed is rejected rather than silently ordering the wrong items. Without both, the support cost is real and the fix after the fact is manual refunds.</div></details>
+  <details class="qa"><summary>"Where would you put the delivery-time estimate?"</summary><div class="ans">In its own collaborator, because it depends on inputs none of the domain objects should know about — restaurant preparation time, current kitchen load, partner availability, distance and traffic. An interface taking an order and returning an estimate keeps it swappable, which matters because the first version is a crude heuristic and the eventual version is a model. I'd also store the estimate given to the customer on the order itself, since what they were promised is part of the record and is needed to judge whether the order was late. That's a small detail that avoids a common bug where the displayed estimate recalculates and the customer sees it move.</div></details>
+  <details class="qa"><summary>"How do you keep the customer's live tracking consistent with the order state?"</summary><div class="ans">By making the order state the single source and the tracking view derived from it, rather than having the partner app and the customer app each maintain their own notion of progress. State changes are published as events, and the tracking layer subscribes — so the customer app shows what the order actually is, with location layered on top as a separate, much noisier stream. Location updates are the high-volume disposable data and belong in memory with a short TTL, exactly as in the cab-booking design, while state transitions are durable and ordered. Keeping those two streams separate is what stops a location ping from being treated as evidence of a state change.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq7"><label for="c-lq7">Q7 · Food delivery done</label></div>
+
+  <div class="part" id="lq8"><span class="pn">Q8</span><h3>Design tic-tac-toe / chess</h3><p>A board game. The real question is whether you can keep the rules out of the game loop.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether <b>piece movement rules live with the pieces</b> rather than in a giant switch inside the board — and whether the design extends from tic-tac-toe to chess without rewriting.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"Which game, and should it generalise?" "Two human players or an AI opponent?" "Do we need undo and move history?" "Is the board always square?" Asking whether it should generalise is itself a strong signal.</div></div>
+    <div class="row"><div class="k">The core objects</div><div class="v"><code>Game</code>, <code>Board</code>, <code>Cell</code>, <code>Piece</code> (abstract), <code>Player</code>, <code>Move</code>, <code>MoveValidator</code>, <code>WinStrategy</code>, <code>GameState</code>.</div></div>
+    <div class="row"><div class="k">The one design decision</div><div class="v"><b>Polymorphic movement.</b> <code>Piece.canMove(board, from, to)</code> implemented per piece type. The board doesn't know how a knight moves, and adding a new piece doesn't touch the board.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">A <code>switch (piece.type)</code> in the move validator. Win-checking that scans the whole board every move when only the last move can have created a win. A <code>Game</code> class holding board state, rules, turn order, scoring and I/O.</div></div>
+  </div>
+
+  <h4>1. The structure that generalises</h4>
+  <div class="ascii">Game
+  ├── Board (grid of Cell)
+  ├── List&lt;Player&gt;
+  ├── Deque&lt;Move&gt;        ← history, enables undo
+  ├── MoveValidator
+  └── WinStrategy        ← interface
+
+Piece (abstract)
+  ├── canMove(Board, Position from, Position to)
+  └── King, Queen, Rook, Knight, ...
+      or XPiece / OPiece for tic-tac-toe
+
+WinStrategy
+  ├── RowColumnDiagonalStrategy   (tic-tac-toe)
+  └── CheckmateStrategy           (chess)</div>
+
+  <h4>2. Why win-checking shouldn't scan the board</h4>
+  <div class="ascii">naive: after every move, check all rows,
+       all columns, both diagonals
+       → O(n²) per move
+
+better: only the LAST move can create a win
+       → check its row, its column, and the
+         diagonals only if it's on one
+       → O(n) per move
+
+even better (n×n, counters):
+  rowCount[r] += 1 for X, −1 for O
+  if |rowCount[r]| == n → win
+       → O(1) per move</div>
+  <div class="key"><b>The counter trick is the kind of detail interviewers remember</b>, because it shows you thought about the operation that runs most often rather than writing the first correct thing.</div>
+
+  <h4>3. Undo, and why history is a stack</h4>
+  <div class="ascii">Move { from, to, movedPiece, capturedPiece, flags }
+
+  make:  push the move, apply it
+  undo:  pop, restore the captured piece,
+         move the piece back, restore flags
+
+flags matter in chess: castling rights,
+en passant target, halfmove clock —
+a move that loses castling rights must
+restore them on undo</div>
+  <p>Storing <b>what was captured and what rights changed</b> inside the <code>Move</code> is what makes undo cheap. The alternative — replaying from the start position — is correct and slow, and in an interview it's worth naming both.</p>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"Where exactly do the chess rules live?"</summary><div class="ans">Piece-specific movement lives on the piece, because that's the part that varies per type and nothing else needs to know it. Rules involving the whole position — that a move is illegal because it leaves your own king in check — can't live on the piece, since they depend on the board after the move, so they belong in a validator that applies the move to a copy and asks whether the king is attacked. Special moves like castling, en passant and promotion are genuinely cross-cutting and are the honest hard part; I'd model them as explicit move types handled by the validator rather than pretending the piece can decide alone. Being clear about which rules are local and which are global is the answer they're listening for.</div></details>
+  <details class="qa"><summary>"How would you add an AI opponent?"</summary><div class="ans">Behind the same interface a human player implements, so the game loop asks a player for a move and doesn't care where it came from — that's the main structural requirement, and it's why Player should be an interface rather than a data class. The AI then needs two things the design already provides: a way to enumerate legal moves, and a way to apply and undo a move cheaply, which is exactly what the move history with captured pieces gives you. Minimax with alpha-beta pruning sits on top of that, with an evaluation function as its own pluggable piece. If undo had been implemented by replaying from the start, the search would be unusably slow, which is a nice illustration that the earlier decision mattered.</div></details>
+  <details class="qa"><summary>"Is a 2D array the right board representation?"</summary><div class="ans">For tic-tac-toe and for an interview, yes — it's clear, it's directly indexable and nobody is confused by it. For a serious chess engine it isn't, because move generation becomes the bottleneck and bitboards represent the position as a set of 64-bit integers where sliding-piece attacks are computed with shifts and masks rather than loops. I'd say that explicitly as a known trade rather than implementing it, since choosing bitboards up front for a design interview optimises the wrong thing and makes the code unreadable. The point worth making is that the representation is an implementation detail behind the Board interface, so it can change without touching the rules.</div></details>
+  <details class="qa"><summary>"How do you detect a draw?"</summary><div class="ans">By treating each draw condition as its own rule rather than bundling them. Stalemate is no legal moves while not in check, which falls out of move generation. The fifty-move rule needs a halfmove counter reset on captures and pawn moves, which is one of the flags the move record restores on undo. Threefold repetition needs a hash of each position reached — a Zobrist hash is the standard approach — and a count per hash, which is also what a transposition table in the AI would use. Insufficient material is a straightforward check of what pieces remain. Modelling them as separate strategies keeps each testable and makes it obvious which ones are missing.</div></details>
+  <details class="qa"><summary>"Two players over a network — what changes?"</summary><div class="ans">The server becomes the authority on the board state, because a client can't be trusted to validate its own moves. Clients send intended moves, the server validates against its own position and broadcasts the result, so the client's board is a view rather than the truth. That means move application must be deterministic and the server has to handle out-of-order or duplicate submissions, which a move sequence number solves. Reconnection matters too: a player returning mid-game needs the full position plus history, so the state has to be serialisable. None of that changes the domain model, which is the point — the rules are the same, only the ownership of state moves.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq8"><label for="c-lq8">Q8 · Board game done</label></div>
+
+  <div class="part" id="lq9"><span class="pn">Q9</span><h3>Design a logging library</h3><p>The question that tests whether you know when <b>not</b> to use Singleton.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you reach for Singleton reflexively — and whether you can name its real costs: untestable code, hidden global state, and initialisation order problems.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"Synchronous or asynchronous writing?" "Multiple destinations — file, console, remote?" "Is this used by concurrent threads?" "Do we need structured logs or plain text?" "Can configuration change at runtime?"</div></div>
+    <div class="row"><div class="k">The core objects</div><div class="v"><code>Logger</code>, <code>LogLevel</code> (enum), <code>LogMessage</code>, <code>Appender</code> (interface: console, file, remote), <code>Formatter</code>, <code>LoggerFactory</code>, and optionally a <code>Chain</code> of handlers by level.</div></div>
+    <div class="row"><div class="k">The patterns that genuinely apply</div><div class="v"><b>Strategy</b> for appenders and formatters. <b>Chain of Responsibility</b> for level-based routing. <b>Observer</b> if multiple sinks react to one message. <b>Factory</b> for named loggers. Singleton only for the <i>configuration registry</i>, and even then via dependency injection.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">"Logger is a Singleton" with no discussion. Blocking I/O on the calling thread. A log call that can throw and break the caller. Formatting the message before checking whether that level is even enabled.</div></div>
+  </div>
+
+  <h4>1. The structure</h4>
+  <div class="ascii">LoggerFactory.getLogger("OrderService")
+        ↓
+Logger (name, level)
+   ├── isEnabled(level)?  ← check FIRST, before formatting
+   └── List&lt;Appender&gt;
+         ├── ConsoleAppender  + Formatter
+         ├── FileAppender     + RollingPolicy
+         └── RemoteAppender   + buffer + retry
+
+LogMessage { timestamp, level, logger, thread,
+             message, args, throwable, context }</div>
+  <div class="key"><b>Why <code>isEnabled</code> comes first:</b> <code>log.debug("user " + user + " did " + action)</code> builds that string <b>even when debug is off</b>, because the argument is evaluated before the call. That's why real libraries take a format and arguments, or a lambda — so the cost is only paid if the message is actually emitted. Mentioning this is a strong signal.</div>
+
+  <h4>2. The Singleton conversation</h4>
+  <div class="ascii">WHY PEOPLE REACH FOR IT
+  "there should be one logger"
+
+WHAT IT ACTUALLY COSTS
+  ✗ hidden dependency — a class using it
+    doesn't declare it
+  ✗ untestable — can't substitute a fake
+    without global mutation
+  ✗ global mutable state across threads
+  ✗ initialisation order problems
+  ✗ hard to have per-module configuration
+
+BETTER
+  a factory returning named loggers
+  + inject the Logger into classes that need it
+  → one configuration, many logger instances,
+    and tests can pass a recording fake</div>
+
+  <h4>3. Asynchronous logging, and what it costs</h4>
+  <div class="ascii">sync:   caller → format → write to disk → return
+        <span class="miss">a slow disk makes your request slow</span>
+
+async:  caller → enqueue → return        <span class="hit">fast</span>
+        background thread drains the queue
+
+the costs, which you must state:
+  · a crash can lose buffered messages
+    (which are exactly the ones you want)
+  · the queue can fill — drop, or block?
+  · ordering across threads is approximate</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"So you'd never use Singleton?"</summary><div class="ans">I'd use it for genuinely process-wide immutable configuration — the appender registry and the configured levels are a reasonable case, because there really is one logging configuration per process and it isn't something tests need to vary per instance. What I'd avoid is making the Logger itself a global that classes reach out and grab, because that's the part that makes code untestable and hides dependencies. In practice the distinction is that the singleton is an implementation detail behind a factory, and consumers receive a Logger rather than fetching one. If I'm in a language or framework with a dependency injection container, even the configuration becomes a scoped object and the singleton disappears entirely.</div></details>
+  <details class="qa"><summary>"The log queue is full. Drop messages or block the caller?"</summary><div class="ans">It depends on the level, and having one policy for everything is the mistake. Dropping debug and info under pressure is correct — logging should never be the reason a request fails or slows down. Dropping errors is not, because those are the messages you need during the incident that caused the backlog. So a reasonable design uses a bounded queue with level-aware behaviour: drop low-severity messages, and for errors either block briefly or write synchronously as a fallback. Whatever the choice, it must be observable — a counter of dropped messages, because silently losing logs during an incident is worse than slightly slower logging.</div></details>
+  <details class="qa"><summary>"How do you make this thread-safe without a global lock?"</summary><div class="ans">By keeping the shared mutable surface as small as possible. The logger itself holds immutable configuration after construction, so reading the level needs no lock at all. The handoff to the background writer is a concurrent queue, which is the one genuinely shared structure and is already designed for many producers. The appender then has a single consumer thread, so file handles and buffers are confined to one thread and need no synchronisation. The pattern is to replace locking with confinement wherever possible — which is also why reconfiguration at runtime is done by swapping an immutable config object rather than mutating fields other threads are reading.</div></details>
+  <details class="qa"><summary>"How do you add request context, like a trace id, to every line?"</summary><div class="ans">With a context map scoped to the current execution — thread-local in a classic thread-per-request model, or a context object carried explicitly in an asynchronous or reactive one. The logger reads it when building the message, so application code doesn't pass the trace id to every call. The trap is asynchronous handoff: a thread-local doesn't follow work moved to a thread pool, so the context has to be captured and restored at the boundary or the id silently vanishes from exactly the logs you'll need. I'd also treat clearing the context as mandatory on request completion, because a leaked context in a pooled thread attributes one user's logs to another.</div></details>
+  <details class="qa"><summary>"Would you write this at all, or use an existing library?"</summary><div class="ans">Use an existing one — and saying so is the right answer rather than a dodge, because logging is a solved problem with subtle performance and reliability requirements that mature libraries have already worked through. The value of the exercise is the design conversation, and in real code I'd pick a standard library and spend the effort on what's actually project-specific: what gets logged, at what level, in what structure, and what must never be logged, which is where personal data and credentials leak in practice. If I did need something custom, I'd implement it behind the standard facade interface so the choice stays reversible.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq9"><label for="c-lq9">Q9 · Logging library done</label></div>
+
+  <div class="part" id="lq10"><span class="pn">Q10</span><h3>Design a notification service (LLD)</h3><p>The object-design version: channels, templates, retries — without an if-else ladder.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether adding a <b>new channel</b> means writing one class or editing six. This is the cleanest real example of Strategy plus Factory in an interview.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"Which channels now, and which are likely later?" "Do users have per-channel preferences?" "Is there a fallback chain — push, then SMS?" "Do we need templates with localisation?"</div></div>
+    <div class="row"><div class="k">The core objects</div><div class="v"><code>Notification</code>, <code>NotificationChannel</code> (interface), concrete channels, <code>ChannelFactory</code>, <code>TemplateEngine</code>, <code>UserPreferences</code>, <code>RetryPolicy</code>, <code>NotificationService</code> (the orchestrator).</div></div>
+    <div class="row"><div class="k">The structure that scores</div><div class="v">Service → preferences → template → <b>channel strategy</b> → provider, with retry and fallback wrapped around the channel rather than inside it (Decorator).</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v"><code>if (type == SMS) sendSms() else if (type == EMAIL) ...</code>. Retry logic duplicated in every channel. Templates built with string concatenation in the service. Preferences checked once at the top instead of per channel.</div></div>
+  </div>
+
+  <h4>1. The interface that makes it extensible</h4>
+  <div class="ascii">interface NotificationChannel {
+    ChannelType type();
+    boolean supports(User user);          // has a device token?
+    DeliveryResult send(RenderedMessage m, User to);
+}
+
+  PushChannel   → FCM / APNs
+  SmsChannel    → gateway
+  EmailChannel  → SES
+  InAppChannel  → write to a table
+  WhatsAppChannel   ← NEW: one class, nothing else changes</div>
+  <div class="key"><b>The test for a good answer:</b> "to add WhatsApp, what do I touch?" If the answer is one new class plus one line of registration, the design is right. If it's a switch statement, an enum, a factory, three if-blocks and a config class, it isn't.</div>
+
+  <h4>2. Retry and fallback as decorators</h4>
+  <div class="ascii">RetryingChannel implements NotificationChannel
+    wraps another channel
+    on failure → backoff → retry n times
+    exhausted  → DLQ
+
+FallbackChannel implements NotificationChannel
+    wraps an ordered list
+    push fails → try SMS → try email
+
+→ a channel implementation stays simple:
+  "send this, report what happened"
+→ retry policy is configured, not coded
+  into each channel</div>
+
+  <h4>3. Templates</h4>
+  <div class="ascii">TemplateEngine.render("order.shipped", locale, params)
+        ↓
+  { title: "Your order is on the way",
+    body:  "Order #{orderId} will arrive by {eta}" }
+        ↓
+  per-channel rendering:
+    push  → short title + body, 100 chars
+    sms   → plain text, 160 chars, no markup
+    email → HTML + plain-text alternative
+
+→ one logical template, several renderings
+→ channels must NOT build their own copy</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"Why Strategy rather than inheritance from a base channel?"</summary><div class="ans">Because the channels don't share behaviour worth inheriting — they share an obligation, which is what an interface expresses. A base class tempts you into putting retry or logging in it, and then every channel inherits behaviour it may not want and can't easily vary, which is exactly where template-method hierarchies become rigid. With an interface plus decorators, retry, logging, rate limiting and metrics each become a wrapper that composes in any order, and a channel that shouldn't retry simply isn't wrapped. If two channels genuinely share code — HTTP handling for two providers — I'd extract a collaborator they both use rather than a parent they both extend.</div></details>
+  <details class="qa"><summary>"Where exactly do you check user preferences?"</summary><div class="ans">Immediately before sending on each channel, not once at the top of the flow, because the decision is per channel — someone may accept email and refuse SMS for the same notification type. Checking late also matters for correctness: a user can unsubscribe in the minutes between the notification being queued and the worker picking it up, and sending after an opt-out is a compliance problem rather than a minor bug. I'd express it as a filter step that takes the candidate channels and returns the permitted ones, so it's one testable function rather than a condition scattered through the orchestration. The channel's own supports method is a separate concern — capability, not permission.</div></details>
+  <details class="qa"><summary>"How do you avoid sending the same notification twice?"</summary><div class="ans">With a deterministic deduplication key built from the event id, the user and the channel, stored with a unique constraint so a second attempt fails to insert rather than sending. It has to be derived from the event rather than generated at send time, otherwise a retry creates a new key and defeats the purpose. This isn't an edge case: anything queue-driven delivers at least once by design, so duplicates are the normal condition and the consumer has to be idempotent. I'd keep the keys for a bounded window covering the retry horizon rather than forever, and where the provider supports its own idempotency key I'd pass it through as a second line of defence.</div></details>
+  <details class="qa"><summary>"A provider is down. Walk me through what the objects do."</summary><div class="ans">The channel attempts the send and returns a failure result rather than throwing, so the caller can reason about it. The retry decorator sees a retryable failure and backs off, and after exhausting attempts it reports failure upward. The fallback decorator then tries the next channel in its ordered list, so a push failure becomes an SMS attempt. If all of them fail, the message goes to a dead letter queue and an alert fires, because a silently dropped notification is the worst outcome. Alongside that, a circuit breaker around the failing provider stops us hammering a service that's already struggling — which is a decorator too, and composes with the others.</div></details>
+  <details class="qa"><summary>"How would you unit-test this?"</summary><div class="ans">Each piece in isolation, which is the payoff of the decomposition. A fake channel that records what it was asked to send lets you test the orchestration — preference filtering, template selection, channel ordering — with no network at all. The retry decorator is tested against a channel programmed to fail a set number of times, asserting attempt counts and backoff without real delays, which requires the clock to be injectable. Template rendering is a pure function and tests trivially across locales and missing parameters. Then a small number of integration tests per real channel verify the provider contract. If testing the orchestration required a real SMS gateway, the dependencies would be in the wrong direction.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq10"><label for="c-lq10">Q10 · Notification service (LLD) done</label></div>
+</section>
+
+<section id="r3">
+  <span class="tag">Round 3</span>
+  <h2>Principles, Patterns and Judgement</h2>
+  <p>Where most candidates recite rules. The marks go to whoever can say when NOT to apply them.</p>
+
+  <div class="part" id="lq11"><span class="pn">Q11</span><h3>"Refactor this if-else chain."</h3><p>They show you a switch on a type. The expected answer is polymorphism — but not always.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you know <b>when a conditional is a problem and when it isn't</b>. The reflex answer "replace with polymorphism" is wrong often enough that saying it unconditionally is a negative signal.</p>
+    <div class="row"><div class="k">The test to apply out loud</div><div class="v"><b>Does the same conditional appear in more than one place?</b> One switch, in one method, that changes rarely, is fine and is clearer than five classes. The <b>same</b> switch repeated across methods is the smell — because adding a case means finding every copy.</div></div>
+    <div class="row"><div class="k">The options, ranked</div><div class="v"><b>1.</b> Leave it. <b>2.</b> Map lookup — often the simplest real fix. <b>3.</b> Strategy, when behaviour varies and is selected at runtime. <b>4.</b> Polymorphism on an existing hierarchy, when the type already owns behaviour. <b>5.</b> State, when the conditional is about lifecycle.</div></div>
+    <div class="row"><div class="k">The principle underneath</div><div class="v">Open/Closed: adding a new case should mean <b>adding</b> code, not editing existing code. But that only pays off if new cases actually arrive — otherwise it's speculative generality.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">Creating six classes to replace four lines. Introducing a factory, an interface and a registry for a conditional that has never changed. Not asking how often new cases are added.</div></div>
+  </div>
+
+  <h4>1. The three cases, and the right answer for each</h4>
+  <div class="ascii"><b>CASE A</b> — one switch, one place, stable
+  double fee(Type t) {
+      switch (t) { CARD → 2%; UPI → 0; NETBANKING → 5; }
+  }
+  <span class="hit">LEAVE IT.</span> It's readable and all the rules
+  are visible together.
+
+<b>CASE B</b> — a lookup dressed as logic
+  if (code.equals("IN")) return "₹";
+  else if (code.equals("US")) return "$"; ...
+  <span class="hit">→ a Map.</span> Not a class hierarchy.
+
+<b>CASE C</b> — the same switch in several methods
+  calculateFee(type)   { switch(type){...} }
+  validate(type)       { switch(type){...} }
+  format(type)         { switch(type){...} }
+  <span class="miss">→ THIS is the smell.</span> Strategy or polymorphism:
+  one class per type, three methods each.</div>
+
+  <h4>2. Case C refactored</h4>
+  <div class="ascii">interface PaymentMethod {
+    Money fee(Money amount);
+    void validate(PaymentRequest r);
+    String displayName();
+}
+
+  CardPayment, UpiPayment, NetBankingPayment
+
+Map&lt;Type, PaymentMethod&gt; registry;   ← one place that
+                                      knows the mapping
+
+→ new method = new class + one registry line
+→ the three switches become zero</div>
+  <div class="key"><b>Notice there's still one conditional</b> — the registry lookup that turns a type into an object. That's unavoidable and correct: the goal isn't zero conditionals, it's <b>one</b> conditional instead of N copies of it.</div>
+
+  <h4>3. The sentence to say</h4>
+  <div class="warnbox">"Before refactoring I'd ask how often new types are added. If the answer is 'twice in three years', I'd leave the switch — it's easier to read than five files. If it's 'every sprint', and the same switch appears in several methods, then it's costing us and I'd move to one class per type with a registry."
+  <br><br>That answer demonstrates judgement, which is what the question is for. Reciting "if-else is bad, use polymorphism" demonstrates a rule.</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"Isn't an if-else always a violation of Open/Closed?"</summary><div class="ans">Technically most conditionals mean the code isn't closed for modification, but Open/Closed is a tool for managing change rather than a rule to satisfy everywhere. Closing a module for modification has a real cost — more indirection, more files, and a jump through an interface to find the behaviour — so it's worth paying where change actually happens and wasteful where it doesn't. The honest framing is that you don't make everything open, you make open the axis along which you expect change. Applying the principle uniformly produces codebases where finding what a request does means opening nine classes, which is its own maintainability problem.</div></details>
+  <details class="qa"><summary>"When is a map better than a strategy hierarchy?"</summary><div class="ans">When the varying part is data rather than behaviour. A mapping from country code to currency symbol, or from status to display colour, is a table and belongs in one, not as a class per entry — a hierarchy there is pure ceremony and the map is immediately scannable. The line is whether each case needs its own logic beyond returning a value: the moment two cases compute differently, or need their own validation, a strategy earns its place. A useful intermediate is a map to small lambdas, which handles the case where behaviour varies but is one line each and a full class per case would be overkill.</div></details>
+  <details class="qa"><summary>"The switch is in a third-party-driven enum you don't control. Now what?"</summary><div class="ans">Then polymorphism on the enum isn't available, and the practical answer is a registry keyed by the enum pointing at your own strategy objects — which keeps your logic in one place while the enum stays theirs. The important addition is handling the unknown case explicitly: if their library adds a value you've never seen, the lookup must fail loudly rather than silently falling through to a default that does the wrong thing. I'd also add a test that enumerates every value of their enum and asserts the registry covers it, so an upgrade that introduces a new value fails in CI rather than in production.</div></details>
+  <details class="qa"><summary>"How do you refactor this safely if it's in production code?"</summary><div class="ans">By getting the behaviour under test first, including the cases nobody documented, because the risk in this refactor is a subtly different result in a branch nobody remembers. With tests in place I'd move one branch at a time rather than rewriting the whole thing — extract the first case into a strategy, route to it, confirm, then the next — so at every point the system is working and the change is revertible. Where the existing behaviour is genuinely unclear, I'd run both implementations side by side and compare results on real traffic before switching over, which is the same shadow-read idea used in data migrations.</div></details>
+  <details class="qa"><summary>"Give me a case where you'd deliberately keep the conditional."</summary><div class="ans">A validation method with a handful of stable rules, or a small pricing table that the whole team reads as a specification — in both cases the conditional is documentation and splitting it across classes hides the overall shape. I'd also keep it where the cases are genuinely coupled, meaning the logic is about choosing between them rather than about each one independently, since polymorphism makes comparison across cases harder, not easier. And I'd keep it in code that is about to be deleted or replaced, because refactoring something on its way out is effort spent on nothing.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq11"><label for="c-lq11">Q11 · Refactoring conditionals done</label></div>
+
+  <div class="part" id="lq12"><span class="pn">Q12</span><h3>"Make this class testable."</h3><p>They show you a class that calls <code>new</code>, reads the clock, and hits a database.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you can name the <b>specific</b> things that make code untestable — hidden dependencies, non-determinism and global state — rather than saying "add dependency injection".</p>
+    <div class="row"><div class="k">The four blockers, named</div><div class="v"><b>1.</b> <code>new</code> inside the method — you can't substitute it. <b>2.</b> Reading the clock or random directly — the result changes per run. <b>3.</b> Static/global access — you can't isolate it. <b>4.</b> Doing too much — you can't test one behaviour without triggering five.</div></div>
+    <div class="row"><div class="k">The fix, in one sentence</div><div class="v"><b>Depend on interfaces you're given, not on concrete things you create.</b> Everything else follows from that.</div></div>
+    <div class="row"><div class="k">The subtle one</div><div class="v"><b>Time.</b> <code>LocalDateTime.now()</code> inside business logic makes "what happens at month end" untestable except by waiting. Inject a <code>Clock</code> and the test sets the date.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">"Mock everything." Mocking value objects. Changing method visibility to public just for tests. Not noticing that hard-to-test usually means <b>badly designed</b>, not badly tested.</div></div>
+  </div>
+
+  <h4>1. The before</h4>
+  <div class="ascii">class OrderService {
+    void placeOrder(Order o) {
+        if (LocalDate.now().getDayOfWeek() == SUNDAY)
+            o.addSurcharge(50);                  <span class="miss">① clock</span>
+
+        var repo = new OrderRepository();        <span class="miss">② new</span>
+        repo.save(o);
+
+        EmailClient.getInstance()                <span class="miss">③ static</span>
+            .send(o.customerEmail(), "Confirmed");
+
+        Analytics.track("order_placed", o.id()); <span class="miss">④ static</span>
+    }
+}</div>
+  <p>To test the Sunday surcharge you now need a real database, a real email client, and it to be Sunday.</p>
+
+  <h4>2. The after</h4>
+  <div class="ascii">class OrderService {
+    private final Clock clock;
+    private final OrderRepository repo;
+    private final Notifier notifier;
+    private final SurchargePolicy surcharge;
+
+    OrderService(Clock c, OrderRepository r,
+                 Notifier n, SurchargePolicy s) { ... }
+
+    void placeOrder(Order o) {
+        surcharge.apply(o, LocalDate.now(clock));
+        repo.save(o);
+        notifier.orderConfirmed(o);
+    }
+}</div>
+  <div class="ascii">TEST
+  var clock = Clock.fixed(SUNDAY_INSTANT, UTC);
+  var repo  = new InMemoryOrderRepository();
+  var sent  = new RecordingNotifier();
+
+  new OrderService(clock, repo, sent, new DefaultSurcharge())
+      .placeOrder(order);
+
+  assertEquals(50, order.surcharge());
+  assertEquals(1, repo.count());
+  assertTrue(sent.contains("Confirmed"));
+
+  <span class="hit">no database, no network, runs in 2ms, deterministic</span></div>
+
+  <h4>3. The point people miss</h4>
+  <div class="warnbox"><b>The surcharge rule moved into its own class, and that's not incidental.</b> "Hard to test" is usually "this class has too many responsibilities". Making it testable and making it well-designed are the same work — which is why testability is a design signal rather than a testing concern.</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"Isn't this just adding constructor parameters forever?"</summary><div class="ans">If the list keeps growing, that's a signal rather than a nuisance — four or more collaborators usually means the class is doing several jobs and should be split, so the parameter count is the design telling you something. Where the dependencies genuinely belong together, grouping them into a cohesive collaborator is better than passing five things that are always passed together. What I wouldn't do is hide the problem with field injection or a service locator, because that makes the dependencies invisible without making them fewer, and the class becomes impossible to construct correctly without reading its implementation.</div></details>
+  <details class="qa"><summary>"Would you use a mocking framework or hand-written fakes?"</summary><div class="ans">Fakes for things with real behaviour — an in-memory repository that actually stores and returns objects gives you a test that exercises the logic rather than the mock's configuration. Mocks for things where the interaction is the point, like asserting that a notification was sent exactly once. The failure mode with heavy mocking is tests that pass while the system is broken, because every collaborator was told what to return and nothing verified that the real one behaves that way. A practical rule is to mock at the boundaries you own the contract for, and write a small number of integration tests against the real implementation to confirm the contract still holds.</div></details>
+  <details class="qa"><summary>"What if you can't change the class — it's legacy and widely used?"</summary><div class="ans">Then I'd use the smallest seam available rather than a rewrite. Adding an overloaded constructor that takes the dependencies, with the existing one delegating to it using the current concrete types, is backward compatible and immediately testable — the existing callers don't change at all. Where even that isn't possible, extracting the logic I need to test into a new class and having the legacy class call it is often the safest move, because it leaves the old API intact while the behaviour becomes isolated. The principle is to get a characterisation test around the current behaviour first, since without it any change is a guess.</div></details>
+  <details class="qa"><summary>"Where should the surcharge policy live — a class or a method?"</summary><div class="ans">A class, if the rule has any chance of varying or of being tested on its own, which this one does on both counts. As an interface it also becomes the place to put the next variation — festival pricing, regional rules, a promotion — without touching the order flow, which is the Open/Closed payoff in its concrete form. If it were genuinely one fixed line that will never change, a private method would be fine and a class would be ceremony. The deciding question I'd ask the interviewer is how often pricing rules change, because that's the same judgement call as the conditional-refactoring question.</div></details>
+  <details class="qa"><summary>"How do you test the code that wires all this together?"</summary><div class="ans">Mostly you don't unit-test it, because wiring has no logic — the composition root that constructs the real repository, clock and notifier is configuration, and a unit test of it just restates the code. What covers it is a small number of integration tests that start the application and exercise one real path end to end, which catches the mistakes wiring actually produces: a missing binding, a wrong implementation injected, or a misconfigured connection. I'd keep that layer deliberately thin and logic-free, so there's nothing in it worth testing in isolation, and push every decision down into components that can be tested fast.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq12"><label for="c-lq12">Q12 · Making code testable done</label></div>
+
+  <div class="part" id="lq13"><span class="pn">Q13</span><h3>"Composition or inheritance here?"</h3><p>Usually asked by showing you a hierarchy that's about to break.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you can state the <b>actual rule</b> — inheritance is for "is-a <i>and</i> behaves-as", not for code reuse — and whether you spot a Liskov violation when shown one.</p>
+    <div class="row"><div class="k">The rule, stated properly</div><div class="v">Use inheritance only when a subclass can be used <b>anywhere</b> the parent is used without the caller noticing. If any method has to throw "not supported", the hierarchy is wrong.</div></div>
+    <div class="row"><div class="k">The classic counter-example</div><div class="v"><code>Square extends Rectangle</code>. A rectangle promises that setting width doesn't change height. A square can't keep that promise. It <i>is-a</i> rectangle in geometry and <b>is not</b> one in code.</div></div>
+    <div class="row"><div class="k">What composition gives you</div><div class="v">Behaviour that can change at <b>runtime</b>, mix freely, and be tested in isolation — because it's an object you pass in rather than a parent you're stuck with.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">"Always prefer composition" with no reasoning. Not being able to name a case where inheritance <i>is</i> right. Missing that the problem in the shown code is Liskov, not style.</div></div>
+  </div>
+
+  <h4>1. The hierarchy that's about to break</h4>
+  <div class="ascii">class Bird {
+    void fly() { ... }
+    void eat() { ... }
+}
+
+class Penguin extends Bird {
+    void fly() { throw new UnsupportedOperationException(); }
+}                        <span class="miss">← Liskov violated</span>
+
+anyone holding a Bird can call fly()
+and now gets an exception at runtime
+→ callers must check the concrete type
+→ which is exactly what inheritance was for</div>
+
+  <h4>2. The composition version</h4>
+  <div class="ascii">interface FlightBehaviour { void fly(); }
+  CanFly, CannotFly
+
+class Bird {
+    private final FlightBehaviour flight;
+    Bird(FlightBehaviour f) { this.flight = f; }
+    void fly() { flight.fly(); }
+    void eat() { ... }
+}
+
+new Bird(new CanFly());      // eagle
+new Bird(new CannotFly());   // penguin
+
+→ behaviour is a parameter, not a type
+→ a bird that gets injured can CHANGE it at runtime
+→ CanFly is testable on its own</div>
+  <div class="key"><b>Or, often better still:</b> don't put <code>fly()</code> on <code>Bird</code> at all. A separate <code>Flyable</code> interface implemented only by birds that fly means a penguin simply doesn't have the method — and the compiler enforces it rather than a runtime exception. That's Interface Segregation, and naming it here is a strong answer.</div>
+
+  <h4>3. When inheritance IS right</h4>
+  <div class="ascii">✓ a genuine specialisation where every parent
+  method still makes sense
+✓ a template method: the parent owns the
+  algorithm's shape, subclasses fill in steps
+✓ a sealed hierarchy of variants you control
+  (Shape → Circle, Square) with no partial
+  implementations
+✓ framework extension points designed for it
+
+✗ "both need this helper method"  → extract a collaborator
+✗ "to avoid duplication"          → duplication is cheaper
+                                     than a wrong abstraction
+✗ to reuse state                  → that's a field, not a parent</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"What exactly is the Liskov Substitution Principle, in your words?"</summary><div class="ans">That any code written against a type must keep working when handed a subtype, without knowing which one it got. Practically it means a subclass can't strengthen what it requires or weaken what it promises — it can't throw on a method the parent supports, demand narrower inputs, return less than the parent guaranteed, or break an invariant callers rely on. The reason it matters more than it sounds is that violating it reintroduces type checks at every call site, which removes the entire benefit of the abstraction. The quick test I use is whether any override throws unsupported or quietly does nothing; both mean the hierarchy is claiming a relationship that doesn't hold.</div></details>
+  <details class="qa"><summary>"Doesn't composition mean more boilerplate?"</summary><div class="ans">Yes, some — you write delegating methods that inheritance would have given free, and in languages without delegation support that's genuinely more typing. The trade is that you get explicitness and flexibility for it: the dependencies are visible in the constructor, behaviour can be swapped at runtime and in tests, and you can combine behaviours that a single-inheritance hierarchy forces you to choose between. I'd also point out that the boilerplate is mechanical and harmless, while the cost of a wrong hierarchy is structural and expensive to undo once a dozen classes extend it. Where the delegation really is noise, many languages offer a delegation keyword or a default-method approach that removes it.</div></details>
+  <details class="qa"><summary>"Give me a real case where you'd choose inheritance."</summary><div class="ans">A template method where the algorithm's shape is fixed and only steps vary — a report generator that always opens a source, iterates, formats and closes, with subclasses supplying the format step. The structure genuinely belongs to the parent, every subclass makes sense everywhere the parent is used, and nothing is unsupported. Sealed variant hierarchies are the other good case: a Shape with Circle and Square, or an expression tree, where the set of subtypes is closed and known, and exhaustive handling is a feature rather than a smell. Framework extension points designed for subclassing are a third — fighting them with composition produces worse code than following the intended design.</div></details>
+  <details class="qa"><summary>"What's wrong with extending a class just to reuse a method?"</summary><div class="ans">You inherit everything, not just the one method — all the parent's state, its other methods, and its invariants, plus a permanent commitment to a type relationship you didn't actually mean. It also makes the parent harder to change, because any modification now has to consider every subclass that extended it for unrelated reasons. The cheaper alternative is almost always to extract the shared logic into a small collaborator that both classes use, which costs one object and keeps the two classes independent. The underlying mistake is treating inheritance as a code-sharing mechanism when it's a substitutability contract that happens to share code.</div></details>
+  <details class="qa"><summary>"How would you fix an existing deep hierarchy you've inherited?"</summary><div class="ans">Incrementally, and starting with the places that are already hurting rather than redesigning the whole tree. I'd look for the overrides that throw or no-op, since those mark where the hierarchy lies, and extract that varying behaviour into an injected collaborator for one subclass at a time — the parent keeps a default so nothing else breaks. Tests go in first, because the behaviour of a deep hierarchy is rarely documented and the overrides interact in ways nobody remembers. Over time the parent thins out until it's either a small base with genuine shared behaviour or an interface. What I'd avoid is a big-bang rewrite, which in a widely-extended hierarchy is the change most likely to be abandoned halfway.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq13"><label for="c-lq13">Q13 · Composition vs inheritance done</label></div>
+
+  <div class="part" id="lq14"><span class="pn">Q14</span><h3>Design an in-memory cache with LRU eviction</h3><p>Half design question, half data-structure question. Both halves are scored.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you can get <b>O(1) get and put</b> with eviction — and whether you then design around it properly with TTLs, thread safety and pluggable policies.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"Bounded by entry count or by memory?" "Do entries expire on time as well as on capacity?" "Thread-safe?" "Do we need eviction callbacks?" "Is the eviction policy fixed or pluggable?"</div></div>
+    <div class="row"><div class="k">The data structure</div><div class="v"><b>HashMap + doubly-linked list.</b> The map gives O(1) lookup; the list gives O(1) move-to-front and O(1) removal of the tail. Either alone can't do both.</div></div>
+    <div class="row"><div class="k">The design around it</div><div class="v"><code>Cache</code> interface, <code>EvictionPolicy</code> interface (LRU, LFU, FIFO), <code>Storage</code>, <code>ExpiryPolicy</code>, and an optional <code>CacheLoader</code> for read-through.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">A single list, which makes either lookup or reordering O(n). A <code>LinkedHashMap</code> answer with no explanation of what it does underneath. No eviction at all. Ignoring that get() <b>mutates</b> state, which matters for locking.</div></div>
+  </div>
+
+  <h4>1. Why both structures are needed</h4>
+  <div class="ascii">HashMap alone      → O(1) lookup
+                     but which entry is least recent?
+                     <span class="miss">O(n) scan</span>
+
+LinkedList alone   → O(1) move to front
+                     but finding the key is <span class="miss">O(n)</span>
+
+HashMap&lt;K, Node&gt; + doubly-linked list
+   map:  key → the node itself
+   list: most-recent ... least-recent
+         ↓
+   get:   map lookup → unlink node → push front   O(1)
+   put:   insert front; over capacity → drop tail O(1)
+
+DOUBLY linked, not singly — you must unlink a node
+without walking from the head to find its predecessor.</div>
+
+  <h4>2. The skeleton</h4>
+  <div class="ascii">class LRUCache&lt;K,V&gt; {
+    private final int capacity;
+    private final Map&lt;K, Node&lt;K,V&gt;&gt; map = new HashMap&lt;&gt;();
+    private final Node&lt;K,V&gt; head, tail;   // sentinels
+
+    V get(K key) {
+        var n = map.get(key);
+        if (n == null) return null;
+        moveToFront(n);
+        return n.value;
+    }
+
+    void put(K key, V value) {
+        var n = map.get(key);
+        if (n != null) { n.value = value; moveToFront(n); return; }
+        if (map.size() == capacity) {
+            var victim = tail.prev;
+            unlink(victim);
+            map.remove(victim.key);
+        }
+        var fresh = new Node&lt;&gt;(key, value);
+        map.put(key, fresh);
+        pushFront(fresh);
+    }
+}</div>
+  <div class="key"><b>Use sentinel head and tail nodes.</b> They remove every null check in unlink and push — the empty case, the single-element case and the "victim is the head" case all disappear. That's a small thing interviewers notice.</div>
+
+  <h4>3. Then the design questions</h4>
+  <div class="ascii">① pluggable policy
+   interface EvictionPolicy&lt;K&gt; {
+       void recordAccess(K key);
+       void recordInsert(K key);
+       K evict();              // which key to remove
+   }
+   → LRU, LFU, FIFO as implementations
+
+② TTL
+   store expiresAt per entry
+   check on read (lazy) + a sweeper for memory
+   lazy alone leaks memory for keys never read again
+
+③ thread safety
+   get() MUTATES the list → a plain read lock is wrong
+   options: one lock (simple, contended)
+            striped locks by key hash
+            ConcurrentHashMap + approximated LRU
+            (which is what real caches do)</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"Why not just use LinkedHashMap?"</summary><div class="ans">In production I would — it has access-order mode and a removeEldestEntry hook, which is exactly this structure already written and tested. In an interview the question is whether you know what it does internally, because the answer is a hash map plus a doubly-linked list, which is the thing being asked about. I'd say both: name the library class as the real-world answer, then implement the structure to show I understand it. The one caveat worth adding is that LinkedHashMap isn't thread-safe and wrapping it in a synchronized map serialises every read, which matters because get mutates order.</div></details>
+  <details class="qa"><summary>"How would you make it thread-safe without one big lock?"</summary><div class="ans">The honest first point is that get mutating the recency order means there's no read-only path, so a read-write lock buys nothing. Lock striping by key hash is the straightforward improvement — several independent segments each with their own lock and their own list — which gives approximate global LRU rather than exact, and that's almost always acceptable. The approach real caches take is to go further: a concurrent map for storage, with access recorded into per-thread buffers that are drained periodically to update eviction order. That's how Caffeine works, and the point is that exact LRU ordering is abandoned deliberately because the contention costs more than the accuracy is worth.</div></details>
+  <details class="qa"><summary>"How do you implement TTL without a thread per entry?"</summary><div class="ans">Lazily on read plus a periodic sweep. Each entry stores its expiry, and a get that finds an expired entry treats it as a miss and removes it — which is cheap and handles the correctness requirement with no background work at all. The problem lazy expiry alone leaves is memory: keys never read again stay resident forever, so a sweeper is needed to reclaim them, either sampling random entries like Redis does or walking a time-ordered structure. If precise and immediate expiry is required, a delay queue or a timing wheel ordered by expiry gives you the next-to-expire in O(1), at the cost of maintaining a second structure.</div></details>
+  <details class="qa"><summary>"Bound by entry count or by memory?"</summary><div class="ans">Entry count is simpler and is usually what interview answers assume, but it's the wrong bound when values vary wildly in size — a thousand entries can be a megabyte or a gigabyte, and the whole point of the limit is to control memory. A weight-based bound takes a function from entry to size and evicts until the total is under the limit, which is what production caches offer. Measuring actual object size on the JVM is awkward, so in practice you supply an estimator rather than measuring precisely. I'd default to count for simplicity and switch to weight the moment values are user-controlled in size, since that's also a denial-of-service consideration rather than just a tuning one.</div></details>
+  <details class="qa"><summary>"How does this behave under a scan — a job reading a million keys once?"</summary><div class="ans">Badly, and that's LRU's known weakness. Every one of those reads is treated as recent, so the scan evicts the entire working set and the hit rate collapses afterwards even though nothing useful was cached. LFU resists it because the scanned keys have low frequency, but LFU has its own problem of clinging to things that were popular yesterday. The modern answer is a scan-resistant policy like W-TinyLFU, which admits a new entry only if it's estimated to be more valuable than the one it would evict — so a one-time read never displaces a hot key. In practice I'd also isolate the batch workload on its own cache rather than letting it share the serving one.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq14"><label for="c-lq14">Q14 · LRU cache done</label></div>
+
+  <div class="part" id="lq15"><span class="pn">Q15</span><h3>"How do you handle errors and validation?"</h3><p>An architecture question disguised as a coding one. Very commonly asked, rarely answered well.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you have a <b>deliberate policy</b> — where validation happens, which errors are exceptions, and what the caller sees — rather than try-catch sprinkled wherever something once failed.</p>
+    <div class="row"><div class="k">The distinction that organises everything</div><div class="v"><b>Expected failures</b> (invalid input, insufficient balance, not found) are <b>business outcomes</b>, not exceptional. <b>Unexpected failures</b> (database down, bug, out of memory) are exceptions. Treating the first kind as exceptions is what produces unreadable code.</div></div>
+    <div class="row"><div class="k">Where validation belongs</div><div class="v"><b>Three layers, each with a different job.</b> Edge: shape and types — is this well-formed JSON with the required fields. Domain: invariants — can this account go below zero. Database: the last line — unique constraints and foreign keys.</div></div>
+    <div class="row"><div class="k">The principle</div><div class="v"><b>Fail fast, fail loudly, fail with context.</b> An error message should say what was wrong, what was expected, and ideally what to do — not "Invalid input".</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">Catching <code>Exception</code> and logging it. Swallowing exceptions to "keep going". Returning null for errors. Exposing stack traces or SQL messages to the client. Validating only on the client.</div></div>
+  </div>
+
+  <h4>1. The three layers</h4>
+  <div class="ascii">EDGE (controller / DTO)
+  is it well-formed? required fields? types?
+  email looks like an email, amount is positive
+  → 400 with field-level details
+  → NEVER reaches the domain if malformed
+
+DOMAIN (entities, services)
+  business invariants
+  "balance cannot go below zero"
+  "cannot cancel an order already shipped"
+  → a domain error, not an HTTP concern
+
+DATABASE
+  unique constraints, foreign keys, not-null
+  → the last line of defence against races
+  → a unique violation IS a valid outcome
+    (two people took the same username
+     at the same instant)</div>
+  <div class="key"><b>The database layer is not redundant.</b> Application-level checks can't prevent a race between two concurrent requests — only a constraint can. So "check then insert" is a race, and catching the unique violation is the correct implementation rather than a fallback.</div>
+
+  <h4>2. Exceptions vs results</h4>
+  <div class="ascii">EXCEPTION for things the caller can't anticipate
+  database unreachable
+  a bug (null where there shouldn't be)
+  → let it propagate to one handler
+
+RESULT / typed error for expected outcomes
+  insufficient balance
+  item out of stock
+  not found
+  → part of the method's contract, visible
+    in its signature, impossible to ignore
+
+WRONG
+  throw new InsufficientBalanceException()
+  as control flow for a routine business case
+  → forces try-catch for normal paths
+  → and someone will eventually catch it
+    too broadly and hide a real bug</div>
+
+  <h4>3. One handler at the edge</h4>
+  <div class="ascii">@ExceptionHandler — one place that maps
+  domain error      → 409 / 422 + a code + a message
+  validation error  → 400 + per-field details
+  not found         → 404
+  unexpected        → 500, generic message to the
+                      client, full detail + trace id
+                      in the log
+
+→ the trace id goes in BOTH, so a user reporting
+  "it said error abc123" can be found instantly
+→ never leak internals: stack traces and SQL
+  messages tell an attacker about your schema</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"Isn't validating in three places duplication?"</summary><div class="ans">It would be if they validated the same thing, but they don't — each layer answers a different question. The edge checks shape, which the domain shouldn't care about because by the time an object reaches it, it should already be well-formed. The domain checks invariants, which the edge can't evaluate because they depend on current state like an account balance. The database enforces what only it can, since a uniqueness check in application code is a race regardless of how carefully it's written. The real duplication to avoid is the same business rule implemented in both the edge and the domain, because those two copies will drift and the edge one will quietly win.</div></details>
+  <details class="qa"><summary>"Checked or unchecked exceptions in Java?"</summary><div class="ans">Mostly unchecked, with a narrow exception. Checked exceptions sound disciplined and in practice produce either throws clauses propagated up through every layer or empty catch blocks written to silence the compiler, both of which are worse than the problem. They also break badly across lambdas and streams. My default is unchecked domain exceptions with a single handler at the edge, and a typed result where the caller genuinely must make a decision — because that puts the obligation in the signature where it can't be ignored, which is what checked exceptions were trying to achieve. The one place I'd still use a checked exception is a library boundary where recovery is genuinely expected and local.</div></details>
+  <details class="qa"><summary>"What should the client actually receive?"</summary><div class="ans">A stable machine-readable error code, a human-readable message safe to display, field-level details for validation failures, and a trace id. The code matters because clients branch on it, and branching on message text means a copy edit breaks an integration. The message must be written for a user rather than a developer, and must never include a stack trace, an SQL fragment or an internal hostname, since those describe your implementation to anyone probing it. The trace id is the piece most often missed and the most useful operationally — it turns a vague support report into a single log lookup, as long as the same id appears in the response and in the logs.</div></details>
+  <details class="qa"><summary>"How do you avoid catch blocks scattered everywhere?"</summary><div class="ans">By catching only where you can actually do something about it. Most code shouldn't catch at all — it should let the error propagate to the one place that knows how to turn it into a response. The legitimate local catches are narrow: adding context before rethrowing, implementing a retry around a transient failure, and translating a third-party exception into your own domain type at the boundary so the rest of the codebase doesn't depend on that library's types. Everything else, particularly catching broad Exception and logging it, converts a visible failure into a silent one — and the usual result is a request that returns success while having done nothing.</div></details>
+  <details class="qa"><summary>"How does this change for an asynchronous or queue-driven flow?"</summary><div class="ans">There's no caller waiting, so the error has to go somewhere durable rather than up a stack. Transient failures are retried with backoff, permanent ones go to a dead letter queue immediately rather than being retried pointlessly, and the distinction between the two has to be explicit in the code. The failure also needs to be visible to the user through the state of their work — an order that couldn't be processed must show as failed somewhere they can see, not just in a queue nobody watches. And someone has to be alerted when the dead letter queue stops being empty, because the defining property of asynchronous errors is that nobody notices them by default.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq15"><label for="c-lq15">Q15 · Errors &amp; validation done</label></div>
+</section>
+
+<section id="r4">
+  <span class="tag">Round 4</span>
+  <h2>Code Quality and the Round Itself</h2>
+  <p>The questions senior rounds end on — plus how to run the 45 minutes so a good design actually reads as one.</p>
+
+  <div class="part" id="lq16"><span class="pn">Q16</span><h3>"Where would you use each design pattern?"</h3><p>The rapid-fire round. They want one real example each, not definitions.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether patterns are <b>tools you've used</b> or vocabulary you've memorised. The giveaway is whether your example is concrete and whether you can name what the pattern <b>costs</b>.</p>
+    <div class="row"><div class="k">How to answer each one</div><div class="v">Three sentences: the problem it solves → a specific example → what it costs. Never start with the definition; interviewers have the definition.</div></div>
+    <div class="row"><div class="k">The ones actually asked</div><div class="v"><b>Creational:</b> Factory, Builder, Singleton. <b>Structural:</b> Adapter, Decorator, Facade, Proxy. <b>Behavioural:</b> Strategy, Observer, State, Command, Chain of Responsibility, Template Method.</div></div>
+    <div class="row"><div class="k">The sentence that earns most</div><div class="v">"I'd only reach for that if X changes often — otherwise it's indirection without benefit." Knowing when <b>not</b> to use a pattern scores higher than knowing the pattern.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">Reciting the Gang of Four definition. Giving the textbook example (shapes, animals, pizza) instead of one from real code. Saying Singleton without mentioning testability. Not knowing the cost of any of them.</div></div>
+  </div>
+
+  <h4>1. The ones worth having ready</h4>
+  <div class="ascii"><b>Strategy</b>    behaviour varies and is chosen at runtime
+   → pricing rules, eviction policies, retry policies
+   cost: one more indirection to follow when reading
+
+<b>Factory</b>     creation logic that shouldn't be
+             duplicated at call sites
+   → NotificationChannel from a channel type
+   cost: a registry to keep in sync
+
+<b>Builder</b>     objects with many optional fields
+   → an HTTP request, a test fixture, a query
+   cost: more code than a constructor; pointless
+         for 3 fields
+
+<b>Decorator</b>   add behaviour without touching the class
+   → retry, logging, caching, metrics around a client
+   cost: deep wrapping makes stack traces confusing
+
+<b>Adapter</b>     make a third-party API fit your interface
+   → wrap two payment gateways behind one interface
+   cost: an extra translation layer to maintain
+
+<b>Observer</b>    one event, several reactions
+   → order placed → email, analytics, inventory
+   cost: flow becomes hard to trace; ordering
+         between listeners is not guaranteed
+
+<b>State</b>       behaviour changes with lifecycle
+   → vending machine, order status, elevator
+   cost: a class per state
+
+<b>Command</b>     an action as an object: queue it, undo it
+   → undo/redo, job queues, remote execution
+   cost: boilerplate per action
+
+<b>Chain of Resp.</b>  a request passes through handlers
+   → middleware: auth → rate limit → log → handler
+   cost: easy to lose track of who handled what</div>
+
+  <h4>2. The anti-pattern answers</h4>
+  <div class="ascii">Singleton      almost always a global in disguise.
+               use for immutable config, inject it,
+               and say the word "testability".
+
+Abstract Factory  rarely needed outside frameworks
+                  and UI toolkits. naming it as your
+                  favourite is a signal you learned
+                  patterns from a book.
+
+Visitor        powerful, and almost always a sign the
+               model is wrong unless you have a stable
+               node hierarchy (an AST, for example).</div>
+
+  <h4>3. The meta-answer</h4>
+  <div class="warnbox"><b>"I don't start from patterns."</b> That's a strong thing to say, and it's true of good engineers: you write the straightforward version, notice the duplication or the conditional that keeps growing, and <i>then</i> recognise the pattern that resolves it. Patterns are a vocabulary for describing a solution you arrived at — reaching for one first is how you get six classes where two would do.</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"What's the difference between Strategy and State?"</summary><div class="ans">Structurally they look almost identical — an interface with several implementations, held by a context object. The difference is who decides and why. With Strategy the client chooses the implementation and it generally doesn't change on its own: you pick hourly or slab pricing and it stays. With State, the object transitions itself as a result of operations — inserting a coin moves the vending machine from idle to has-money, and the state objects know which state comes next. So Strategy varies an algorithm, State models a lifecycle. The practical tell is whether the implementations set the next one; if they do, it's State.</div></details>
+  <details class="qa"><summary>"Decorator or inheritance for adding retry to a client?"</summary><div class="ans">Decorator, clearly, because retry is one of several behaviours you might want and inheritance forces you to pick a single combination. With decorators you can wrap with retry, then metrics, then caching, in whatever order suits, and a client that shouldn't retry simply isn't wrapped — the composition is a runtime decision rather than a compile-time hierarchy. Inheritance would need a class per combination, which grows combinatorially. The cost worth naming is debuggability: five layers of wrapping makes stack traces long and makes it harder to see what's actually executing, so I'd keep the chain shallow and name the wrappers clearly.</div></details>
+  <details class="qa"><summary>"When has a pattern made code worse in your experience?"</summary><div class="ans">Most often an abstract factory and strategy pair introduced for a single implementation that never gained a second one — three files, an interface and a registry to express what a method would have said plainly. The cost isn't the code, it's that reading the flow requires jumping through indirection that encodes no real variation. Observer is the other one: an event-driven design where the only way to answer "what happens when an order is placed" is to grep for subscribers across modules, with no guarantee of ordering between them. Both were applied because the pattern was known, not because the change it anticipates ever arrived.</div></details>
+  <details class="qa"><summary>"How do you decide a pattern is justified?"</summary><div class="ans">By whether the change it anticipates has actually happened at least once, or is concretely planned. The first time a requirement arrives I write it directly; the second time something similar arrives I notice the shape; the third is when the abstraction is usually correct, because by then I know which axis actually varies. Guessing the axis up front is how you get an abstraction that's open for extension in the direction nothing ever extends. The other signal is pain: the same switch in several methods, or a class I can't test without constructing half the system — both point at a specific pattern rather than a general tidiness urge.</div></details>
+  <details class="qa"><summary>"Which patterns do modern languages make unnecessary?"</summary><div class="ans">Several, and noticing that is worth saying. Strategy with a single method is just a function or a lambda in any language with first-class functions, so the interface and its implementations are ceremony. Command is similarly often a closure. Iterator is built into the language rather than something you implement. Singleton is handled by a dependency injection container's scoping, which also removes its testability problem. Builder is unnecessary where named and default parameters exist. The patterns that remain genuinely useful are the ones about structure rather than syntax — Decorator, Adapter, State and Observer — because those describe relationships between objects, not workarounds for missing language features.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq16"><label for="c-lq16">Q16 · Patterns rapid-fire done</label></div>
+
+  <div class="part" id="lq17"><span class="pn">Q17</span><h3>Design a thread-safe counter / rate limiter object</h3><p>The concurrency round. Small surface, lots of ways to get it wrong.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you know that <b><code>count++</code> is three operations</b>, and whether you can pick the lightest correct tool rather than putting <code>synchronized</code> on everything.</p>
+    <div class="row"><div class="k">Clarify first</div><div class="v">"How many threads, and what's the contention?" "Is an exact count required or is approximate acceptable?" "Read-heavy or write-heavy?" "Single process or across servers?" The last one changes the answer completely.</div></div>
+    <div class="row"><div class="k">The words, defined once</div><div class="v"><b>Race condition</b> = the result depends on timing. <b>Atomic</b> = can't be interrupted halfway. <b>Visibility</b> = whether one thread's write is seen by another — a separate problem from atomicity. <b>CAS</b> = compare-and-set, the hardware primitive behind lock-free counters. <b>Contention</b> = threads competing for the same lock or cache line.</div></div>
+    <div class="row"><div class="k">The ladder of tools</div><div class="v"><b>1.</b> No sharing at all (confinement) → nothing needed. <b>2.</b> <code>AtomicLong</code> → lock-free, correct, fast. <b>3.</b> <code>LongAdder</code> → better under heavy write contention. <b>4.</b> <code>synchronized</code> / <code>Lock</code> → when several fields must change together. <b>5.</b> Redis → when it's across processes.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">Thinking <code>volatile</code> makes <code>++</code> safe — it fixes visibility, not atomicity. Synchronising every method including reads. Not knowing that a distributed counter is a completely different problem.</div></div>
+  </div>
+
+  <h4>1. Why count++ breaks</h4>
+  <div class="ascii">count++ compiles to THREE operations
+
+  1. read count        → 5
+  2. add 1             → 6
+  3. write back        → 6
+
+two threads interleave:
+
+  T1: read 5
+  T2: read 5
+  T1: write 6
+  T2: write 6         <span class="miss">two increments, result 6, not 7</span>
+
+volatile FIXES: thread B sees thread A's write
+volatile DOES NOT FIX: the read-modify-write race</div>
+
+  <h4>2. The correct versions</h4>
+  <div class="ascii">// lock-free, uses CAS under the hood
+private final AtomicLong count = new AtomicLong();
+void increment() { count.incrementAndGet(); }
+long get()       { return count.get(); }
+
+// heavy write contention, many threads
+private final LongAdder count = new LongAdder();
+void increment() { count.increment(); }
+long get()       { return count.sum(); }   // approximate
+                                            // while writing
+
+// several fields that must change TOGETHER
+private final Object lock = new Object();
+void record(long amount) {
+    synchronized (lock) { count++; total += amount; }
+}</div>
+  <div class="key"><b>Why <code>LongAdder</code> beats <code>AtomicLong</code> under load:</b> AtomicLong has every thread doing CAS on one memory location, so they contend and retry. LongAdder keeps several internal cells and sums them on read — trading an exact instantaneous read for far less contention. Naming that trade is a strong signal.</div>
+
+  <h4>3. The rate limiter version</h4>
+  <div class="ascii">token bucket, in one process
+
+  synchronized long tryAcquire() {
+      refill();                // based on elapsed time
+      if (tokens &gt; 0) { tokens--; return ALLOWED; }
+      return DENIED;
+  }
+
+  refill must use a MONOTONIC clock (nanoTime),
+  not wall-clock time — an NTP adjustment or a
+  daylight-saving change must not grant or
+  remove tokens.
+
+across many servers → Redis
+  a Lua script does check-and-decrement atomically
+  in one round trip (Redis is single-threaded,
+  so the script can't interleave)</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"What does volatile actually do?"</summary><div class="ans">It guarantees visibility and ordering, not atomicity. Without it, one thread's write to a field may sit in a CPU cache or register and never be seen by another thread, which is why a plain boolean stop flag can loop forever even after being set. Volatile forces the write to be published and the read to see the latest value, and it prevents certain reorderings around the access. What it does not do is make a compound action like increment safe, because the read and the write are still separate steps that another thread can interleave with. So volatile is right for a flag written by one thread and read by others, and wrong for a counter.</div></details>
+  <details class="qa"><summary>"Is synchronizing the getter necessary too?"</summary><div class="ans">For a long on a 32-bit JVM, yes, because a 64-bit read isn't guaranteed atomic and you can observe a torn value — half of one write and half of another. More generally, even where the read is atomic you still need visibility, so an unsynchronised getter can return a stale value indefinitely. The reason people are surprised is that the bug is timing-dependent and often invisible in testing. Using AtomicLong avoids the question entirely, since its get provides both atomicity and visibility without a lock, which is one of the reasons to prefer it over a synchronised long.</div></details>
+  <details class="qa"><summary>"How do you avoid deadlock when several locks are involved?"</summary><div class="ans">By always acquiring locks in a consistent global order, which removes the circular wait that deadlock requires — sorting by some stable identifier is the usual implementation, and it's exactly what the seat-booking design does when locking multiple seats. Beyond that, the stronger answer is to need fewer locks: hold them for the shortest possible time, never call out to unknown code or make a network request while holding one, and prefer atomic operations or immutable data where possible. Timed lock acquisition gives you a detectable failure rather than a hang, which is useful in production. And in a design review, two locks held simultaneously is itself a signal worth questioning.</div></details>
+  <details class="qa"><summary>"The counter needs to be shared across ten servers. What changes?"</summary><div class="ans">Everything, because in-process primitives are irrelevant once the state has to be shared. The straightforward answer is a Redis counter with INCR, which is atomic because Redis is single-threaded, and a Lua script when the operation needs several steps like the check-and-decrement in a rate limiter. The new cost is a network round trip on every operation, which matters on a hot path, so for high volume you'd keep a local counter with a share of the budget and sync periodically — accepting slight over-permissiveness for speed. And you need a decision for when Redis is unavailable: fail open and risk abuse, or fail closed and turn a cache outage into a full outage.</div></details>
+  <details class="qa"><summary>"How would you test for a race condition?"</summary><div class="ans">Not with a normal unit test, because races are timing-dependent and a passing test proves nothing. The practical approach is a stress test — many threads hammering the operation, then asserting an invariant that must hold, such as the final count equalling the number of increments issued. Run it repeatedly and under load, because the failure is probabilistic. Beyond that, tools help more than tests: a thread sanitizer or Java's concurrency testing tools can explore interleavings deliberately rather than hoping to hit one. The most reliable technique, though, is design review — looking for read-modify-write on shared state, which is where the bug almost always is.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq17"><label for="c-lq17">Q17 · Thread-safe counter done</label></div>
+
+  <div class="part" id="lq18"><span class="pn">Q18</span><h3>"This class is 2000 lines. What's wrong with it?"</h3><p>The God class question — and the one where SRP is usually quoted badly.</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you can state the Single Responsibility Principle <b>correctly</b> — it is about <i>who asks for changes</i>, not about "a class should do one thing" — and whether you can split a class without creating a worse mess.</p>
+    <div class="row"><div class="k">SRP, stated properly</div><div class="v">"A class should have <b>one reason to change</b>" — meaning one group of stakeholders. An <code>Employee</code> class with <code>calculatePay</code> (finance), <code>save</code> (DBAs) and <code>describe</code> (reporting) has three, and each team's change risks breaking the others.</div></div>
+    <div class="row"><div class="k">The symptoms to name</div><div class="v">Many unrelated fields where only a few are used by any method. Methods that never touch most of the state. Every feature touches this file, so every merge conflicts. Impossible to test without constructing the whole world. The name contains "Manager", "Helper", "Util" or "Service" with no further meaning.</div></div>
+    <div class="row"><div class="k">The split that works</div><div class="v">By <b>cohesion</b> — group fields and the methods that use them. If methods A and B touch fields 1–3 and methods C and D touch 4–6, there are two classes hiding in there, and that's a measurable observation rather than a taste judgement.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">"One class, one thing" as the definition. Splitting into <code>OrderPart1</code> and <code>OrderPart2</code>. Creating six classes that all need each other, which is the same coupling with more files. Not asking why it grew.</div></div>
+  </div>
+
+  <h4>1. Finding the seams</h4>
+  <div class="ascii">class OrderManager {        2000 lines
+    // fields
+    order, items, customer        ← group A
+    taxRate, currency, discounts  ← group B
+    smtpHost, emailTemplate       ← group C
+    connection, retryCount        ← group D
+
+    validateOrder()      uses A
+    addItem()            uses A
+    calculateTotal()     uses A, B
+    applyDiscount()      uses B
+    sendConfirmation()   uses C
+    save()               uses D
+    loadById()           uses D
+    generateInvoicePdf() uses A, B
+    exportToCsv()        uses A
+}
+
+→ four clusters barely touching each other
+  Order (A)  Pricing (B)  Notifier (C)  Repository (D)
+  plus InvoiceGenerator and CsvExporter as consumers</div>
+  <div class="key"><b>This is a mechanical check, not an opinion.</b> List the fields, list which methods touch which, and the clusters fall out. If every method touches every field, the class is genuinely cohesive and 2000 lines might be fine — rare, but it happens with parsers and state machines.</div>
+
+  <h4>2. The split, and the trap</h4>
+  <div class="ascii">GOOD split — each piece useful alone
+  Order              the domain object + its invariants
+  PricingService     total, tax, discounts
+  OrderRepository    persistence
+  OrderNotifier      emails
+  InvoiceGenerator   PDF
+
+BAD split — the same coupling, more files
+  OrderManagerPart1 ←→ OrderManagerPart2
+  both need each other's state
+  every change touches both
+  <span class="miss">now it's 2000 lines AND confusing</span>
+
+TEST: can you describe each new class in one
+sentence without the word "and"?</div>
+
+  <h4>3. How to actually do it</h4>
+  <div class="ascii">1. tests around current behaviour first
+   (characterisation tests — they document
+    what it does, not what it should do)
+2. extract ONE cluster, leave a delegating
+   method behind so callers don't change
+3. ship it. verify. then the next cluster.
+4. when nothing delegates any more, remove
+   the shell
+
+NOT: a two-week rewrite branch that never merges</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"Isn't SRP just 'a class should do one thing'?"</summary><div class="ans">That phrasing is the common one and it's too vague to act on, because "one thing" can mean anything depending on how you squint — saving an order is one thing, and so is running a whole business. The more useful formulation is one reason to change, defined by who asks for the change: if the finance team's rules and the database team's schema both force edits to the same class, it has two reasons and two groups can break each other's work. That version is actionable, because you can ask who requests changes to each method and group accordingly, rather than arguing about whether something counts as one thing.</div></details>
+  <details class="qa"><summary>"How small is too small?"</summary><div class="ans">When understanding one behaviour requires opening five files, you've gone too far — the coupling didn't disappear, it just moved into the call graph where it's harder to see. A class that's a single method with no state is usually a function, and a class that exists only to pass data to another is usually a parameter. The honest signal is whether each class can be described and tested on its own; if a test for one requires constructing three others, they aren't really separate. There's no line count that decides it — a 300-line class with high cohesion is better than six 50-line classes that must be read together.</div></details>
+  <details class="qa"><summary>"The class is in production and everything depends on it. How do you start?"</summary><div class="ans">With tests that capture current behaviour, including the behaviour nobody intended, because in a class this old some of what it does is load-bearing accident. Then I'd extract one cluster at a time and leave the original methods in place delegating to the new class, so no caller changes and each step is shippable and revertible. The order matters: start with the cluster that's causing the most pain or has the clearest boundary, not the biggest one. What I'd avoid is a long-running rewrite branch, which in a class this central will conflict continuously and has a real chance of being abandoned with nothing gained.</div></details>
+  <details class="qa"><summary>"Why did it get to 2000 lines in the first place?"</summary><div class="ans">Because each addition was individually reasonable — the class was already there, it already had the data, and adding one more method was the smallest change available. That's worth saying because it changes the fix: if the only intervention is a cleanup, the same pressure rebuilds it. What actually prevents the regrowth is making the right place to add code obvious — clear boundaries, a sensible home for new rules, and code review that asks whether a new method belongs where it's being put. A class named Manager or Service with no further meaning is a magnet for this, because nothing about the name excludes anything.</div></details>
+  <details class="qa"><summary>"When would you leave a large class alone?"</summary><div class="ans">When it's genuinely cohesive — a parser, a state machine, or a protocol implementation can be long because every part really does operate on the same state, and splitting it would scatter one algorithm across files. Also when it's stable: a class nobody has modified in two years is costing nothing, and refactoring it spends risk for no return. And when it's scheduled for replacement, since improving code on its way out is effort with no payoff. The deciding question is whether the size is actually hurting — are changes slow, do merges conflict, are bugs clustering there — rather than whether the number is large.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq18"><label for="c-lq18">Q18 · God class / SRP done</label></div>
+
+  <div class="part" id="lq19"><span class="pn">Q19</span><h3>Design the API of a service class</h3><p>"You're writing a library another team will use. Show me the interface."</p></div>
+
+  <div class="def">
+    <div class="lbl">What they're actually testing</div>
+    <p class="big">Whether you design from the <b>caller's point of view</b> — and whether you understand that a public API is a promise you can't easily take back.</p>
+    <div class="row"><div class="k">The rules that matter</div><div class="v"><b>Easy to use correctly, hard to use wrongly.</b> Make illegal states unrepresentable. Return types that can't be misread. Fail at compile time rather than at runtime, and at runtime rather than silently.</div></div>
+    <div class="row"><div class="k">The specific signals</div><div class="v">No boolean parameters — <code>transfer(a, b, 100, true)</code> is unreadable. No nulls as "not found" — return an <code>Optional</code> or a result type. Accept the narrowest type you need and return the most specific you can. Make objects immutable unless there's a reason not to.</div></div>
+    <div class="row"><div class="k">Interface Segregation</div><div class="v">Don't force a caller to depend on methods it doesn't use. A fat interface means every implementer writes stubs — and a stub is a Liskov violation waiting to be called.</div></div>
+    <div class="row"><div class="k">What loses marks</div><div class="v">Exposing internal collections directly, so callers can mutate your state. Leaking implementation types (a JPA entity, a vendor's response object) in the signature. Methods that take six parameters of the same type. No versioning story.</div></div>
+  </div>
+
+  <h4>1. The before and after</h4>
+  <div class="ascii"><b>BAD</b>
+  List&lt;Order&gt; getOrders(String userId, boolean includeCancelled,
+                       boolean sortDesc, int limit, String filter);
+  // returns null if none
+  // returns the internal mutable list
+
+  getOrders("u1", true, false, 10, null)   ← unreadable
+                                             at the call site
+
+<b>BETTER</b>
+  OrderPage findOrders(OrderQuery query);
+
+  OrderQuery.forUser(userId)
+            .includingCancelled()
+            .sortedBy(CREATED_DESC)
+            .limit(10)
+            .build();
+
+  → each option is named at the call site
+  → new options don't change the signature
+  → returns an empty page, never null
+  → returns an immutable view</div>
+
+  <h4>2. Make illegal states unrepresentable</h4>
+  <div class="ascii">BAD
+  class Transfer {
+      String fromAccount;   // might be null
+      String toAccount;     // might be null
+      double amount;        // might be negative
+      String currency;      // might not match
+  }
+  → every consumer re-validates, and one forgets
+
+BETTER
+  Money   — amount + currency together, never
+            negative, no floating point
+  Account — a validated identifier type, not a String
+  Transfer — a constructor that rejects invalid
+             combinations, so if you HOLD one,
+             it is valid
+
+→ validation happens ONCE, at the boundary
+→ the type system carries the guarantee</div>
+  <div class="key"><b>A <code>String</code> parameter accepts every string.</b> An <code>AccountId</code> type accepts only something that passed validation — so you can't pass a customer id where an account id belongs, which is a bug a String signature cannot prevent and a compiler can.</div>
+
+  <h4>3. Versioning — what you must say</h4>
+  <div class="ascii">public API = a promise
+
+  adding a method                  → safe
+  adding an optional field         → safe
+  adding a parameter               → BREAKING
+  changing a return type           → BREAKING
+  tightening validation            → BREAKING in effect,
+                                     even if it compiles
+
+→ overload rather than modify
+→ deprecate with a migration note, remove later
+→ never change behaviour silently under the
+  same signature</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"What's wrong with boolean parameters exactly?"</summary><div class="ans">They're unreadable at the call site and they usually indicate two different operations crammed into one. Nobody reading transfer(a, b, 100, true) knows what the true means without opening the method, and a second boolean makes it worse because now the order matters and swapping them compiles fine. The fixes are straightforward: separate methods with meaningful names, or an enum whose value is self-describing at the call site. The deeper point is that a boolean flag usually means the method branches into two behaviours, which is also why it's hard to name — so splitting it tends to simplify the implementation as well as the signature.</div></details>
+  <details class="qa"><summary>"Should everything be immutable?"</summary><div class="ans">Value objects, yes — money, identifiers, dates, configuration — because immutability makes them safe to share across threads, safe to use as map keys, and impossible to corrupt by passing them somewhere. Entities with a genuine lifecycle are different; an order that moves through states is naturally mutable, and forcing a copy on every transition can be more awkward than it's worth. The practical default is immutable unless there's a specific reason, with the reason usually being identity over time or performance in a hot path. The one place I wouldn't compromise is returned collections — handing out your internal list means any caller can modify your state, which is a bug waiting to be hard to find.</div></details>
+  <details class="qa"><summary>"Optional, null, or an exception for 'not found'?"</summary><div class="ans">Optional as a return type when absence is a normal outcome, because it forces the caller to acknowledge the case rather than discovering it at runtime. Null is the worst of the three since nothing in the signature says it can happen, and the failure arrives far from the cause. An exception is right when absence genuinely is exceptional — fetching an order by an id that the system itself just produced shouldn't quietly return empty. What I'd avoid is mixing conventions across one API, since the real cost of any of these choices is inconsistency: callers stop reading signatures carefully once the rules vary by method.</div></details>
+  <details class="qa"><summary>"How do you evolve this API without breaking callers?"</summary><div class="ans">By adding rather than changing. New methods and new optional fields are safe; new parameters and changed return types are not, and tightening validation breaks callers even though it compiles, which is the one people miss. A parameter object helps a lot here, because adding an option to a query object doesn't change any signature. For genuine breaks I'd overload and deprecate with a clear migration note, give consumers a release or two, then remove. And I'd treat behaviour as part of the contract — silently changing what a method does under the same signature is worse than a compile error, because nobody finds out until something is wrong in production.</div></details>
+  <details class="qa"><summary>"How do you decide what goes in the interface at all?"</summary><div class="ans">By what the caller needs, not by what the implementation has. The common failure is publishing every method the class happens to have, which turns internal details into a contract you then can't change. I'd start from the use cases — what will consumers actually do — and expose the smallest set that supports them, keeping everything else internal. Interface Segregation matters here too: if different consumers use disjoint subsets, that's two interfaces rather than one, because a fat interface forces every implementer to stub methods it doesn't support, and a stub that throws is a substitutability violation waiting to be called.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq19"><label for="c-lq19">Q19 · API design done</label></div>
+
+  <div class="part" id="lq20"><span class="pn">Q20</span><h3>How to run the LLD round itself</h3><p>The 45 minutes, start to finish — what to do, in what order, and what to say.</p></div>
+
+  <div class="def">
+    <div class="lbl">What the round is really scoring</div>
+    <p class="big">Not whether you produce a perfect class diagram, but whether <b>working with you would be pleasant and productive</b> — do you ask, do you justify, do you take a hint, do you admit a trade-off.</p>
+    <div class="row"><div class="k">The time split that works</div><div class="v"><b>5 min</b> clarify and list requirements. <b>5 min</b> identify the core objects out loud. <b>15 min</b> class design with relationships. <b>10 min</b> the key flows, in code or pseudocode. <b>10 min</b> extensions and their cross-questions.</div></div>
+    <div class="row"><div class="k">The single biggest differentiator</div><div class="v"><b>Narrating the trade-off.</b> "I'm using an enum rather than a class hierarchy here because the types differ by data, not behaviour — if a type gets its own behaviour later, I'd switch." That one sentence is worth more than a bigger diagram.</div></div>
+    <div class="row"><div class="k">The recovery move</div><div class="v">When stuck: go back to the requirements and read them out. The objects are almost always the nouns and the methods the verbs, and saying so out loud restarts the conversation instead of leaving silence.</div></div>
+    <div class="row"><div class="k">What loses marks regardless of the design</div><div class="v">Silence while thinking. Jumping straight to code. Arguing with a hint. Patterns named without a reason. Not asking a single question. Claiming no trade-offs exist.</div></div>
+  </div>
+
+  <h4>1. The opening, word for word</h4>
+  <div class="ascii">"Before I design anything, let me confirm the scope.
+
+ I'm assuming we need [X, Y, Z] and NOT [A, B] —
+ is that right?
+
+ Are there extensions you'd like me to keep in
+ mind, so I design for them now rather than
+ bolting them on?
+
+ Should I optimise for clarity or for an
+ interview-realistic level of completeness?"
+
+→ then WRITE the agreed requirements down where
+  you can both see them. you will refer back.</div>
+
+  <h4>2. The middle — the order to work in</h4>
+  <div class="ascii">1. NOUNS from the requirements → candidate classes
+   cross out the ones that are really fields
+   ("a Colour is not a class, it's a property")
+
+2. for each class: what does it OWN?
+   state and the invariants over that state
+
+3. relationships — and say WHICH kind
+   has-a (composition)  — part dies with the whole
+   has-a (aggregation)  — part lives independently
+   is-a  (inheritance)  — and justify it
+   uses-a (dependency)  — passed in, not held
+
+4. what VARIES? → that's a strategy/interface
+   ← this step is where most of the marks are
+
+5. then the main flow, step by step, in code</div>
+
+  <h4>3. The sentences that score</h4>
+  <div class="ascii">"I'd rather keep that simple for now and extend
+ it if we need to."
+ → judgement, not under-delivery
+
+"The trade-off here is X versus Y. I'm choosing
+ X because of Z. If Z changed, I'd choose Y."
+ → the single highest-value sentence in the round
+
+"That's a good point — I hadn't considered it.
+ It would change my design like this..."
+ → taking a hint well is explicitly scored
+
+"I'm not certain about that. My instinct is X,
+ for this reason — would you like me to work
+ through it?"
+ → honest uncertainty beats a confident wrong answer
+
+"Let me check: by 'handle concurrency' do you
+ mean within one process, or across servers?"
+ → the clarifying question that changes everything</div>
+
+  <h4>4. Reading the hint</h4>
+  <div class="warnbox"><b>When an interviewer asks "are you sure about that?", they are telling you something.</b> They are rarely testing your confidence — they have seen a problem. The right response is to re-examine the specific decision out loud, not to defend it and not to immediately abandon it. Saying "let me re-check that — if two threads call this, both could read the same value, so yes, that's a race" is exactly what they want. Defending it twice is how an otherwise good round fails.</div>
+
+  <h3 class="t">Cross-questions they will ask</h3>
+  <details class="qa"><summary>"How much code should you actually write in an LLD round?"</summary><div class="ans">Enough to make the design concrete, not a compiling implementation. Class skeletons with fields and method signatures carry almost all the information, and I'd write the full body only for the one or two methods where the logic is the point — the atomic booking attempt, the LRU eviction, the state transition. Spending twenty minutes writing getters is the classic way to run out of time before reaching the interesting part. I'd also ask, because interviewers differ on this: some want runnable code and will say so, and matching what they want is better than guessing.</div></details>
+  <details class="qa"><summary>"What if you don't know the domain — say it's a system you've never used?"</summary><div class="ans">Say so immediately and ask for the core flow in a sentence, because designing a system you've misunderstood is a guaranteed fail and it's entirely avoidable. Interviewers expect domain questions and they aren't scoring you on familiarity with their product. Once I have the main flow I'd restate it in my own words and confirm, which catches a misunderstanding in thirty seconds rather than twenty minutes. The failure mode here isn't lack of knowledge, it's pretending to have it and then building something that solves the wrong problem while the interviewer waits for you to notice.</div></details>
+  <details class="qa"><summary>"You're 30 minutes in and the design is wrong. What do you do?"</summary><div class="ans">Say it out loud and fix it, because noticing is itself a positive signal and quietly continuing with something you know is wrong is the worst available option. I'd name the specific problem, say what I'd change, and whether it's a local fix or a rework — and if it's a rework, ask whether they'd rather I do it or note it and continue, since that's their call on how to spend the remaining time. Interviewers are generally more interested in how you handle being wrong than in whether you were right first time, because that's the situation that actually recurs at work.</div></details>
+  <details class="qa"><summary>"How do you handle an interviewer who keeps adding requirements?"</summary><div class="ans">That's usually the real test rather than an accident — they're checking whether the design was extensible or whether each new requirement forces a rewrite. The good response is to say where the change lands before making it: this is a new strategy implementation, or this needs a new state, or this one genuinely cuts across and here's what it touches. If a requirement does break the design, saying so honestly is better than pretending it slots in, and explaining what you'd restructure shows you understand your own design's limits. I'd also keep confirming priority, since late requirements sometimes replace earlier ones rather than adding to them.</div></details>
+  <details class="qa"><summary>"What separates a hire from a strong hire in this round?"</summary><div class="ans">A hire produces a reasonable design that works. A strong hire does that while making the reasoning visible — stating the trade-off before being asked, naming what they deliberately left out, anticipating the extension question and designing the seam for it. The other difference is handling pressure: a strong candidate treats a challenge to their design as information and re-examines the specific decision, rather than defending or collapsing. And they finish — a complete design at a sensible level of detail beats a beautiful fragment, because shipping something whole under a time constraint is what the job actually is.</div></details>
+
+  <div class="done-row"><input type="checkbox" id="c-lq20"><label for="c-lq20">Q20 · Running the LLD round done</label></div>
+</section>
+
+</main>
+</div>
+
+<script>
+const CHAPTERS=[
+ {id:'r1',t:'Object Design Classics',sub:['lq1','lq2','lq3','lq4','lq5']},
+ {id:'r2',t:'Real Product Design',sub:['lq6','lq7','lq8','lq9','lq10']},
+ {id:'r3',t:'Principles, Patterns and Judgement',sub:['lq11','lq12','lq13','lq14','lq15']},
+ {id:'r4',t:'Code Quality and the Round Itself',sub:['lq16','lq17','lq18','lq19','lq20']}
+];
+const UNITS=CHAPTERS.flatMap(c=>c.sub||[c.id]);
+const KEY='lld-iv-progress';
+const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+
+function render(){
+  let done=0;
+  UNITS.forEach(id=>{
+    const on=!!state[id];
+    if(on) done++;
+    const box=document.getElementById('c-'+id); if(box) box.checked=on;
+    const nv=document.getElementById('nav-'+id); if(nv) nv.classList.toggle('done',on);
+    const ch=document.getElementById('chip-'+id); if(ch) ch.classList.toggle('done',on);
+  });
+  CHAPTERS.filter(c=>c.sub).forEach(c=>{
+    const nv=document.getElementById('nav-'+c.id);
+    if(nv) nv.classList.toggle('done',c.sub.every(s=>state[s]));
+  });
+  const pct=Math.round(done/UNITS.length*100);
+  document.getElementById('pbar').style.width=pct+'%';
+  document.getElementById('ppct').textContent=pct+'%';
+  document.getElementById('pcount').textContent=done+' / '+UNITS.length+' topics';
+}
+UNITS.forEach(id=>{
+  const box=document.getElementById('c-'+id);
+  if(box) box.addEventListener('change',e=>{
+    state[id]=e.target.checked;
+    localStorage.setItem(KEY,JSON.stringify(state));
+    render(); push();
+  });
+});
+function resetAll(){localStorage.removeItem(KEY);Object.keys(state).forEach(k=>delete state[k]);render();}
+const SYNC='lld-iv-progress-sync-id';
+const bitsNow=()=>UNITS.map(id=>state[id]?'1':'0').join('');
+function applyBits(bits){
+  if(bits.length!==UNITS.length) return false;
+  UNITS.forEach((id,i)=>{ if(bits[i]==='1') state[id]=true; else delete state[id]; });
+  localStorage.setItem(KEY,JSON.stringify(state)); render(); return true;
+}
+function push(){
+  const id=localStorage.getItem(SYNC); if(!id) return;
+  fetch('/api/progress?code='+id,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({bits:bitsNow()})}).catch(()=>{});
+}
+async function pull(){
+  const id=localStorage.getItem(SYNC); if(!id) return;
+  try{
+    const r=await fetch('/api/progress?code='+id);
+    const {bits}=await r.json();
+    if(bits) applyBits(bits); else push();
+  }catch(e){}
+}
+function syncProgress(){
+  let id=localStorage.getItem(SYNC);
+  if(id){
+    const inp=prompt('Syncing with code:\n\n'+id+'\n\nUse this same code on your other device.\nTo switch, paste a different code. Leave blank to stop syncing.',id);
+    if(inp===null) return;
+    if(!inp.trim()){localStorage.removeItem(SYNC);alert('Sync off. Progress stays on this device.');return;}
+    id=inp.trim().toLowerCase();
+  }else{
+    const suggested=Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10);
+    const inp=prompt('Turn on sync across devices.\n\nPress OK to use this new code, or paste the code from your other device:',suggested);
+    if(inp===null) return;
+    id=inp.trim().toLowerCase();
+  }
+  if(!/^[a-z0-9]{8,64}$/.test(id)){alert('Code must be 8-64 letters/numbers');return;}
+  localStorage.setItem(SYNC,id);
+  pull().then(()=>alert('Sync on.\n\nYour code:\n'+id+'\n\nEnter this code on your other device.'));
+}
+render(); pull();
+</script>
+<script src="auth-sync.js"></script>
+</body>
+</html>
+
+</html>
