@@ -26602,57 +26602,47 @@ public:
             <button type="button" class="ct-btn active" onclick="switchCode('a2z-implement-lower-bound', 'opt', this)">⚡ Optimal C++ (O(log N))</button>
             <button type="button" class="ct-btn" onclick="switchCode('a2z-implement-lower-bound', 'brute', this)">🐢 Brute Force C++ (O(N²))</button>
           </div>
-          <pre class="code-pane active" id="code-opt-a2z-implement-lower-bound"><code>/*
-QUESTION:
-Given a sorted array arr[] of size N without duplicates, and given a value x. Floor of x is defined as the largest element K in arr[] such that K is smaller than or equal to x. Find the index of K (0-based indexing).
+          <pre class="code-pane active" id="code-opt-a2z-implement-lower-bound"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
 
-Example 1:
-Input:
-N = 7, x = 0
-arr[] = {1,2,8,10,11,12,19}
-Output: -1
-Explanation: No element less than 0 is found. So the output is &quot;-1&quot;.
-
-Example 2:
-Input:
-N = 7, x = 5
-arr[] = {1,2,8,10,11,12,19}
-Output: 1
-Explanation: Largest number less than 5 is 2 (i.e K = 2), whose index is 1 (0-based indexing).
-
-APPROACH:
-- Initialize low as 0 and high as N-1.
-- Iterate using a while loop until low is less than or equal to high.
-- Calculate the mid index using mid = low + (high - low) / 2.
-- Check if the element at mid index is less than or equal to x.
-  - If true, update the answer as mid and move the low pointer to mid+1 to search for a larger element.
-  - If false, update the high pointer to mid-1 to search in the lower half of the array.
-- Finally, return the answer.
-
-CODE:
-*/
-
-int findFloor(vector&lt;long long&gt; v, long long n, long long x) {
-    long long low = 0, high = n - 1;
-    int ans = -1;
-    while (low &lt;= high) {
-        long long mid = low + (high - low) / 2;
-        if (v[mid] &lt;= x) {
+// Lower Bound: smallest index i such that arr[i] &gt;= x (or n if none exists)
+int lowerBound(const vector&lt;int&gt;&amp; arr, int x) {
+    int n = arr.size();
+    int lo = 0, hi = n - 1, ans = n;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] &gt;= x) {
             ans = mid;
-            low = mid + 1;
+            hi = mid - 1;
         } else {
-            high = mid - 1;
+            lo = mid + 1;
         }
     }
     return ans;
 }
 
-// TIME COMPLEXITY: O(log N)
-// SPACE COMPLEXITY: O(1)</code></pre>
-          <pre class="code-pane" id="code-brute-a2z-implement-lower-bound"><code>// Brute Force Idea for: Implement Lower Bound
-// 1. Enumerate all valid subproblems / pairs directly.
-// 2. Verify small test cases &amp; boundary conditions.
-// 3. Optimize redundant work using the Optimal C++ tab.</code></pre>
+int main() {
+    vector&lt;int&gt; a = {1, 2, 2, 3, 5, 8};
+    cout &lt;&lt; lowerBound(a, 2) &lt;&lt; &quot; &quot; &lt;&lt; lowerBound(a, 4) &lt;&lt; &quot; &quot; &lt;&lt; lowerBound(a, 10) &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
+          <pre class="code-pane" id="code-brute-a2z-implement-lower-bound"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int lowerBoundBrute(const vector&lt;int&gt;&amp; arr, int x) {
+    for (int i = 0; i &lt; (int)arr.size(); ++i) {
+        if (arr[i] &gt;= x) return i;
+    }
+    return arr.size();
+}
+
+int main() {
+    vector&lt;int&gt; a = {1, 2, 2, 3, 5, 8};
+    cout &lt;&lt; lowerBoundBrute(a, 2) &lt;&lt; &quot; &quot; &lt;&lt; lowerBoundBrute(a, 4) &lt;&lt; &quot; &quot; &lt;&lt; lowerBoundBrute(a, 10) &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
         </div>
 
         <div class="pitfall">
@@ -26721,79 +26711,47 @@ int findFloor(vector&lt;long long&gt; v, long long n, long long x) {
             <button type="button" class="ct-btn active" onclick="switchCode('a2z-implement-upper-bound', 'opt', this)">⚡ Optimal C++ (O(NlogN))</button>
             <button type="button" class="ct-btn" onclick="switchCode('a2z-implement-upper-bound', 'brute', this)">🐢 Brute Force C++ (O(N²))</button>
           </div>
-          <pre class="code-pane active" id="code-opt-a2z-implement-upper-bound"><code>/*
-QUESTION:
-Given an unsorted array Arr[] of N integers and an integer X, find floor and ceiling of X in Arr[0..N-1].
+          <pre class="code-pane active" id="code-opt-a2z-implement-upper-bound"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
 
-Floor of X is the largest element which is smaller than or equal to X. Floor of X doesn’t exist if X is smaller than the smallest element of Arr[].
-
-Ceil of X is the smallest element which is greater than or equal to X. Ceil of X doesn’t exist if X is greater than the greatest element of Arr[].
-
-Example:
-
-Input:
-N = 8, X = 7
-Arr[] = {5, 6, 8, 9, 6, 5, 5, 6}
-Output: 6 8
-Explanation:
-Floor of 7 is 6 and ceil of 7 is 8.
-
-APPROACH:
-1. Sort the array in ascending order.
-2. Use binary search to find the floor and ceil values.
-3. The floor value is the largest element smaller than or equal to X, and the ceil value is the smallest element greater than or equal to X.
-4. If the floor or ceil values are not found, set them to -1.
-
-CODE:
-*/
-
-int lowerbound(int arr[], int n, int x){
-    int low = 0, high = n-1;
-    int ans = -1;
-    while(low&lt;=high){
-        int mid = low+(high-low)/2;
-        if(arr[mid]&lt;=x){
+// Upper Bound: smallest index i such that arr[i] &gt; x (or n if none exists)
+int upperBound(const vector&lt;int&gt;&amp; arr, int x) {
+    int n = arr.size();
+    int lo = 0, hi = n - 1, ans = n;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] &gt; x) {
             ans = mid;
-            low = mid+1;
-        }
-        else{
-            high = mid-1;
+            hi = mid - 1;
+        } else {
+            lo = mid + 1;
         }
     }
-    if(ans!=-1) ans = arr[ans];
     return ans;
 }
 
-int upperbound(int arr[], int n, int x){
-    int low = 0, high = n-1;
-    int ans = -1;
-    while(low&lt;=high){
-        int mid = low+(high-low)/2;
-        if(arr[mid]&gt;=x){
-            ans = mid;
-            high = mid-1;
-        }
-        else{
-            low = mid+1;
-        }
+int main() {
+    vector&lt;int&gt; a = {1, 2, 2, 3, 5, 8};
+    cout &lt;&lt; upperBound(a, 2) &lt;&lt; &quot; &quot; &lt;&lt; upperBound(a, 4) &lt;&lt; &quot; &quot; &lt;&lt; upperBound(a, 8) &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
+          <pre class="code-pane" id="code-brute-a2z-implement-upper-bound"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int upperBoundBrute(const vector&lt;int&gt;&amp; arr, int x) {
+    for (int i = 0; i &lt; (int)arr.size(); ++i) {
+        if (arr[i] &gt; x) return i;
     }
-    if(ans!=-1) ans = arr[ans];
-    return ans;
+    return arr.size();
 }
 
-pair&lt;int, int&gt; getFloorAndCeil(int arr[], int n, int x) {
-    sort(arr,arr+n);
-    int Floor = lowerbound(arr,n,x);
-    int Ceil = upperbound(arr,n,x);
-    return {Floor,Ceil};
-}
-
-// TIME COMPLEXITY: O(NlogN)
-// SPACE COMPLEXITY: O(1)</code></pre>
-          <pre class="code-pane" id="code-brute-a2z-implement-upper-bound"><code>// Brute Force Idea for: Implement Upper Bound
-// 1. Enumerate all valid subproblems / pairs directly.
-// 2. Verify small test cases &amp; boundary conditions.
-// 3. Optimize redundant work using the Optimal C++ tab.</code></pre>
+int main() {
+    vector&lt;int&gt; a = {1, 2, 2, 3, 5, 8};
+    cout &lt;&lt; upperBoundBrute(a, 2) &lt;&lt; &quot; &quot; &lt;&lt; upperBoundBrute(a, 4) &lt;&lt; &quot; &quot; &lt;&lt; upperBoundBrute(a, 8) &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
         </div>
 
         <div class="pitfall">
@@ -26862,74 +26820,54 @@ pair&lt;int, int&gt; getFloorAndCeil(int arr[], int n, int x) {
             <button type="button" class="ct-btn active" onclick="switchCode('a2z-count-occurrences-of-a-number-in-a-sorted-array-', 'opt', this)">⚡ Optimal C++ (O(log n))</button>
             <button type="button" class="ct-btn" onclick="switchCode('a2z-count-occurrences-of-a-number-in-a-sorted-array-', 'brute', this)">🐢 Brute Force C++ (O(N²))</button>
           </div>
-          <pre class="code-pane active" id="code-opt-a2z-count-occurrences-of-a-number-in-a-sorted-array-"><code>/*
-QUESTION:
-There is an integer array nums sorted in non-decreasing order (not necessarily with distinct values).
+          <pre class="code-pane active" id="code-opt-a2z-count-occurrences-of-a-number-in-a-sorted-array-"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
 
-Before being passed to your function, nums is rotated at an unknown pivot index k (0 &lt;= k &lt; nums.length) such that the resulting array is [nums[k], nums[k+1], ..., nums[n-1], nums[0], nums[1], ..., nums[k-1]] (0-indexed). For example, [0,1,2,4,4,4,5,6,6,7] might be rotated at pivot index 5 and become [4,5,6,6,7,0,1,2,4,4].
-
-Given the array nums after the rotation and an integer target, return true if target is in nums, or false if it is not in nums.
-
-You must decrease the overall operation steps as much as possible.
-
-Example 1:
-Input: nums = [2,5,6,0,0,1,2], target = 0
-Output: true
-
-Example 2:
-Input: nums = [2,5,6,0,0,1,2], target = 3
-Output: false
-*/
-
-/*
-APPROACH:
-We can modify the standard binary search algorithm to search for the target element.
-1. Initialize low = 0 and high = nums.size() - 1.
-2. While low &lt;= high, calculate mid = low + (high - low) / 2.
-3. If nums[mid] equals the target, return true.
-4. If nums[mid] is equal to nums[low], we are in a situation where we can&#x27;t determine which part of the array is sorted.
-   In this case, we increment low and decrement high to skip the duplicate elements.
-5. If the left part of the array from low to mid is sorted, check if the target lies within this range.
-   If so, update high = mid - 1. Otherwise, update low = mid + 1.
-6. If the right part of the array from mid to high is sorted, check if the target lies within this range.
-   If so, update low = mid + 1. Otherwise, update high = mid - 1.
-7. If the target is not found, return false.
-
-CODE:
-*/
-
-bool search(vector&lt;int&gt;&amp; nums, int target) {
-    int low = 0, high = nums.size() - 1;
-    while (low &lt;= high) {
-        int mid = low + (high - low) / 2;
-        if (nums[mid] == target)
-            return true;
-        if (nums[mid] == nums[low] &amp;&amp; nums[mid] == nums[high]) {
-            low++;
-            high--;
-            continue;
-        }
-        if (nums[low] &lt;= nums[mid]) {
-            if (nums[low] &lt;= target &amp;&amp; target &lt;= nums[mid])
-                high = mid - 1;
-            else
-                low = mid + 1;
-        } else {
-            if (nums[mid] &lt;= target &amp;&amp; target &lt;= nums[high])
-                low = mid + 1;
-            else
-                high = mid - 1;
-        }
+int lowerBound(const vector&lt;int&gt;&amp; arr, int x) {
+    int lo = 0, hi = (int)arr.size() - 1, ans = arr.size();
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] &gt;= x) { ans = mid; hi = mid - 1; }
+        else lo = mid + 1;
     }
-    return false;
+    return ans;
 }
 
-// TIME COMPLEXITY: O(log n)
-// SPACE COMPLEXITY: O(1)</code></pre>
-          <pre class="code-pane" id="code-brute-a2z-count-occurrences-of-a-number-in-a-sorted-array-"><code>// Brute Force Idea for: Count occurrences of a number in a sorted array with duplicates
-// 1. Enumerate all valid subproblems / pairs directly.
-// 2. Verify small test cases &amp; boundary conditions.
-// 3. Optimize redundant work using the Optimal C++ tab.</code></pre>
+int upperBound(const vector&lt;int&gt;&amp; arr, int x) {
+    int lo = 0, hi = (int)arr.size() - 1, ans = arr.size();
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] &gt; x) { ans = mid; hi = mid - 1; }
+        else lo = mid + 1;
+    }
+    return ans;
+}
+
+int countOccurrences(const vector&lt;int&gt;&amp; arr, int x) {
+    return upperBound(arr, x) - lowerBound(arr, x);
+}
+
+int main() {
+    vector&lt;int&gt; a = {2, 2, 3, 3, 3, 3, 4};
+    cout &lt;&lt; countOccurrences(a, 3) &lt;&lt; &quot; &quot; &lt;&lt; countOccurrences(a, 5) &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
+          <pre class="code-pane" id="code-brute-a2z-count-occurrences-of-a-number-in-a-sorted-array-"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int countOccurrencesBrute(const vector&lt;int&gt;&amp; arr, int x) {
+    int cnt = 0;
+    for (int v : arr) if (v == x) cnt++;
+    return cnt;
+}
+
+int main() {
+    vector&lt;int&gt; a = {2, 2, 3, 3, 3, 3, 4};
+    cout &lt;&lt; countOccurrencesBrute(a, 3) &lt;&lt; &quot; &quot; &lt;&lt; countOccurrencesBrute(a, 5) &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
         </div>
 
         <div class="pitfall">
@@ -28543,30 +28481,67 @@ public:
             <button type="button" class="ct-btn active" onclick="switchCode('a2z-floor-ceil-in-sorted-array', 'opt', this)">⚡ Optimal C++ (O(log n))</button>
             <button type="button" class="ct-btn" onclick="switchCode('a2z-floor-ceil-in-sorted-array', 'brute', this)">🐢 Brute Force C++ (O(N²))</button>
           </div>
-          <pre class="code-pane active" id="code-opt-a2z-floor-ceil-in-sorted-array"><code>int search(vector&lt;int&gt;&amp; nums, int target) {
-    int low = 0, high = nums.size() - 1;
-    while (low &lt;= high) {
-        int mid = low + (high - low) / 2;
-        if (nums[mid] == target)
-            return mid;
-        else if (nums[mid] &gt; target)
-            high = mid - 1;
-        else
-            low = mid + 1;
+          <pre class="code-pane active" id="code-opt-a2z-floor-ceil-in-sorted-array"><code>#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+// Floor: largest element &lt;= x | Ceil: smallest element &gt;= x (-1 if absent)
+pair&lt;int, int&gt; getFloorAndCeil(const vector&lt;int&gt;&amp; arr, int x) {
+    int n = arr.size();
+    int lo = 0, hi = n - 1, fl = -1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] &lt;= x) {
+            fl = arr[mid];
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
     }
-    return -1;
+
+    lo = 0, hi = n - 1;
+    int cl = -1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] &gt;= x) {
+            cl = arr[mid];
+            hi = mid - 1;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    return {fl, cl};
 }
 
+int main() {
+    vector&lt;int&gt; a = {3, 4, 4, 7, 8, 10};
+    auto [f1, c1] = getFloorAndCeil(a, 5);
+    auto [f2, c2] = getFloorAndCeil(a, 8);
+    cout &lt;&lt; f1 &lt;&lt; &quot; &quot; &lt;&lt; c1 &lt;&lt; &quot; | &quot; &lt;&lt; f2 &lt;&lt; &quot; &quot; &lt;&lt; c2 &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
+          <pre class="code-pane" id="code-brute-a2z-floor-ceil-in-sorted-array"><code>#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+using namespace std;
 
-// TIME COMPLEXITY: O(log n)
-// - The algorithm divides the search space in half at each step, resulting in a logarithmic time complexity.
+pair&lt;int, int&gt; getFloorAndCeilBrute(const vector&lt;int&gt;&amp; arr, int x) {
+    int fl = -1, cl = -1;
+    for (int v : arr) {
+        if (v &lt;= x) fl = v;
+        if (v &gt;= x &amp;&amp; cl == -1) cl = v;
+    }
+    return {fl, cl};
+}
 
-// SPACE COMPLEXITY: O(1)
-// - The algorithm uses a constant amount of extra space for the variables.</code></pre>
-          <pre class="code-pane" id="code-brute-a2z-floor-ceil-in-sorted-array"><code>// Brute Force Idea for: Floor/Ceil in Sorted Array
-// 1. Enumerate all valid subproblems / pairs directly.
-// 2. Verify small test cases &amp; boundary conditions.
-// 3. Optimize redundant work using the Optimal C++ tab.</code></pre>
+int main() {
+    vector&lt;int&gt; a = {3, 4, 4, 7, 8, 10};
+    auto [f1, c1] = getFloorAndCeilBrute(a, 5);
+    auto [f2, c2] = getFloorAndCeilBrute(a, 8);
+    cout &lt;&lt; f1 &lt;&lt; &quot; &quot; &lt;&lt; c1 &lt;&lt; &quot; | &quot; &lt;&lt; f2 &lt;&lt; &quot; &quot; &lt;&lt; c2 &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
         </div>
 
         <div class="pitfall">
@@ -30227,7 +30202,7 @@ using namespace std;
 class Solution {
 public:
     vector&lt;int&gt; findPeakGrid(vector&lt;vector&lt;int&gt;&gt;&amp; mat) {
-        vector&lt;int&gt; ans = {1, 1};
+        vector&lt;int&gt; ans = {-1, -1};
         int n = mat.size();
         int m = mat[0].size();
 
