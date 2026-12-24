@@ -41,6 +41,326 @@
   const DAILY_TARGET_KEY = 'sd-daily-target';
   const DAILY_TRACKED_KEY = 'sd-daily-tracked-courses';
   const isFileProtocol = location.protocol === 'file:';
+  const currentFile = (location.pathname.split('/').pop() || '').toLowerCase();
+  const currentCourseMeta = COURSES.find((c) => c.href === currentFile) || null;
+  const GOOGLE_ICON_SVG = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+
+  // Immediately lock the page before paint so protected content does not flash
+  let gateEl = null;
+  let gateFbRef = null;
+  let gateStylesInjected = false;
+
+  function injectGateStyles() {
+    if (gateStylesInjected) return;
+    gateStylesInjected = true;
+    const st = document.createElement('style');
+    st.id = 'sd-auth-gate-style';
+    st.textContent = `
+      html.sd-locked, html.sd-locked body {
+        overflow: hidden !important;
+        height: 100vh !important;
+      }
+      html.sd-locked body > *:not(#sd-auth-gate) {
+        visibility: hidden !important;
+        pointer-events: none !important;
+        user-select: none !important;
+      }
+      #sd-auth-gate {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483646;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background:
+          radial-gradient(1200px 700px at 15% -10%, #1b2450 0%, transparent 60%),
+          radial-gradient(900px 600px at 90% 110%, #2a1b47 0%, transparent 55%),
+          #0b1020;
+        color: #e8ecff;
+        font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+        opacity: 1;
+        transition: opacity .22s ease;
+      }
+      #sd-auth-gate.sd-gate-hidden {
+        display: none !important;
+      }
+      .sd-gate-card {
+        width: min(460px, 100%);
+        background: rgba(21, 29, 59, .92);
+        border: 1px solid #2b3869;
+        border-radius: 24px;
+        padding: 34px 30px 28px;
+        text-align: center;
+        box-shadow: 0 24px 72px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
+        backdrop-filter: blur(12px);
+      }
+      .sd-gate-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        color: #6ee7ff;
+        background: rgba(110, 231, 255, .1);
+        border: 1px solid rgba(110, 231, 255, .32);
+        border-radius: 999px;
+        padding: 4px 12px;
+        margin-bottom: 18px;
+      }
+      .sd-gate-icon {
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 14px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        background: linear-gradient(135deg, rgba(110, 231, 255, .16), rgba(167, 139, 250, .18));
+        border: 1px solid rgba(110, 231, 255, .35);
+      }
+      .sd-gate-title {
+        margin: 0 0 8px;
+        font-size: 24px;
+        line-height: 1.25;
+        letter-spacing: -.3px;
+        background: linear-gradient(120deg, #6ee7ff, #a78bfa);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .sd-gate-sub {
+        margin: 0 0 22px;
+        color: #9aa6d6;
+        font-size: 14.2px;
+        line-height: 1.55;
+      }
+      .sd-gate-course {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 0 18px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: #0e1429;
+        border: 1px solid #26305c;
+        color: #e8ecff;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .sd-gate-btn {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        border: 1px solid #6ee7ff99;
+        background: linear-gradient(135deg, #1b2852, #232056);
+        color: #ffffff;
+        font: 700 15px/1.2 inherit;
+        cursor: pointer;
+        transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+      }
+      .sd-gate-btn:hover:not(:disabled) {
+        transform: translateY(-1px);
+        border-color: #6ee7ff;
+        box-shadow: 0 10px 26px rgba(110, 231, 255, .18);
+      }
+      .sd-gate-btn:disabled {
+        opacity: .65;
+        cursor: wait;
+      }
+      .sd-gate-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #9aa6d6;
+        font-size: 13.5px;
+        padding: 8px 0 2px;
+      }
+      .sd-gate-spinner {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid #2b3869;
+        border-top-color: #6ee7ff;
+        animation: sdGateSpin .75s linear infinite;
+      }
+      @keyframes sdGateSpin { to { transform: rotate(360deg); } }
+      .sd-gate-err {
+        margin-top: 14px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(248, 113, 113, .12);
+        border: 1px solid rgba(248, 113, 113, .38);
+        color: #fecaca;
+        font-size: 12.8px;
+        line-height: 1.45;
+        text-align: left;
+      }
+      .sd-gate-meta {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid #26305c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #9aa6d6;
+      }
+      .sd-gate-meta a {
+        color: #6ee7ff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .sd-gate-meta a:hover { text-decoration: underline; }
+      .sd-gate-code {
+        background: #0e1429;
+        border: 1px solid #26305c;
+        border-radius: 6px;
+        padding: 1px 6px;
+        color: #6ee7ff;
+        font-size: 12px;
+      }
+    `;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function ensureGateElement() {
+    injectGateStyles();
+    if (gateEl && gateEl.isConnected) return gateEl;
+    gateEl = document.getElementById('sd-auth-gate');
+    if (!gateEl) {
+      gateEl = document.createElement('div');
+      gateEl.id = 'sd-auth-gate';
+      gateEl.setAttribute('role', 'dialog');
+      gateEl.setAttribute('aria-modal', 'true');
+      gateEl.setAttribute('aria-label', 'Sign in required');
+      (document.body || document.documentElement).appendChild(gateEl);
+    }
+    return gateEl;
+  }
+
+  function setSiblingsInert(locked) {
+    if (!document.body) return;
+    Array.from(document.body.children).forEach((child) => {
+      if (child.id === 'sd-auth-gate') return;
+      if (locked) {
+        child.setAttribute('inert', '');
+        child.setAttribute('aria-hidden', 'true');
+      } else {
+        child.removeAttribute('inert');
+        child.removeAttribute('aria-hidden');
+      }
+    });
+  }
+
+  function setDrawerClosedIfPresent() {
+    const bd = document.getElementById('sd-profile-backdrop');
+    const dr = document.getElementById('sd-profile-drawer');
+    if (bd) bd.classList.remove('open');
+    if (dr) dr.classList.remove('open');
+  }
+
+  function bindGoogleSignIn(btn, fb, onError) {
+    if (!btn || !fb) return;
+    btn.onclick = async () => {
+      btn.disabled = true;
+      try {
+        await fb.authMod.signInWithPopup(fb.auth, fb.provider);
+      } catch (err) {
+        const code = err && err.code ? err.code : '';
+        if (code === 'auth/popup-blocked') {
+          try {
+            await fb.authMod.signInWithRedirect(fb.auth, fb.provider);
+            return;
+          } catch (redirErr) {
+            btn.disabled = false;
+            onError('Sign-in popup was blocked and redirect failed: ' + (redirErr.message || redirErr.code || 'Unknown error'));
+            return;
+          }
+        }
+        btn.disabled = false;
+        if (code === 'auth/unauthorized-domain') {
+          onError('This domain (' + location.hostname + ') is not authorized yet. Add it under Firebase Console → Authentication → Settings → Authorized domains.');
+        } else if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
+          onError('Sign-in failed: ' + (err.message || code || 'Please try again.'));
+        }
+      }
+    };
+  }
+
+  function lockPage(mode, fb, message) {
+    if (fb) gateFbRef = fb;
+    const el = ensureGateElement();
+    document.documentElement.classList.add('sd-locked');
+    setDrawerClosedIfPresent();
+    setSiblingsInert(true);
+    el.classList.remove('sd-gate-hidden');
+
+    const title = currentCourseMeta ? 'Sign in to unlock this course' : 'Sign in to access the hub';
+    const sub = currentCourseMeta
+      ? 'This course is protected. Sign in with Google to view all chapters, labs, and sync your daily progress.'
+      : 'All 15 courses, 1,284 topics, interactive labs, and your Daily Target Calendar are locked until you sign in with Google.';
+    const courseBadge = currentCourseMeta
+      ? `<div class="sd-gate-course"><span>${currentCourseMeta.icon}</span><span>${escapeHtml(currentCourseMeta.title)}</span></div>`
+      : '';
+    const backLink = currentCourseMeta ? `<a href="index.html">← Back to Hub</a>` : '';
+
+    let actionHtml = '';
+    if (mode === 'loading') {
+      actionHtml = `<div class="sd-gate-status"><span class="sd-gate-spinner" aria-hidden="true"></span><span>${escapeHtml(message || 'Checking sign-in session...')}</span></div>`;
+    } else if (mode === 'file') {
+      actionHtml = `<div class="sd-gate-err">Google Sign-In cannot run from a local <code class="sd-gate-code">file://</code> URL. Open this site over <code class="sd-gate-code">http://localhost</code> or the live HTTPS URL to sign in and unlock content.</div>`;
+    } else if (mode === 'error') {
+      actionHtml = `<button type="button" class="sd-gate-btn" id="sd-gate-retry">Retry Connection</button>` +
+        (message ? `<div class="sd-gate-err">${escapeHtml(message)}</div>` : '');
+    } else {
+      actionHtml = `<button type="button" class="sd-gate-btn" id="sd-gate-google">${GOOGLE_ICON_SVG}<span>Continue with Google</span></button>` +
+        (message ? `<div class="sd-gate-err">${escapeHtml(message)}</div>` : '');
+    }
+
+    el.innerHTML = `
+      <div class="sd-gate-card">
+        <div class="sd-gate-badge">🔒 Members Only</div>
+        <div class="sd-gate-icon">${currentCourseMeta ? currentCourseMeta.icon : '🔐'}</div>
+        <h1 class="sd-gate-title">${escapeHtml(title)}</h1>
+        <p class="sd-gate-sub">${escapeHtml(sub)}</p>
+        ${courseBadge}
+        ${actionHtml}
+        <div class="sd-gate-meta">
+          <span>☁️ Synced via Google &amp; Firestore</span>
+          ${backLink}
+        </div>
+      </div>
+    `;
+
+    const googleBtn = document.getElementById('sd-gate-google');
+    if (googleBtn && gateFbRef) {
+      bindGoogleSignIn(googleBtn, gateFbRef, (errMsg) => lockPage('signed-out', gateFbRef, errMsg));
+    }
+    const retryBtn = document.getElementById('sd-gate-retry');
+    if (retryBtn) {
+      retryBtn.onclick = () => location.reload();
+    }
+  }
+
+  function unlockPage() {
+    document.documentElement.classList.remove('sd-locked');
+    setSiblingsInert(false);
+    if (gateEl) gateEl.classList.add('sd-gate-hidden');
+  }
+
+  // Apply lock immediately as auth-sync.js executes
+  lockPage(isFileProtocol ? 'file' : 'loading', null, 'Checking sign-in session...');
+
 
   function escapeHtml(str) {
     return String(str || '')
@@ -270,6 +590,11 @@
       const db = fsMod.getFirestore(app);
       const provider = new authMod.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
+      try {
+        await authMod.getRedirectResult(auth);
+      } catch {
+        // ignore redirect result errors; onAuthStateChanged handles state
+      }
 
       let analytics = null;
       try {
@@ -633,18 +958,18 @@
     function renderSignedOut(fb, noticeMsg) {
       currentUser = null;
       const actionHtml = isFileProtocol
-        ? `<div class="sd-hint">Open on <code>http://localhost</code> or your deployed URL to sign in with Google. Local progress is active below.</div>`
+        ? `<div class="sd-hint">Open on <code>http://localhost</code> or the live HTTPS URL to sign in with Google.</div>`
         : `<button type="button" class="sd-btn" id="sd-btn-google" style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-color:#6ee7ff88;background:#1b2852">
-             <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+             ${GOOGLE_ICON_SVG}
              <span>Sign in with Google</span>
            </button>`;
 
       panel.innerHTML = `
         <div class="sd-user">
-          <div class="sd-avatar sd-avatar-fb">👤</div>
+          <div class="sd-avatar sd-avatar-fb">🔒</div>
           <div>
-            <div class="sd-uname">Guest Learner <span class="sd-sync-badge">Optional Sync</span></div>
-            <div class="sd-uemail">${escapeHtml(noticeMsg || 'All courses are open without login. Sign in to sync progress & calendar across devices.')}</div>
+            <div class="sd-uname">Sign in required <span class="sd-sync-badge warn">Locked</span></div>
+            <div class="sd-uemail">${escapeHtml(noticeMsg || 'Sign in with Google to unlock all courses and sync progress & calendar across devices.')}</div>
           </div>
         </div>
         <div class="sd-auth-actions">${actionHtml}</div>
@@ -657,20 +982,10 @@
 
       const btn = document.getElementById('sd-btn-google');
       if (btn && fb) {
-        btn.onclick = async () => {
-          btn.disabled = true;
-          try {
-            await fb.authMod.signInWithPopup(fb.auth, fb.provider);
-          } catch (err) {
-            btn.disabled = false;
-            const code = err && err.code ? err.code : '';
-            if (code === 'auth/unauthorized-domain') {
-              renderSignedOut(fb, 'Add this domain under Firebase Console → Authentication → Settings → Authorized domains.');
-            } else if (code !== 'auth/popup-closed-by-user') {
-              renderSignedOut(fb, 'Sign-in failed: ' + (err.message || code));
-            }
-          }
-        };
+        bindGoogleSignIn(btn, fb, (errMsg) => {
+          renderSignedOut(fb, errMsg);
+          lockPage('signed-out', fb, errMsg);
+        });
       }
     }
 
@@ -712,6 +1027,7 @@
     function renderSignedIn(fb, user) {
       currentFb = fb;
       currentUser = user;
+      unlockPage();
       panel.innerHTML = `
         <div class="sd-user">
           ${user.photoURL ? `<img class="sd-avatar" src="${escapeHtml(user.photoURL)}" alt="" referrerpolicy="no-referrer">` : '<div class="sd-avatar sd-avatar-fb">👤</div>'}
@@ -737,20 +1053,28 @@
 
     if (isFileProtocol) {
       renderSignedOut(null);
+      lockPage('file');
       return;
     }
 
-    renderSignedOut(null, 'Connecting to Firebase...');
+    renderSignedOut(null, 'Checking sign-in session...');
+    lockPage('loading', null, 'Checking sign-in session...');
     loadFirebase()
       .then((fb) => {
         currentFb = fb;
         fb.authMod.onAuthStateChanged(fb.auth, (user) => {
-          if (user) renderSignedIn(fb, user);
-          else renderSignedOut(fb);
+          if (user) {
+            renderSignedIn(fb, user);
+          } else {
+            renderSignedOut(fb);
+            lockPage('signed-out', fb);
+          }
         });
       })
       .catch(() => {
-        renderSignedOut(null, 'Offline mode — progress is saved locally in your browser.');
+        const msg = 'Could not load Google Sign-In. Check your internet connection or disable content blockers, then retry.';
+        renderSignedOut(null, msg);
+        lockPage('error', null, msg);
       });
   }
 
@@ -776,6 +1100,8 @@
       .sd-pill.warn .dot{background:#f87171}
       .sd-pill .dtgt{padding:3px 9px;border-radius:99px;background:#1b2852;color:#6ee7ff;border:1px solid #2b3869;font-size:11.5px;font-weight:700}
       .sd-pill .dtgt.hit{background:#12291f;color:#34d399;border-color:#1f5340}
+      .sd-pill .sd-logout{background:transparent;color:#9aa6d6;border:1px solid #2b3869;border-radius:99px;padding:2px 9px;font:600 11px/1.3 inherit;cursor:pointer;margin-left:2px}
+      .sd-pill .sd-logout:hover{color:#fca5a5;border-color:#f8717166}
     `;
     document.head.appendChild(style);
 
@@ -801,7 +1127,11 @@
         const av = activeUser.photoURL
           ? `<img src="${escapeHtml(activeUser.photoURL)}" alt="" referrerpolicy="no-referrer">`
           : '';
-        pill.innerHTML = `${av}<span class="dot"></span>${dtHtml}<span>${escapeHtml(statusText || '☁️ Synced')}</span><a href="index.html#daily-calendar">Calendar</a>`;
+        pill.innerHTML = `${av}<span class="dot"></span>${dtHtml}<span>${escapeHtml(statusText || '☁️ Synced')}</span><a href="index.html#daily-calendar">Calendar</a><button type="button" class="sd-logout" id="sd-pill-out">Log out</button>`;
+        const outBtn = document.getElementById('sd-pill-out');
+        if (outBtn && activeFb) {
+          outBtn.onclick = () => activeFb.authMod.signOut(activeFb.auth);
+        }
       } else {
         pill.innerHTML = `${dtHtml}<a href="index.html#daily-calendar" style="margin-left:2px">Calendar</a>`;
       }
@@ -887,8 +1217,12 @@
     }
 
     renderPill();
-    if (isFileProtocol) return;
+    if (isFileProtocol) {
+      lockPage('file');
+      return;
+    }
 
+    lockPage('loading', null, 'Checking sign-in session...');
     loadFirebase()
       .then((fb) => {
         activeFb = fb;
@@ -896,8 +1230,10 @@
           activeUser = user;
           if (!user) {
             renderPill();
+            lockPage('signed-out', fb);
             return;
           }
+          unlockPage();
           renderPill('Syncing...', 'busy');
           try {
             const docData = await pullUserDoc(fb, user);
@@ -929,7 +1265,10 @@
           }
         });
       })
-      .catch(() => renderPill('Offline (local)', 'warn'));
+      .catch(() => {
+        renderPill('Offline (local)', 'warn');
+        lockPage('error', null, 'Could not load Google Sign-In. Check your internet connection or disable content blockers, then retry.');
+      });
   }
 
   document.addEventListener('DOMContentLoaded', () => {

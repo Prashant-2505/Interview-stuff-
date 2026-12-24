@@ -1,6 +1,6 @@
 # System Design, Java, DSA, AI & Docker Mastery Hub
 
-An interactive, open-access interview preparation hub with **15 courses**, **1,284 topics**, **714+ interactive animations & labs**, optional Firebase Auth + Firestore cloud sync, and a **Course-Wise Daily Target & Streak Calendar**.
+An interactive interview preparation hub (gated by **Google Sign-In**) with **15 courses**, **1,284 topics**, **714+ interactive animations & labs**, Firebase Auth + Firestore cloud sync, and a **Course-Wise Daily Target & Streak Calendar**.
 
 ## Quick Start
 
