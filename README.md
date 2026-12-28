@@ -12,7 +12,7 @@ Open **http://localhost:8000** in your browser.
 
 ## V2 Resources (Tutor & Interactive Editions)
 - **HLD v2 (`english-v2.html`)** — 18 chapters, 176 topics, 40 interactive animations
-- **LLD v2 (`lld-v2.html`)** — 11 chapters, 56 topics, 16 interactive animations
+- **LLD v2 (`lld-v2.html`)** — 11 chapters, 53 topics, 16 interactive animations, 50 Without vs With Java 21 code comparisons
 - **Java OOP v2 (`java-oops-v2.html`)** — 8 chapters, 20 topics, 4 interactive labs
 - **Java + Spring Boot v2 (`java-spring-v2.html`)** — 9 chapters, 30 topics, 11 labs, Top 30 Q&A
 - **DSA v2 C++ (`dsa-v2.html`)** — 604 unique problems (Striver A2Z + AlgoMaster 300 + Blind 75), sorted Easy → Hard, 100% C++17/20, 604 animated dry runs
