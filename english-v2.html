@@ -389,6 +389,211 @@ th{background:var(--card2);color:var(--acc);font-weight:700}
   display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:1.2px;
   text-transform:uppercase;color:var(--acc2);margin-bottom:4px;
 }
+
+/* ===== HLD Deep 9-Section Lessons (.hdl-*) ===== */
+.hdl-wrap{display:flex;flex-direction:column;gap:14px;margin:14px 0 18px}
+.hdl-sec{
+  background:var(--bg2);border:1px solid var(--line);
+  border-left:4px solid var(--acc);border-radius:0 14px 14px 0;
+  padding:16px 18px;
+}
+.hdl-sec.sec-prob{border-left-color:var(--bad)}
+.hdl-sec.sec-sol{border-left-color:var(--good)}
+.hdl-sec.sec-warn{border-left-color:var(--warn)}
+.hdl-sec.sec-arch{border-left-color:var(--acc2)}
+.hdl-sec.sec-quiz{
+  border:1px solid var(--acc);border-left:4px solid var(--acc2);
+  background:linear-gradient(160deg,rgba(56,189,248,.07),var(--bg2) 60%);
+}
+.hdl-h{
+  display:flex;align-items:center;gap:10px;margin:0 0 10px;
+  font-size:17px;font-weight:800;color:var(--ink);line-height:1.35;
+}
+.hdl-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:26px;height:26px;padding:0 8px;border-radius:99px;
+  background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.4);
+  color:var(--acc);font-size:12.5px;font-weight:800;flex-shrink:0;
+}
+.sec-prob .hdl-num{background:rgba(251,113,133,.15);border-color:rgba(251,113,133,.4);color:var(--bad)}
+.sec-sol .hdl-num{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.4);color:var(--good)}
+.sec-warn .hdl-num{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.4);color:var(--warn)}
+.sec-arch .hdl-num,.sec-quiz .hdl-num{background:rgba(167,139,250,.16);border-color:rgba(167,139,250,.4);color:var(--acc2)}
+.hdl-sec p{margin:7px 0;color:var(--ink);font-size:15.5px;line-height:1.68}
+.hdl-sec ul{margin:7px 0;padding-left:22px}
+.hdl-sec li{margin:4px 0;font-size:15px;line-height:1.6}
+.hdl-sub{font-size:14.5px;font-weight:800;color:var(--acc);margin:14px 0 6px}
+
+/* Flow / Diagram Pre (explicitly resets global code border/bg!) */
+.hdl-pre{
+  margin:10px 0;padding:14px 16px;border-radius:12px;
+  background:var(--code-bg);border:1px solid var(--line);
+  overflow-x:auto;font-size:13.5px;line-height:1.5;
+  color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.hdl-pre code{
+  display:block;background:none;border:0;padding:0;border-radius:0;
+  color:inherit;font:inherit;white-space:pre;
+}
+
+/* Visual Compare (Before vs After) */
+.hdl-cmp{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px;margin:12px 0;
+}
+.hdl-cmp-card{
+  background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:14px;display:flex;flex-direction:column;gap:8px;
+}
+.hdl-cmp-card.bad{border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.06)}
+.hdl-cmp-card.good{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.06)}
+.hdl-cmp-card.accent{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.06)}
+.hdl-cmp-title{
+  font-size:12.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+  color:var(--muted);
+}
+.hdl-cmp-card.bad .hdl-cmp-title{color:var(--bad)}
+.hdl-cmp-card.good .hdl-cmp-title{color:var(--good)}
+.hdl-cmp-card.accent .hdl-cmp-title{color:var(--acc)}
+.hdl-cmp-cap{font-size:12.5px;color:var(--muted);font-style:italic;margin-top:2px}
+
+/* Node Cards (shards, replication pair, hot-key load) */
+.hdl-nodes{
+  display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;
+  gap:10px;margin:10px 0;
+}
+.hdl-node{
+  flex:1 1 120px;min-width:110px;text-align:center;
+  background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:11px 10px;display:flex;flex-direction:column;justify-content:center;gap:3px;
+}
+.hdl-node strong{font-size:14.5px;color:var(--ink)}
+.hdl-node span{font-size:12.5px;color:var(--muted)}
+.hdl-node.ok{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.08)}
+.hdl-node.warn{border-color:rgba(251,191,36,.65);background:rgba(251,191,36,.09)}
+.hdl-node.hot{
+  border-color:var(--bad);background:rgba(251,113,133,.14);
+  box-shadow:0 0 18px rgba(251,113,133,.25);
+}
+.hdl-node.primary{border-color:rgba(56,189,248,.65);background:rgba(56,189,248,.1)}
+.hdl-node.purple{border-color:rgba(167,139,250,.65);background:rgba(167,139,250,.1)}
+.hdl-badge{
+  display:inline-block;align-self:center;margin-top:3px;
+  padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;
+  letter-spacing:.5px;text-transform:uppercase;
+}
+.hdl-badge.hot{background:var(--bad);color:#fff}
+.hdl-badge.ok{background:rgba(52,211,153,.2);color:var(--good)}
+.hdl-badge.info{background:rgba(56,189,248,.2);color:var(--acc)}
+.hdl-arrow-h{
+  display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:800;color:var(--acc);padding:0 4px;
+  white-space:nowrap;
+}
+@media(max-width:600px){
+  .hdl-arrow-h{width:100%;padding:2px 0}
+}
+
+/* Layered Complete Architecture Stack */
+.hdl-stack{
+  display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0;
+}
+.hdl-layer{
+  width:100%;max-width:560px;text-align:center;
+  background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:11px 16px;
+}
+.hdl-layer strong{display:block;font-size:15px;color:var(--ink)}
+.hdl-layer span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.hdl-layer.l-top{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.09)}
+.hdl-layer.l-mid{border-color:rgba(167,139,250,.6);background:rgba(167,139,250,.09)}
+.hdl-layer.l-cache{border-color:rgba(251,191,36,.6);background:rgba(251,191,36,.09)}
+.hdl-layer.l-db{border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.09)}
+.hdl-layer.l-bad{border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.09)}
+.hdl-arrow-v{color:var(--acc);font-weight:900;font-size:15px;line-height:1}
+
+/* Comparison Table */
+.hdl-tbl-wrap{overflow-x:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line)}
+.hdl-tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+.hdl-tbl th,.hdl-tbl td{
+  padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;
+}
+.hdl-tbl th{
+  background:rgba(56,189,248,.11);color:var(--acc);
+  font-weight:800;font-size:13px;letter-spacing:.3px;
+}
+.hdl-tbl tr:last-child td{border-bottom:0}
+
+/* Callout / Important Note */
+.hdl-note{
+  margin:10px 0;padding:11px 14px;border-radius:10px;
+  border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);
+  font-size:14.5px;line-height:1.6;color:var(--ink);
+}
+.hdl-note.info{border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.08)}
+.hdl-note.good{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}
+.hdl-note b{color:var(--warn)}
+.hdl-note.info b{color:var(--acc)}
+.hdl-note.good b{color:var(--good)}
+
+/* Multi-Question Interactive Quiz */
+.hdl-quiz{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.hdl-q{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:13px 14px;transition:border-color .2s;
+}
+.hdl-q.correct{border-color:var(--good);background:rgba(52,211,153,.06)}
+.hdl-q.wrong{border-color:var(--bad);background:rgba(251,113,133,.06)}
+.hdl-q-text{font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px}
+.hdl-opts{display:flex;flex-direction:column;gap:6px}
+.hdl-opt{
+  display:flex;align-items:flex-start;gap:9px;cursor:pointer;
+  padding:8px 11px;border-radius:9px;border:1px solid var(--line);
+  background:var(--bg2);font-size:14.5px;line-height:1.45;transition:.15s;
+}
+.hdl-opt:hover{border-color:var(--acc)}
+.hdl-opt input{margin-top:3px;accent-color:var(--acc);flex-shrink:0}
+.hdl-opt.is-right{border-color:var(--good);background:rgba(52,211,153,.14);font-weight:700}
+.hdl-opt.is-wrong{border-color:var(--bad);background:rgba(251,113,133,.14)}
+.hdl-q-fb{
+  display:none;margin-top:8px;padding:8px 11px;border-radius:8px;
+  font-size:13.5px;line-height:1.5;background:rgba(56,189,248,.08);
+  border-left:3px solid var(--acc);color:var(--ink);
+}
+.hdl-q-fb.show{display:block}
+.hdl-q.correct .hdl-q-fb{border-left-color:var(--good);background:rgba(52,211,153,.1)}
+.hdl-q.wrong .hdl-q-fb{border-left-color:var(--bad);background:rgba(251,113,133,.1)}
+.hdl-quiz-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px;
+}
+.hdl-submit{
+  padding:10px 18px;border-radius:10px;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#081020;font-weight:800;font-size:14px;transition:.15s;
+}
+.hdl-submit:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.hdl-reset{
+  padding:9px 15px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted);font-weight:700;font-size:13.5px;
+  cursor:pointer;
+}
+.hdl-reset:hover{border-color:var(--acc);color:var(--ink)}
+.hdl-score{font-size:14px;font-weight:800;color:var(--acc)}
+
+/* Final Memory Rule */
+.hdl-memory{
+  margin-top:14px;padding:14px 16px;border-radius:12px;
+  border:1.5px solid rgba(52,211,153,.5);
+  background:linear-gradient(135deg,rgba(52,211,153,.09),rgba(56,189,248,.07));
+}
+.hdl-memory-title{
+  font-size:12.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;
+  color:var(--good);margin-bottom:6px;
+}
+.hdl-memory ul{margin:0;padding-left:20px}
+.hdl-memory li{margin:4px 0;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.hdl-memory p{margin:4px 0;font-size:14.5px;line-height:1.6;color:var(--ink)}
+
 </style>
 <style id="sd-prelock">html:not(.sd-auth-ok){background:#0b1020!important}html:not(.sd-auth-ok),html:not(.sd-auth-ok) body{overflow:hidden!important}html:not(.sd-auth-ok) body>*:not(#sd-auth-gate){visibility:hidden!important;pointer-events:none!important}</style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -3820,7 +4025,7 @@ DELETE /v1/orders/55</div>
   </div>
   
   <article class="topic" id="k-what">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 8.1 of 7</span>
         <span class="lvl lvl-beg">Beginner</span>
@@ -3828,48 +4033,27 @@ DELETE /v1/orders/55</div>
       <h3>What is Caching?</h3>
       <p class="part-sub">Storing frequently needed answers in super-fast RAM so your database can breathe.</p>
     </div>
-
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text">A <b>Cache</b> is a high-speed, temporary storage layer (usually in RAM, like Redis or Memcached) that stores copies of frequently accessed data so future requests return in ~1 ms instead of hitting a slower disk database.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>Keeping your 3 most-used textbooks right on your study desk (RAM = 1 second to grab) instead of walking down to the basement library (Database = 2 minutes) every time you need a formula.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      <h4>Key Metric: Cache Hit Ratio</h4><p><code>Hit Ratio = Cache Hits ÷ (Hits + Misses)</code>. A 95% hit ratio on 10,000 req/sec means your database only sees 500 req/sec — a <b>20x reduction in load!</b></p>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>Reading a product page from PostgreSQL takes ~25 ms. Caching the JSON in Redis drops latency to ~1 ms and slashes database CPU from 85% down to 12%.</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Caching everything blindly without a TTL (Time To Live) fills up RAM, evicts actually hot data, and serves stale prices to customers.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Caching is the highest-leverage speedup in HLD — trade a little freshness for 10x–100x faster reads.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Why is RAM so much faster than a disk database?</summary><div class="ans">RAM is purely electronic (~0.0001 ms access) with no SQL query parsing, joins, or SSD I/O overhead.</div></details></div>
-
-    <div class="done-row">
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>Imagine your e-commerce homepage runs a PostgreSQL query that takes <b>30 ms</b>. With 10 users, that feels instant.</p><p>Now <b>10,000 users per second</b> open your homepage during a sale:</p><ul><li>9,990 of them ask for the <b>exact same homepage deals and top products</b>!</li><li>PostgreSQL repeats identical disk scans and JOINs 10,000 times/sec.</li><li>CPU hits 100%, latency explodes from 30 ms → 5,000 ms, and checkout starts failing.</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What is Caching?</span></h4><p><b>Caching</b> stores the result of an expensive read (DB query, API call, computation) in a much faster temporary layer — usually <b>RAM</b> — so repeat requests return in microseconds or ~1 millisecond instead of hitting the database.</p><div class="hdl-cmp"><div class="hdl-cmp-card bad"><div class="hdl-cmp-title">Without Cache</div><pre class="hdl-pre"><code>10,000 req/s --&gt; PostgreSQL (30 ms each)
+= DB melted!</code></pre></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">With Cache (95% Hit Rate)</div><pre class="hdl-pre"><code>9,500 req/s --&gt; Cache HIT (~0.05–1 ms)
+  500 req/s --&gt; PostgreSQL (20x less load!)</code></pre></div></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>Cache Hit, Cache Miss & Hit Ratio</span></h4><ul><li><b>Cache Hit:</b> Key is found in cache → return immediately.</li><li><b>Cache Miss:</b> Key is not in cache → fetch from DB, store in cache, return.</li><li><b>Hit Ratio</b> = <code>Hits / (Hits + Misses)</code>. A 95% hit ratio cuts database read load by <b>20×</b>! A 99% hit ratio cuts it by <b>100×</b>!</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>Where Can a Cache Live? (Full Caching Hierarchy)</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Layer</th><th>Location</th><th>Illustrative Latency</th><th>Example</th></tr></thead><tbody><tr><td><b>Browser Cache</b></td><td>User's device</td><td><code>0 ms</code> (local disk/RAM)</td><td>CSS, JS, logos via <code>Cache-Control</code></td></tr><tr><td><b>CDN Edge Cache</b></td><td>Nearest city PoP</td><td><code>10–25 ms</code></td><td>Cloudflare / CloudFront for static & video</td></tr><tr><td><b>L1 Local Cache</b></td><td>App server RAM</td><td><code>0.05 ms</code></td><td>Caffeine (Java), Guava, in-process map</td></tr><tr><td><b>L2 Distributed Cache</b></td><td>Shared RAM cluster</td><td><code>1 ms</code></td><td><b>Redis Cluster</b> / Memcached</td></tr><tr><td><b>DB Buffer Pool</b></td><td>Inside PostgreSQL RAM</td><td><code>0.5 ms</code></td><td><code>shared_buffers</code>, OS page cache</td></tr><tr><td><b>Disk (L3)</b></td><td>NVMe / SSD</td><td><code>5–25 ms</code></td><td>PostgreSQL tables & indexes</td></tr></tbody></table></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">5</span><span>Why Caching Works: The 80/20 Rule (Power Law)</span></h4><p>In almost every real system (YouTube, Amazon, Instagram), <b>80% of traffic reads just 20% of the data</b> — often 90% reads the top 1%! Caching that tiny hot working set in RAM gives massive speedups at low cost.</p></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">6</span><span>When Should You NOT Cache?</span></h4><ul><li><b>Write-heavy, rarely-read data:</b> Logs, audit events, sensor telemetry — caching just wastes RAM and hurts hit ratio.</li><li><b>Strict real-time accuracy:</b> Bank balances, seat availability at checkout — stale cache can cause overdrafts or double bookings.</li><li><b>Purely unique queries:</b> Unbounded random search strings with 0% repeat rate.</li></ul></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">7</span><span>TTL: The Golden Safety Net</span></h4><p>Every cache entry should have a <b>TTL (Time To Live)</b> — an expiration timer so memory doesn't grow forever and stale data heals automatically even if an invalidation event is lost.</p></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Multi-Layer Caching Request Flow</span></h4><div class="hdl-stack"><div class="hdl-layer l-top"><strong>Browser / Mobile Cache</strong><span>0 ms — static assets & ETags</span></div><div class="hdl-arrow-v">↓ MISS</div><div class="hdl-layer l-mid"><strong>CDN Edge PoP</strong><span>10–25 ms — public media & edge-cached GETs</span></div><div class="hdl-arrow-v">↓ MISS</div><div class="hdl-layer l-cache"><strong>App Server L1 Local RAM (Caffeine)</strong><span>0.05 ms — hot keys (short TTL: 5–30s)</span></div><div class="hdl-arrow-v">↓ L1 MISS</div><div class="hdl-layer l-cache"><strong>L2 Redis Cluster (Distributed)</strong><span>1 ms — shared catalog/session cache (TTL: 5–60m)</span></div><div class="hdl-arrow-v">↓ L2 MISS</div><div class="hdl-layer l-db"><strong>L3 PostgreSQL Database</strong><span>25 ms — durable source of truth</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">9</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-what"><div class="hdl-q" data-ans="1" data-why="5% misses × 10,000 req/s = 500 req/s reaching PostgreSQL — a 20× load reduction!"><div class="hdl-q-text">Q1. Your cache achieves a 95% hit ratio on 10,000 read req/s. Roughly how many req/s still hit PostgreSQL?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-what-1" value="0"><span>9,500 req/s</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-what-1" value="1"><span>500 req/s</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-what-1" value="2"><span>50 req/s</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Caching rarely-read data wastes expensive RAM and gives near-zero hit ratio."><div class="hdl-q-text">Q2. Which data is a BAD candidate for caching?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-what-2" value="0"><span>Homepage featured products</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-what-2" value="1"><span>Write-once audit logs that are almost never read</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-what-2" value="2"><span>Public country/currency dropdown list</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="L1 local cache lives in-process in the app server RAM (~0.05 ms), in front of the shared L2 Redis network cache (~1 ms)."><div class="hdl-q-text">Q3. Which cache layer sits directly inside the application server's own RAM?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-what-3" value="0"><span>CDN Edge</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-what-3" value="1"><span>L1 Local Cache</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-what-3" value="2"><span>L2 Redis Cluster</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-what')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-what')">Reset</button><span class="hdl-score" id="hdlq-k-what-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Caching</b> = trade a little RAM & temporary staleness for 10×–100× lower DB load and latency.</li><li><b>95% hit rate</b> cuts DB load by <b>20×</b>; <b>99%</b> cuts it by <b>100×</b>.</li><li>Always layer wisely: Browser → CDN → <b>L1 RAM</b> → <b>L2 Redis</b> → <b>L3 DB</b>.</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-what">
       <label for="c-k-what">Mark "What is Caching?" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-aside">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 8.2 of 7</span>
         <span class="lvl lvl-beg">Beginner</span>
@@ -3877,18 +4061,19 @@ DELETE /v1/orders/55</div>
       <h3>Cache-Aside (Lazy Loading)</h3>
       <p class="part-sub">The #1 most widely used caching pattern in the real world.</p>
     </div>
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>You want to add Redis in front of PostgreSQL without changing your database engine or buying a special caching proxy. You also want the cache to survive a Redis restart without crashing your app.</p><p>And you don't want to waste RAM caching 5 lakh products that nobody is viewing today!</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What is Cache-Aside (Lazy Loading)?</span></h4><p>In <b>Cache-Aside</b>, the <b>application itself</b> talks to both the cache and the database. On reads, it checks the cache first; on a miss, it loads from DB, saves into cache with a TTL, and returns the result.</p><pre class="hdl-pre"><code>Read Flow:
+  1. App checks Cache (L1 RAM -&gt; L2 Redis)
+  2. HIT  --&gt; return immediately!
+  3. MISS --&gt; App queries PostgreSQL
+          --&gt; App saves result in Redis (SET key val EX ttl+jitter)
+          --&gt; Return to user
 
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text">In <b>Cache-Aside</b>, the application checks the cache first. On a <b>Hit</b>, it returns immediately. On a <b>Miss</b>, the application reads from the database, saves a copy into the cache with a TTL, and returns the data.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>You check your sticky notes on the fridge for a phone number. Not there? You look it up in the phonebook, write a new sticky note on the fridge, and next time you find it instantly.</p>
-    </div>
-
-    
+Write Flow:
+  1. App updates PostgreSQL
+  2. App deletes key from Redis (DEL key)
+  3. App publishes INVALIDATE over Redis Pub/Sub (to clear L1 on all pods)</code></pre></div>
 <div class="anim-stage" id="anim-cache">
   <div class="anim-head">
     <span class="anim-title">🎬 Interactive Animation: Cache-Aside (Miss → Populate → Instant Hit!)</span>
@@ -3906,37 +4091,29 @@ DELETE /v1/orders/55</div>
   </div>
   <div class="anim-status" id="c-status">Click <b>Read "product:42"</b> once to see a <b>Cache Miss (52ms)</b>, then click it again to see a <b>Cache Hit (1ms)</b>!</div>
 </div>
-
-
-    <div class="teach-body">
-      <ul><li>Only data that is <i>actually requested</i> gets cached (no wasted RAM).</li><li><b>Resilient:</b> If Redis crashes, your app still works by falling back to the DB.</li><li><b>On writes:</b> Update DB first, then <b>delete (invalidate)</b> the cache key.</li></ul>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>90% of Spring Boot, Node.js, and Python microservices use Cache-Aside with Redis + a 5-minute TTL.</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Updating the cache instead of deleting it on writes can cause race conditions where two concurrent writes leave the older value stuck in the cache.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Cache-Aside: check cache → miss → read DB → populate cache; on write, update DB then delete cache key.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Why delete the cache key on write instead of updating it?</summary><div class="ans">Deleting is simpler, avoids caching data nobody may read again, and avoids out-of-order write race conditions.</div></details></div>
-
-    <div class="done-row">
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>Why Is It Called "Lazy Loading"?</span></h4><p>Because data is <b>only loaded into cache when somebody actually requests it</b>. Out of 5 lakh products, if only 20,000 get clicked today, only those 20,000 occupy Redis RAM!</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>Pros vs Cons of Cache-Aside</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Pros</th><th>Cons</th></tr></thead><tbody><tr><td>Only requested ("hot") data is cached — saves RAM.</td><td>First request for every key is slower (cache miss = 3 network hops).</td></tr><tr><td>Resilient: if Redis dies, app falls back directly to DB (degraded, not dead).</td><td>Potential brief staleness between DB update and TTL/invalidation.</td></tr><tr><td>Works with any DB and any cache (Redis, Memcached, Caffeine + Redis).</td><td>App code must remember to invalidate cache on every write path!</td></tr></tbody></table></div></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">5</span><span>3 Gotchas Every Senior Engineer Mentions</span></h4><ul><li><b>Thundering Herd on miss:</b> Add <b>Singleflight</b> so concurrent misses for the same key fire only 1 DB query.</li><li><b>Missing keys (Cache Penetration):</b> Cache a short-TTL <code>"__NULL__"</code> marker so repeated fake ID lookups don't hit PostgreSQL.</li><li><b>Forgetting a write path:</b> If a background job or microservice updates PostgreSQL without deleting Redis, cache stays stale until TTL expires!</li></ul></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">6</span><span>Extending Cache-Aside to L1 + L2 Redis</span></h4><p>In high-scale Java/Go/Node backends, Cache-Aside simply adds one extra fast check:</p><pre class="hdl-pre"><code>getProduct(id):
+  1. val = L1.get(id)                     // Caffeine RAM (~0.05 ms)
+     if val != null: return val
+  2. val = L2.get(&quot;p:&quot; + id)              // Redis Cluster (~1 ms)
+     if val != null: L1.put(id, val); return val
+  3. val = DB.query(id)                   // PostgreSQL (~25 ms) via Singleflight
+  4. L2.set(&quot;p:&quot; + id, val, 300 + jitter)
+  5. L1.put(id, val)                      // short TTL: 5–30 s
+  6. return val</code></pre></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Complete Cache-Aside Architecture</span></h4><div class="hdl-stack"><div class="hdl-layer l-mid"><strong>App Service (Owns Cache Logic)</strong><span>Checks L1 → L2 → DB; deletes L2 + Pub/Sub on write</span></div><div class="hdl-arrow-v">↓ Check / Set</div><div class="hdl-layer l-cache"><strong>L1 RAM + L2 Redis Cluster</strong><span>Populated lazily on first read miss</span></div><div class="hdl-arrow-v">↓ Read on miss / Write first</div><div class="hdl-layer l-db"><strong>PostgreSQL Primary (Source of Truth)</strong><span>Hit only on cache miss or write</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-aside"><div class="hdl-q" data-ans="1" data-why="In Cache-Aside, the application coordinates both cache and DB reads/writes directly."><div class="hdl-q-text">Q1. In Cache-Aside, who is responsible for loading data into Redis after a cache miss?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-aside-1" value="0"><span>The PostgreSQL database automatically</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-aside-1" value="1"><span>The application server code</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-aside-1" value="2"><span>The user's browser</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Deleting on write avoids stale overwrite races; the next read lazily reloads fresh data."><div class="hdl-q-text">Q2. What happens on a write in standard Cache-Aside?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-aside-2" value="0"><span>Update Redis only and skip DB</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-aside-2" value="1"><span>Write to DB, then delete the key from cache (plus Pub/Sub for L1)</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-aside-2" value="2"><span>Flush the entire Redis cluster</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Lazy loading saves memory and keeps cache failure from crashing the read path."><div class="hdl-q-text">Q3. Which advantage makes Cache-Aside the #1 most common caching pattern?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-aside-3" value="0"><span>Zero code in the application</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-aside-3" value="1"><span>Only actually requested data consumes RAM, and the app can still degrade to DB if Redis fails</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-aside-3" value="2"><span>Zero staleness ever</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-aside')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-aside')">Reset</button><span class="hdl-score" id="hdlq-k-aside-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Cache-Aside</b> = App checks cache → miss → app reads DB → app sets cache.</li><li>On writes: <b>update DB → DEL L2 Redis → Pub/Sub evict L1</b>.</li><li>The #1 default choice for 90% of read-heavy web services.</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-aside">
       <label for="c-k-aside">Mark "Cache-Aside (Lazy Loading)" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-through">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 8.3 of 7</span>
         <span class="lvl lvl-int">Intermediate</span>
@@ -3944,48 +4121,32 @@ DELETE /v1/orders/55</div>
       <h3>Read-Through & Write-Through</h3>
       <p class="part-sub">Letting the cache sit directly in front of the database as a smart middleman.</p>
     </div>
-
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text">In <b>Read-Through</b>, the app always asks the cache, and the cache itself fetches from the DB on a miss. In <b>Write-Through</b>, every write goes to the cache, which synchronously writes to the DB before returning success.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>Hiring a personal assistant: you hand every note to your assistant (Cache), who immediately files a copy in the main cabinet (DB) and keeps a copy on their desk so both always match.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      <ul><li><b>Pro:</b> Cache and Database stay strongly consistent — almost zero stale reads!</li><li><b>Con:</b> Every write pays double latency (Cache + DB), and data written once and never read wastes RAM.</li></ul>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>AWS DynamoDB Accelerator (DAX) works as a Read-Through / Write-Through cache directly in front of DynamoDB.</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Using Write-Through for massive write-heavy logs fills up expensive cache RAM with cold data nobody ever reads.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Write-Through guarantees fresh cache data at the cost of slightly slower writes.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>How is Read-Through different from Cache-Aside?</summary><div class="ans">In Cache-Aside, your app code manages DB fallback. In Read-Through, the cache library/service itself fetches from the DB transparently.</div></details></div>
-
-    <div class="done-row">
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>With Cache-Aside, if 5 microservices all read the same product table, every service has to copy-paste cache-miss, serialization, and write-invalidation logic. One team forgets to call <code>DEL</code> — boom, stale bugs!</p><p>Also, in some systems you want the cache to <b>always stay consistent with the DB on every write</b> without waiting for the next cache miss.</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What Are Read-Through & Write-Through?</span></h4><p>Here, the <b>cache layer itself</b> sits inline between your app and the database. Your app treats the cache as the main data store and never talks to PostgreSQL directly for cached entities.</p><div class="hdl-cmp"><div class="hdl-cmp-card accent"><div class="hdl-cmp-title">Read-Through</div><pre class="hdl-pre"><code>App -&gt; Cache
+         |-- HIT  -&gt; return
+         |-- MISS -&gt; Cache loads from DB
+                     -&gt; stores it
+                     -&gt; returns to App</code></pre></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">Write-Through</div><pre class="hdl-pre"><code>App -&gt; Cache (writes value)
+         |
+         +--&gt; synchronously writes to DB
+         |
+         &lt;-- ACK only after BOTH succeed!</code></pre></div></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>How They Work Together</span></h4><p><b>Read-Through + Write-Through</b> are commonly paired (e.g., AWS DAX in front of DynamoDB, Hibernate L2 cache, Spring Cache / Hazelcast MapStore):</p><ul><li><b>Reads</b> are fast and miss-loading is centralized inside one cache provider library/proxy.</li><li><b>Writes</b> keep cache and DB strongly aligned — no stale key right after saving!</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>Trade-offs vs Cache-Aside</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Dimension</th><th>Cache-Aside</th><th>Read/Write-Through</th></tr></thead><tbody><tr><td>Who fetches from DB on miss?</td><td>App code</td><td>Cache provider / proxy</td></tr><tr><td>Write latency</td><td>Fast (DB write + fast DEL)</td><td><b>Slower</b> (every write hits Cache AND DB synchronously)</td></tr><tr><td>Freshness after write</td><td>Next read misses & reloads</td><td><b>Always warm & fresh</b> immediately!</td></tr><tr><td>Unused data in RAM?</td><td>No (lazy)</td><td><b>Yes</b> (Write-Through caches data nobody may ever read!)</td></tr></tbody></table></div></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">5</span><span>What Breaks If You Use Write-Through Blindly?</span></h4><ul><li><b>Wasted RAM:</b> Writing 1 million newly created logs or old orders fills Redis with cold data that gets evicted before anyone reads it (always pair with TTL!).</li><li><b>Higher write latency:</b> Every write waits for two network hops synchronously.</li><li><b>Partial failure risk:</b> If cache write succeeds and DB write throws an error, the cache provider MUST roll back or evict the dirty entry!</li></ul></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">6</span><span>Real-World Examples</span></h4><ul><li><b>AWS DynamoDB Accelerator (DAX):</b> Drop-in Read/Write-Through cache proxy for DynamoDB with microsecond reads.</li><li><b>Hibernate / JPA L2 Cache</b> + Spring Data: abstracts read-through/write-through inside the ORM layer.</li><li><b>Hazelcast / Apache Ignite:</b> Distributed in-memory data grids with built-in <code>MapLoader</code> / <code>MapStore</code>.</li></ul></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Complete Inline Cache Architecture</span></h4><div class="hdl-stack"><div class="hdl-layer l-top"><strong>App Servers (Clean Business Logic)</strong><span>Calls cache.get() / cache.put() — no raw DB cache boilerplate</span></div><div class="hdl-arrow-v">↓ Single API</div><div class="hdl-layer l-cache"><strong>Read-Through / Write-Through Layer (DAX / Grid)</strong><span>Handles miss loading, sync DB write-through, & TTLs</span></div><div class="hdl-arrow-v">↓ Sync write / miss load</div><div class="hdl-layer l-db"><strong>Primary Database (DynamoDB / PostgreSQL)</strong><span>Updated synchronously on every write</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-through"><div class="hdl-q" data-ans="1" data-why="Read-Through puts the cache inline so the cache itself loads missing entries from the database."><div class="hdl-q-text">Q1. What is the biggest difference between Cache-Aside and Read-Through?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-through-1" value="0"><span>Read-Through stores data on tape</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-through-1" value="1"><span>In Read-Through, the cache layer/provider fetches from DB on a miss rather than app code</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-through-1" value="2"><span>Cache-Aside cannot use TTL</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Write-Through synchronously writes to both cache and DB, increasing write latency and potentially polluting RAM with cold writes."><div class="hdl-q-text">Q2. What is a major downside of Write-Through caching?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-through-2" value="0"><span>Data is always lost on crash</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-through-2" value="1"><span>Writes are slower (2 sync hops) and rarely-read written items waste cache RAM</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-through-2" value="2"><span>Reads always miss</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="DAX sits inline in front of DynamoDB, transparently serving reads and passing writes through."><div class="hdl-q-text">Q3. Which AWS service is a classic drop-in Read-Through / Write-Through cache for DynamoDB?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-through-3" value="0"><span>Amazon S3</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-through-3" value="1"><span>DynamoDB Accelerator (DAX)</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-through-3" value="2"><span>Route 53</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-through')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-through')">Reset</button><span class="hdl-score" id="hdlq-k-through-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Read/Write-Through</b> = Cache sits <b>inline</b>; app talks to cache, cache talks to DB.</li><li>Great when data is <b>read right after being written</b> (always warm & fresh).</li><li>Pay attention to <b>write latency</b> and <b>cold-write RAM waste</b>.</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-through">
       <label for="c-k-through">Mark "Read-Through & Write-Through" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-behind">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 8.4 of 7</span>
         <span class="lvl lvl-int">Intermediate</span>
@@ -3993,48 +4154,30 @@ DELETE /v1/orders/55</div>
       <h3>Write-Behind (Write-Back)</h3>
       <p class="part-sub">Ultra-fast batched writes to RAM flushed asynchronously to disk later.</p>
     </div>
-
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text"><b>Write-Behind</b> writes immediately to the cache and returns success, then asynchronously flushes batched writes to the database in the background.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>A teacher tallies scores on a whiteboard all afternoon and copies the final totals into the official ledger once at 5 PM.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      <p>Blazing fast writes (100x fewer DB writes for view counters!), <b>BUT if the cache server crashes before flushing to disk, recent writes are permanently lost!</b> Never use Write-Behind for bank balances.</p>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>YouTube video view counts and Instagram likes use Write-Behind: increment in Redis 10,000 times/sec, and flush the batched total to the DB every 5 seconds.</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Using Write-Behind for payments or orders causes lost money if Redis restarts before flushing.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Write-Behind = ultra-fast writes with data-loss risk — great for counters and analytics, never for money.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>How do you reduce data-loss risk in Write-Behind?</summary><div class="ans">Enable Redis AOF persistence or replicate to a standby cache node before acknowledging.</div></details></div>
-
-    <div class="done-row">
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>Imagine building YouTube's <b>video view counter</b> or an Instagram <b>like counter</b> on a viral post receiving <b>50,000 likes per second</b>.</p><p>If every single like runs <code>UPDATE posts SET likes = likes + 1 WHERE id = 7</code> in PostgreSQL synchronously:</p><ul><li>Row-level locking serializes all 50,000 updates on one row!</li><li>Database CPU hits 100% and API latency jumps to seconds.</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What is Write-Behind (Write-Back)?</span></h4><p>In <b>Write-Behind</b>, the application writes <b>only to the fast cache</b> and returns <code>200 OK</code> immediately (~1 ms). A background worker <b>batches and flushes</b> dirty updates asynchronously to the database every few seconds.</p><div class="hdl-cmp"><div class="hdl-cmp-card bad"><div class="hdl-cmp-title">Write-Through (Slow for Hot Writes)</div><pre class="hdl-pre"><code>50,000 likes/s --&gt; 50,000 DB UPDATEs/s!
+(DB row lock melts!)</code></pre></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">Write-Behind (Write Coalescing!)</div><pre class="hdl-pre"><code>50,000 likes/s --&gt; Redis INCR (1 ms ACK!)
+         |
+   every 5 seconds
+         v
+   1 batch DB UPDATE: likes = likes + 250,000!</code></pre></div></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>Write Coalescing (The Superpower)</span></h4><p>If a single post receives 250,000 likes over 5 seconds, Write-Behind collapses <b>250,000 database writes into 1 single write</b>! That's a 250,000× reduction in DB write IOPS.</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>Where Write-Behind Shines (and Where It's Illegal)</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Great Fit (Tolerates tiny loss)</th><th>NEVER Use (Zero loss allowed)</th></tr></thead><tbody><tr><td>View counts, like counts, impressions</td><td>Bank account transfers / UPI payments</td></tr><tr><td>Game XP / live score ticks</td><td>Order placement / invoice records</td></tr><tr><td>IoT sensor telemetry batching</td><td>Ticket seat reservations / inventory</td></tr><tr><td>Analytics aggregations</td><td>Auth password / security changes</td></tr></tbody></table></div></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">5</span><span>The Big Risk: Data Loss on Cache Crash</span></h4><p>If the cache server loses power <b>before</b> the background worker flushes to PostgreSQL, those un-flushed writes are <b>gone forever</b>!</p><p><b>How to make Write-Behind safer:</b></p><ul><li>Enable <b>Redis AOF</b> (<code>appendfsync everysec</code>) or <b>Redis Streams</b> so writes survive a process restart.</li><li>Even better: buffer high-throughput writes in <b>Kafka</b> (replicated durable log) and let a consumer batch-write to PostgreSQL/ClickHouse!</li><li>Make DB flush writes <b>idempotent</b> in case a flusher crashes mid-batch and retries.</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">6</span><span>Also Used Inside Operating Systems & CPUs!</span></h4><p>This pattern is everywhere: Linux <b>page cache</b> writes to RAM first and flushes dirty pages to SSD later; PostgreSQL's <b>WAL + buffer pool</b> does async checkpointing; CPU L1/L2 caches use write-back to avoid waiting on main DRAM.</p></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Batching Design Checklist</span></h4><ul><li>Flush on <b>whichever comes first:</b> batch size (e.g., 500 keys) OR timer (e.g., every 5s).</li><li>Use a <b>dead-letter queue (DLQ)</b> if a DB flush repeatedly fails.</li><li>Monitor <b>flush lag</b> (how many dirty records are waiting to reach DB).</li></ul></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Safe Write-Behind Architecture</span></h4><div class="hdl-stack"><div class="hdl-layer l-top"><strong>50,000 Likes/sec from Users</strong><span>Immediate 200 OK (~1 ms!)</span></div><div class="hdl-arrow-v">↓</div><div class="hdl-layer l-cache"><strong>Redis (AOF + Atomic HINCRBY) / Kafka Buffer</strong><span>Absorbs bursts & coalesces duplicate key updates</span></div><div class="hdl-arrow-v">↓ Batch flush</div><div class="hdl-layer l-mid"><strong>Async Flusher Workers (Every 5s)</strong><span>Batches & writes deltas idempotently; DLQ on error</span></div><div class="hdl-arrow-v">↓ Bulk UPSERT</div><div class="hdl-layer l-db"><strong>PostgreSQL / Analytics DB</strong><span>Sees 1 write per post per 5s instead of 250,000</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">9</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-behind"><div class="hdl-q" data-ans="1" data-why="Because the app ACKs success before data reaches the DB, a cache failure before flush can drop recent updates."><div class="hdl-q-text">Q1. What is the #1 risk of Write-Behind (Write-Back) caching?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-behind-1" value="0"><span>Reads become slower than disk</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-behind-1" value="1"><span>Un-flushed writes can be permanently lost if the cache crashes before async flush</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-behind-1" value="2"><span>It cannot batch writes</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="View counts are ultra-write-heavy and can easily be coalesced in RAM and flushed every few seconds."><div class="hdl-q-text">Q2. Which use case is an IDEAL fit for Write-Behind caching?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-behind-2" value="0"><span>UPI bank balance debits</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-behind-2" value="1"><span>YouTube video view counter with 50k views/sec</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-behind-2" value="2"><span>Airline seat booking</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="0" data-why="Multiple increments in the cache collapse into a single summed delta written asynchronously to the DB."><div class="hdl-q-text">Q3. How does Write-Behind dramatically cut database write IOPS for a hot key?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-behind-3" value="0"><span>Write coalescing — combining thousands of updates into one batched DB write</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-behind-3" value="1"><span>Compressing SQL queries with gzip</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-behind-3" value="2"><span>Disabling indexes</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-behind')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-behind')">Reset</button><span class="hdl-score" id="hdlq-k-behind-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Write-Behind</b> = Fast ACK in cache → <b>coalesce & batch flush</b> to DB async.</li><li><b>Best for:</b> write-heavy counters, telemetry, likes. <b>Never for:</b> money or seat bookings!</li><li>Reduce loss risk using <b>Redis AOF / Kafka</b> + idempotent batch flushes.</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-behind">
       <label for="c-k-behind">Mark "Write-Behind (Write-Back)" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-around">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 8.5 of 7</span>
         <span class="lvl lvl-beg">Beginner</span>
@@ -4042,48 +4185,25 @@ DELETE /v1/orders/55</div>
       <h3>Write-Around</h3>
       <p class="part-sub">Bypassing the cache on writes so cold data doesn't pollute precious RAM.</p>
     </div>
-
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text"><b>Write-Around</b> writes new data directly to the database and skips the cache completely; the data enters the cache only if and when someone actually reads it later.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>Putting newly bought winter coats straight into the closet without cluttering your study desk.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      <p>Pairs naturally with <b>Cache-Aside</b>: new blog posts, logs, or chat messages that may never be re-read won't kick out genuinely hot items from RAM.</p>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>An audit-logging service writes 10,000 events/sec straight to the DB (Write-Around) so Redis stays 100% dedicated to active user sessions.</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Forgetting to invalidate an existing cached key when updating a row via Write-Around leaves stale data in cache until TTL expires.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Use Write-Around for write-once, rarely-read data so your cache RAM stays clean and hot.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is the downside of Write-Around?</summary><div class="ans">The very first read after a write will always be a cache miss.</div></details></div>
-
-    <div class="done-row">
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>Suppose your backend saves <b>5 million new log rows, invoice PDFs, or historical orders</b> every day. Almost nobody opens a brand-new log row right after it's saved — users mostly view the top hot rows from last week!</p><p>If you used Write-Through, all 5 million cold writes would storm into Redis and <b>kick out ("cache pollution")</b> the actually hot items users are actively reading!</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What is Write-Around?</span></h4><p>In <b>Write-Around</b>, writes go <b>straight to the database</b>, completely <b>bypassing the cache</b>. Only if somebody later <i>reads</i> that item does it enter the cache (usually paired with Cache-Aside).</p><div class="hdl-cmp"><div class="hdl-cmp-card bad"><div class="hdl-cmp-title">Write-Through (Pollutes Cache)</div><pre class="hdl-pre"><code>Write cold item --&gt; Redis (evicts hot item!) --&gt; DB</code></pre></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">Write-Around (Keeps Cache Clean)</div><pre class="hdl-pre"><code>Write cold item --&gt; straight to DB (Redis untouched!)
+Later, IF read --&gt; Cache MISS --&gt; loads into Redis</code></pre></div></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>Why Cache Pollution Hurts So Much</span></h4><p>With limited Redis RAM (say 64 GB), every byte wasted on a write-once cold item pushes out a hot item that gets read 1,000 times/min. That drops your hit ratio from <b>95% → 60%</b> and multiplies DB load by <b>8×</b>!</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>Write-Around + Cache-Aside: Real-World Pair</span></h4><ul><li><b>Log ingestion / audit trails:</b> Write straight to DB/S3. Cache only when an engineer searches an incident!</li><li><b>Blog posts / archived orders:</b> New records don't pollute RAM until viewed.</li><li><b>Updates to existing cached rows:</b> Be careful! If an item <i>was already cached</i>, Write-Around alone leaves the old value stale unless you also <code>DEL</code> the old key (or wait for TTL).</li></ul></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">5</span><span>The Stale-Read Trap of Write-Around</span></h4><p>If a key <b>already exists in Redis</b> and you update it directly in DB without deleting the key in Redis, readers keep seeing the <b>old stale value</b> until TTL expires! That's why for mutable records, combine Write-Around with <code>DEL key</code> (which IS Cache-Aside!).</p></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">6</span><span>When to Pick Write-Around</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Scenario</th><th>Should you use Write-Around?</th></tr></thead><tbody><tr><td>Write-once immutable records rarely re-read (logs, backups, exports)</td><td><b>Yes — perfect fit!</b></td></tr><tr><td>Data read immediately after creation (new social post author redirect)</td><td>No — use Write-Through or Cache-Aside warm-put.</td></tr><tr><td>Frequent updates to hot cached rows</td><td>Combine with <code>DEL</code> + Pub/Sub invalidation!</td></tr></tbody></table></div></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Complete Write-Around Architecture</span></h4><div class="hdl-stack"><div class="hdl-layer l-top"><strong>Bulk Writes (Logs / Cold Orders)</strong><span>Never touch Redis RAM</span></div><div class="hdl-arrow-v">↓ Bypass cache</div><div class="hdl-layer l-db"><strong>PostgreSQL / S3 Storage</strong><span>Receives writes directly; zero cache churn</span></div><div class="hdl-arrow-v">← Lazy load on read</div><div class="hdl-layer l-cache"><strong>Redis L2 Cache (Clean & Hot!)</strong><span>Populated only when a reader requests an item</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-around"><div class="hdl-q" data-ans="1" data-why="Bypassing the cache on writes ensures cold, rarely-read records never crowd out hot items in RAM."><div class="hdl-q-text">Q1. What problem does Write-Around specifically prevent?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-around-1" value="0"><span>Cache stampede</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-around-1" value="1"><span>Cache pollution from write-heavy, rarely-read data evicting hot entries</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-around-1" value="2"><span>Network packet loss</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Pure Write-Around skips the cache on writes, so any previously cached copy stays stale until deleted or expired."><div class="hdl-q-text">Q2. What happens if you update a key that IS already cached using pure Write-Around (no DEL)?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-around-2" value="0"><span>Cache updates automatically</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-around-2" value="1"><span>Readers keep seeing stale data until the cached TTL expires</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-around-2" value="2"><span>Redis crashes</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-around')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-around')">Reset</button><span class="hdl-score" id="hdlq-k-around-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Write-Around</b> = Write straight to DB, <b>skip cache</b>.</li><li>Stops <b>cache pollution</b> for write-once, rarely-read data (logs, archives, cold records).</li><li>If updating an already-cached record, remember to <b><code>DEL</code> the key</b> or use a short TTL.</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-around">
       <label for="c-k-around">Mark "Write-Around" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-strat">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 8.6 of 7</span>
         <span class="lvl lvl-int">Intermediate</span>
@@ -4091,56 +4211,32 @@ DELETE /v1/orders/55</div>
       <h3>Caching Strategies Compared</h3>
       <p class="part-sub">A quick cheat sheet to pick the right caching pattern in any interview.</p>
     </div>
-
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text">Choosing a caching strategy balances <b>read speed</b>, <b>write speed</b>, <b>data freshness</b>, and <b>durability</b>.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>Just like picking a vehicle — a bicycle, delivery van, or cargo train — there is no universal winner, only the right fit for the workload.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      
-              <table>
-                <tr><th>Strategy</th><th>Read Speed</th><th>Write Speed</th><th>Data Loss Risk</th><th>Best For</th></tr>
-                <tr><td><b>Cache-Aside</b></td><td>Fast (after 1st)</td><td>Normal</td><td>None</td><td>General web apps (default choice!)</td></tr>
-                <tr><td><b>Write-Through</b></td><td>Always Fast</td><td>Slower</td><td>None</td><td>Freshness-critical reads</td></tr>
-                <tr><td><b>Write-Behind</b></td><td>Always Fast</td><td>Ultra-Fast</td><td>High (if crash)</td><td>Counters, likes, analytics</td></tr>
-                <tr><td><b>Write-Around</b></td><td>Miss on 1st read</td><td>Normal</td><td>None</td><td>Write-once, rarely-read data</td></tr>
-              </table>
-            
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>Default to <b>Cache-Aside + TTL</b> in 80% of interviews; switch to <b>Write-Behind</b> only when explicitly optimizing high-volume counters.</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Picking Write-Through for a write-heavy telemetry system slows down writes and wastes gigabytes of RAM.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Start with Cache-Aside; only switch to Write-Through or Write-Behind for specific freshness or write-throughput needs.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can I combine TTL with Cache-Aside?</summary><div class="ans">Always! TTL is your safety net so even if an invalidation message is missed, stale data auto-expires.</div></details></div>
-
-    <div class="done-row">
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>In interviews, saying "I'll use Redis" invites the instant follow-up: <b>"Which caching strategy — Cache-Aside, Read-Through, Write-Through, Write-Behind, or Write-Around — and WHY?"</b></p><p>Picking the wrong one causes slow writes, data loss, or wasted RAM.</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>All 5 Caching Strategies Side by Side</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Strategy</th><th>Read Path</th><th>Write Path</th><th>Latency (R / W)</th><th>Data Loss Risk</th><th>Best For</th></tr></thead><tbody><tr><td><b>Cache-Aside</b></td><td>App checks cache → DB → sets cache</td><td>Write DB → <code>DEL</code> cache</td><td>Fast / Fast</td><td>None (DB first)</td><td><b>Default #1</b> for general web APIs</td></tr><tr><td><b>Read-Through</b></td><td>Cache fetches DB on miss</td><td>Separate (often Write-Through)</td><td>Fast / —</td><td>None</td><td>Clean shared cache proxy (DAX)</td></tr><tr><td><b>Write-Through</b></td><td>Usually warm</td><td>Cache writes DB synchronously</td><td>Fast / <b>Slower</b></td><td>None</td><td>Data read right after write (sessions, prefs)</td></tr><tr><td><b>Write-Behind</b></td><td>Always warm</td><td>Write cache ACK → async DB batch</td><td>Fast / <b>Fastest</b></td><td><b>Yes!</b> (if cache dies)</td><td>Likes, views, IoT telemetry, counters</td></tr><tr><td><b>Write-Around</b></td><td>Lazy (Cache-Aside)</td><td>Write DB directly (skip cache)</td><td>Miss 1st / Fast</td><td>None</td><td>Logs, cold writes, avoiding pollution</td></tr></tbody></table></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>How to Combine Read & Write Strategies</span></h4><p>In real architectures, you often pair one <b>read pattern</b> with one <b>write pattern</b>:</p><ul><li><b>Cache-Aside + Write-Around (with <code>DEL</code>):</b> Most e-commerce & SaaS apps.</li><li><b>Read-Through + Write-Through:</b> AWS DAX for DynamoDB, strongly consistent user configs.</li><li><b>Read-Through + Write-Behind:</b> Ultra-high-write counters & gaming state.</li><li><b>L1 (Caffeine) + L2 (Redis Cluster) + Pub/Sub:</b> High-scale hot-key protection on top of Cache-Aside!</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>Quick Flowchart: Which Strategy Should I Pick?</span></h4><pre class="hdl-pre"><code>Start: What is your workload?
+  |
+  +-- Mostly READS, general web app?  --&gt; Cache-Aside (+ L1 for hot keys!)
+  |
+  +-- Ultra-heavy WRITES, tiny loss OK (views/likes)? --&gt; Write-Behind
+  |
+  +-- Wrote once, rarely read (logs/archives)? --&gt; Write-Around
+  |
+  +-- Must be warm &amp; fresh right after every write? --&gt; Write-Through + Read-Through</code></pre></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">5</span><span>Common Interview Mistake</span></h4><p>Never say "I'll use Write-Behind for payments because it's faster!" An interviewer will immediately ask: <i>"What if Redis loses power 2 seconds before flush?"</i> Always explicitly state the <b>consistency vs latency vs data-loss</b> trade-off.</p></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">6</span><span>Adding One Extra Dimension: Multi-Tier L1/L2</span></h4><p>Once your strategy works on L2 Redis, the next scale bottleneck is usually <b>network hops & hot keys on Redis</b> — that's when you add an <b>L1 local cache (Caffeine)</b> inside app servers with short TTL + Redis Pub/Sub invalidation (covered in <b>Topic 9.2</b>).</p></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Real-World E-Commerce Mix (How Big Tech Does It)</span></h4><div class="hdl-stack"><div class="hdl-layer l-cache"><strong>Product Catalog & Pricing</strong><span>L1 + L2 Cache-Aside + DEL + Pub/Sub invalidation</span></div><div class="hdl-arrow-v">Different strategy per data type!</div><div class="hdl-layer l-mid"><strong>Product View Counts & Clickstream</strong><span>Write-Behind via Redis/Kafka → batched DB flush</span></div><div class="hdl-arrow-v">Different strategy per data type!</div><div class="hdl-layer l-top"><strong>Audit Logs & Invoices</strong><span>Write-Around straight to DB / S3</span></div><div class="hdl-arrow-v">Never compromise correctness!</div><div class="hdl-layer l-db"><strong>Checkout & Payments</strong><span>NO cache — ACID Primary DB + Idempotency Key</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-strat"><div class="hdl-q" data-ans="1" data-why="Match each caching strategy to its specific read/write profile and durability requirement!"><div class="hdl-q-text">Q1. In a real e-commerce app, which strategy combination is best across products, view counts, and payments?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-strat-1" value="0"><span>Write-Behind for everything including payments</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-strat-1" value="1"><span>Cache-Aside for products, Write-Behind for view counts, no cache (Primary DB) for payments</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-strat-1" value="2"><span>Write-Around for everything</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Write-Behind acknowledges immediately after updating RAM and coalesces flushes asynchronously."><div class="hdl-q-text">Q2. Which strategy gives the FASTEST write ACK for 100,000 updates/sec when tiny data loss is acceptable?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-strat-2" value="0"><span>Write-Through</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-strat-2" value="1"><span>Write-Behind (Write-Back)</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-strat-2" value="2"><span>Write-Around</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-strat')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-strat')">Reset</button><span class="hdl-score" id="hdlq-k-strat-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Default read-heavy:</b> Cache-Aside.</li><li><b>Read right after write:</b> Read/Write-Through.</li><li><b>Ultra-heavy non-critical writes:</b> Write-Behind.</li><li><b>Cold write-once data:</b> Write-Around.</li><li><b>Money / checkout:</b> Bypass cache — Primary DB!</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-strat">
       <label for="c-k-strat">Mark "Caching Strategies Compared" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-evict">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 8.7 of 7</span>
         <span class="lvl lvl-beg">Beginner</span>
@@ -4148,18 +4244,9 @@ DELETE /v1/orders/55</div>
       <h3>Eviction Policies (LRU, LFU, FIFO)</h3>
       <p class="part-sub">When cache RAM is 100% full, which item gets kicked out?</p>
     </div>
-
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text">An <b>Eviction Policy</b> is the algorithm a cache uses to decide which existing item to delete when memory is full and a new item needs space.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>Your desk only fits 3 books. When you bring a 4th book, <b>LRU</b> puts away the book you haven't opened in the longest time; <b>LFU</b> puts away the book you've opened the fewest total times.</p>
-    </div>
-
-    
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>RAM is expensive and finite. Your database has <b>5 TB</b> of data, but your Redis Cluster has <b>200 GB</b> of RAM. Eventually Redis hits <code>maxmemory</code> (100% full) and a new hot product arrives.</p><p><b>Which existing item gets kicked out to make room?</b> Pick wrong and you evict a viral product while keeping an old forgotten item!</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What is an Eviction Policy?</span></h4><p>An <b>Eviction Policy</b> is the algorithm a cache uses to choose which key to delete when memory is full and a new key needs space.</p><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Policy</th><th>Who gets evicted?</th><th>Best for</th><th>Weakness</th></tr></thead><tbody><tr><td><b>LRU</b> (Least Recently Used)</td><td>Item untouched for the <b>longest time</b>.</td><td>Most general web apps, recent feeds, L1/L2 caches.</td><td>One-time full scan wipes out hot items!</td></tr><tr><td><b>LFU</b> (Least Frequently Used)</td><td>Item accessed the <b>fewest times</b>.</td><td>Zipf/viral traffic, CDN, hot products.</td><td>Old once-viral item lingers unless decayed!</td></tr><tr><td><b>FIFO</b> (First In, First Out)</td><td>Oldest inserted item (ignores reads!).</td><td>Simple ring buffers / log streams.</td><td>Can evict a super-hot item just because it was inserted first.</td></tr><tr><td><b>TTL / Volatile</b></td><td>Item closest to expiration (<code>volatile-ttl</code>).</td><td>When keys have clear expiry priority.</td><td>Leaves no-TTL keys stuck forever.</td></tr><tr><td><b>W-TinyLFU</b> (used by <b>Caffeine L1!</b>)</td><td>Combines frequency sketch + recency window.</td><td><b>Best hit ratio</b> for modern Java L1 caches!</td><td>Slightly more complex (built into Caffeine).</td></tr></tbody></table></div></div>
 <div class="anim-stage" id="anim-lru">
   <div class="anim-head">
     <span class="anim-title">🎬 Interactive Animation: LRU Cache Eviction (Max Size: 3)</span>
@@ -4175,34 +4262,19 @@ DELETE /v1/orders/55</div>
   <div class="lru-row" id="lru-slots"></div>
   <div class="anim-status" id="lru-status">Left = <b>Most Recently Used</b>, Right = <b>Least Recently Used (evicted first!)</b>. Click keys A–E to watch LRU in action.</div>
 </div>
-
-
-    <div class="teach-body">
-      <ul><li><b>LRU (Least Recently Used — Default!):</b> Evicts the item untouched for the longest time (HashMap + Doubly Linked List in O(1)).</li><li><b>LFU (Least Frequently Used):</b> Evicts the item with the lowest access count.</li><li><b>FIFO:</b> Evicts the oldest inserted item regardless of usage.</li></ul>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>Redis uses approximate LRU/LFU (`allkeys-lru` / `allkeys-lfu`) sampling 5 random keys to save RAM while getting ~99% identical accuracy to exact LRU!</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Setting Redis to `noeviction` causes every new write to fail with Out-Of-Memory errors the moment RAM hits 100%.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Use LRU as your default eviction policy; use LFU when long-term popularity matters more than recent bursts.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What data structure makes exact LRU O(1)?</summary><div class="ans">A HashMap (O(1) lookup by key) pointing to nodes in a Doubly Linked List (O(1) move-to-front and tail eviction).</div></details></div>
-
-    <div class="done-row">
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>How Is LRU Implemented in O(1) Time?</span></h4><p>Classic LLD + HLD favorite! Combine a <b>HashMap</b> (O(1) lookup) with a <b>Doubly Linked List</b> (O(1) move-to-front & tail delete):</p><pre class="hdl-pre"><code>Head (Most Recently Used) &lt;--&gt; [D] &lt;--&gt; [B] &lt;--&gt; [A] &lt;--&gt; Tail (Evict first!)
+HashMap: { &quot;D&quot;: nodeD, &quot;B&quot;: nodeB, &quot;A&quot;: nodeA }  -&gt; O(1) get &amp; put!</code></pre></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>How Redis Implements LRU / LFU (Approximation!)</span></h4><p>Maintaining a global linked list across 50 million Redis keys wastes huge RAM (~16 bytes/key = 800 MB+ just for pointers!). Instead, Redis uses <b>approximated LRU/LFU</b>: it randomly samples <code>maxmemory-samples</code> keys (default 5) and evicts the least recent/frequent among them — nearly identical hit rate at <b>tiny memory cost</b>!</p></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">5</span><span>Important Redis maxmemory-policy Trap</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Redis Policy</th><th>What happens when full</th></tr></thead><tbody><tr><td><code>noeviction</code> (default!)</td><td><b>Returns OOM errors on writes!</b> Use for lock/session Redis, NEVER for pure cache.</td></tr><tr><td><code>allkeys-lru</code></td><td>Evicts least recently used across ALL keys — great default for L2 cache!</td></tr><tr><td><code>allkeys-lfu</code></td><td>Evicts least frequently used (with logarithmic decay) — best when viral hot keys dominate.</td></tr><tr><td><code>volatile-lru</code></td><td>Evicts LRU only among keys that HAVE a TTL set.</td></tr></tbody></table></div></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">6</span><span>Scan Resistance: Why LFU / W-TinyLFU Beat Pure LRU</span></h4><p>Suppose a batch job scans 100,000 old products once. Pure <b>LRU</b> pushes them all to the front and evicts your actual homepage hot items! <b>LFU</b> (and <b>Caffeine's W-TinyLFU</b> in L1 RAM) sees those scanned keys only have count = 1, so it protects the truly popular keys.</p></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Recommended L1 + L2 Eviction Setup</span></h4><div class="hdl-stack"><div class="hdl-layer l-cache"><strong>L1 Local Cache (Caffeine)</strong><span>Uses W-TinyLFU automatically — near-optimal hit ratio + scan resistance</span></div><div class="hdl-arrow-v">↓ L1 MISS</div><div class="hdl-layer l-mid"><strong>L2 Redis Cache Cluster</strong><span>maxmemory-policy = allkeys-lfu (or allkeys-lru)</span></div><div class="hdl-arrow-v">Isolated instance</div><div class="hdl-layer l-db"><strong>Separate Lock / Session Redis</strong><span>maxmemory-policy = noeviction (never drop active locks!)</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-evict"><div class="hdl-q" data-ans="2" data-why="LFU and W-TinyLFU protect frequently accessed hot items from being kicked out by one-time scans."><div class="hdl-q-text">Q1. A batch job reads 500,000 cold archive items once and wipes out your hot homepage items from cache. Which policy prevents this scan pollution?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-evict-1" value="0"><span>FIFO</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-evict-1" value="1"><span>Pure LRU</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-evict-1" value="2"><span>LFU / W-TinyLFU (tracks frequency, not just recency)</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="HashMap gives O(1) key lookup while a Doubly Linked List gives O(1) promotion to head and eviction from tail."><div class="hdl-q-text">Q2. Which data structures combine to build an O(1) LRU Cache?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-evict-2" value="0"><span>Array + Binary Tree</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-evict-2" value="1"><span>HashMap + Doubly Linked List</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-evict-2" value="2"><span>Stack + Trie</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="With noeviction, Redis rejects writes with OOM errors once maxmemory is reached — always set allkeys-lru or allkeys-lfu for caches."><div class="hdl-q-text">Q3. What happens if you leave Redis on its default maxmemory-policy (noeviction) for a cache server?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-evict-3" value="0"><span>It silently switches to LRU</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-evict-3" value="1"><span>It starts returning out-of-memory errors on every new write once RAM fills up</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-evict-3" value="2"><span>It spills to PostgreSQL automatically</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-evict')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-evict')">Reset</button><span class="hdl-score" id="hdlq-k-evict-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>LRU</b> = evict untouched longest (HashMap + DLL).</li><li><b>LFU / W-TinyLFU</b> = evict accessed fewest (resists one-time scans!).</li><li>Pure Redis cache → <b><code>allkeys-lfu</code> / <code>allkeys-lru</code></b>. Locks/sessions → <b><code>noeviction</code></b> on a separate Redis!</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-evict">
       <label for="c-k-evict">Mark "Eviction Policies (LRU, LFU, FIFO)" as mastered</label>
     </div>
-  </article>
+</article>
 
 </section>
 
@@ -4222,7 +4294,7 @@ DELETE /v1/orders/55</div>
   </div>
   
   <article class="topic" id="k-cdn">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 9.1 of 8</span>
         <span class="lvl lvl-beg">Beginner</span>
@@ -4230,18 +4302,19 @@ DELETE /v1/orders/55</div>
       <h3>CDN (Content Delivery Network)</h3>
       <p class="part-sub">Putting copies of images, videos, and pages in 200+ cities right next to your users.</p>
     </div>
-
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text">A <b>CDN (Content Delivery Network)</b> is a globally distributed network of edge servers (PoPs) that cache static and dynamic content close to end users to minimize physical distance and latency.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>Instead of shipping every bottle of cold drink from one factory in Delhi to customers in Mumbai, Chennai, and London, you stock local neighborhood shops in every city.</p>
-    </div>
-
-    
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>Imagine your startup hosts a video-learning platform on servers in <b>Virginia (US-East)</b>.</p><ul><li>Users in New York load a 2 MB hero image in <b>~40 ms</b>.</li><li>Users in <b>Mumbai, India</b> wait <b>~250–350 ms</b> just for the packets to cross oceans under the sea!</li><li>During a product launch, <b>5 lakh users</b> download the exact same CSS, JS, and images — crushing your origin server's bandwidth bill.</li></ul><p>Even if you optimize your backend code to 1 ms, <b>speed of light through fiber</b> still limits cross-ocean latency.</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What is a CDN?</span></h4><p>A <b>CDN (Content Delivery Network)</b> is a worldwide network of edge servers (PoPs — Points of Presence) placed close to users so static and cacheable responses are served from a nearby city instead of crossing the globe.</p><div class="hdl-cmp"><div class="hdl-cmp-card bad"><div class="hdl-cmp-title">Without CDN</div><pre class="hdl-pre"><code>Mumbai User
+    |  (13,000 km, ~280ms RTT!)
+    v
+Virginia Origin Server</code></pre><div class="hdl-cmp-cap">Every user hits one origin far away.</div></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">With CDN</div><pre class="hdl-pre"><code>Mumbai User
+    |  (20 km, ~15ms RTT!)
+    v
+Mumbai CDN Edge PoP  --HIT--&gt; Return!
+    | (only on MISS)
+    v
+Virginia Origin Server</code></pre><div class="hdl-cmp-cap">First user warms the edge; the next 99,999 get served locally.</div></div></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>Pull CDN vs Push CDN</span></h4><p>How does content get onto the CDN edge servers? There are two main models:</p><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Model</th><th>How files arrive at edge</th><th>Best for</th><th>Trade-off</th></tr></thead><tbody><tr><td><b>Pull CDN</b> (e.g., CloudFront, Cloudflare)</td><td>Edge fetches from origin on the first cache miss and caches it per TTL.</td><td>High-traffic sites, dynamic/mixed assets, large catalogs.</td><td>First request in each region is slower (cache miss).</td></tr><tr><td><b>Push CDN</b></td><td>You proactively upload files to CDN storage when deploying/publishing.</td><td>Small sites, predictable hot releases, video chunks you know will be watched.</td><td>Extra upload complexity and you pay to store rarely-read files.</td></tr></tbody></table></div></div>
 <div class="anim-stage" id="anim-cdn">
   <div class="anim-head">
     <span class="anim-title">🎬 Interactive Animation: CDN Edge (15ms) vs Far Origin Server (230ms)</span>
@@ -4253,37 +4326,28 @@ DELETE /v1/orders/55</div>
   <div class="tl-row"><div class="tl-lbl">No CDN (US East)</div><div class="tl-track" id="cdn-slow"></div></div>
   <div class="anim-status" id="cdn-status">Click <b>Load Hero Image</b> to race a nearby CDN edge server against a server across the ocean!</div>
 </div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>How HTTP Cache Headers Control the CDN</span></h4><p>CDNs obey standard HTTP headers returned by your origin:</p><pre class="hdl-pre"><code>Cache-Control: public, max-age=31536000, immutable
+  -&gt; Cache at browser AND CDN for 1 year (safe for versioned app.a8f2c1.js)
 
+Cache-Control: public, s-maxage=60, max-age=10
+  -&gt; Browser caches 10s, CDN edge caches 60s
 
-    <div class="teach-body">
-      <ul><li><b>Pull CDN (Most Common):</b> Edge fetches from Origin (S3) on the first request and caches it for everyone else.</li><li><b>Push CDN:</b> You manually upload files to the CDN in advance.</li></ul>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>Netflix places Open Connect CDN boxes directly inside local ISPs — so 4K movies stream from 5 km away instead of crossing the Pacific Ocean!</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Serving gigabytes of product images directly from your app servers wastes bandwidth, drives up cloud bills, and adds 200+ ms of global latency.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Always put a CDN (Cloudflare, CloudFront) in front of S3/static assets — shorten the distance to beat latency.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>How do you instantly update a logo cached on a CDN for 1 year?</summary><div class="ans">Version the filename (`logo.v2.png` or `logo.a8f3.png`) instead of waiting for a global CDN purge!</div></details></div>
-
-    <div class="done-row">
+Cache-Control: private, no-store
+  -&gt; NEVER cache at CDN (use for /api/me, bank balances, auth responses!)</code></pre><div class="hdl-note"><b>Remember:</b> Always use <b>fingerprinted filenames</b> (like <code>bundle.9f3a2.js</code>) for long-TTL assets so you never have to wait for users' browsers to expire old code.</div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">5</span><span>Edge Caching Tiers: Origin Shield</span></h4><p>If you have 300 CDN edge PoPs around the world and a popular file expires everywhere at once, all 300 PoPs could hit your origin simultaneously.</p><p>CDNs solve this with an <b>Origin Shield</b> — a single regional mid-tier cache sitting between all edge PoPs and your origin server.</p><div class="hdl-nodes"><div class="hdl-node primary"><strong>300 Edge PoPs</strong><span>Cache miss worldwide</span></div><div class="hdl-arrow-h">──▶</div><div class="hdl-node warn"><strong>Origin Shield</strong><span>Collapses misses into 1 fetch</span></div><div class="hdl-arrow-h">──▶</div><div class="hdl-node ok"><strong>Origin / S3</strong><span>Protected!</span></div></div></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">6</span><span>What Breaks If You Ignore CDN Gotchas?</span></h4><ul><li><b>Private data leak:</b> Missing <code>Cache-Control: private</code> on a personalized page causes User A's profile to be cached at the edge and served to User B!</li><li><b>Stale deployments:</b> Caching <code>index.html</code> for 1 year means users stay stuck on old JS even after you deploy a bugfix.</li><li><b>Query string fragmentation:</b> Caching <code>?utm_source=fb</code> and <code>?utm_source=ig</code> as separate keys destroys cache hit ratio — configure the CDN to strip tracking params from the cache key.</li></ul></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Beyond Static Files: What Else Runs at the Edge?</span></h4><p>Modern CDNs (Cloudflare, Fastly, CloudFront) act as a global shield in front of your entire system:</p><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Capability</th><th>What it does for you</th></tr></thead><tbody><tr><td><b>TLS termination</b></td><td>Finishes HTTPS handshake near the user (~20 ms saved).</td></tr><tr><td><b>DDoS & WAF</b></td><td>Absorbs volumetric attacks before traffic reaches your VPC.</td></tr><tr><td><b>Image / Video resizing</b></td><td>Serves WebP/AVIF or HLS segments from edge.</td></tr><tr><td><b>Stale-While-Revalidate</b></td><td>Serves cached copy instantly while refreshing in background.</td></tr></tbody></table></div></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Complete Real-World Architecture</span></h4><div class="hdl-stack"><div class="hdl-layer l-top"><strong>Global Users (India, EU, US)</strong><span>Browser checks local cache first</span></div><div class="hdl-arrow-v">↓</div><div class="hdl-layer l-cache"><strong>Anycast DNS → Nearest CDN Edge PoP</strong><span>Serves static assets, HLS video, & public API GETs (~10–25 ms)</span></div><div class="hdl-arrow-v">↓ MISS</div><div class="hdl-layer l-mid"><strong>Origin Shield (Regional L2 Edge)</strong><span>Consolidates edge misses + DDoS/WAF protection</span></div><div class="hdl-arrow-v">↓ Shield MISS</div><div class="hdl-layer l-db"><strong>S3 Object Storage & Origin API Servers</strong><span>Source of truth (rarely hit for hot assets — >95% offloaded!)</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">9</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-cdn"><div class="hdl-q" data-ans="1" data-why="CDNs put edge servers physically close to users, eliminating long-distance fiber round trips."><div class="hdl-q-text">Q1. A user in Mumbai downloads a 3 MB image hosted in US-East. Why does a CDN cut latency dramatically?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-cdn-1" value="0"><span>It compresses TCP packets more than HTTP</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-cdn-1" value="1"><span>It serves a cached copy from a nearby edge PoP instead of crossing the ocean</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-cdn-1" value="2"><span>It replaces PostgreSQL with Redis</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="2" data-why="Personalized or sensitive responses must never be stored on shared CDN edge caches."><div class="hdl-q-text">Q2. Which Cache-Control header should you use on /api/bank-balance?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-cdn-2" value="0"><span>public, max-age=31536000</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-cdn-2" value="1"><span>s-maxage=300</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-cdn-2" value="2"><span>private, no-store</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="An Origin Shield sits between edge PoPs and origin to protect the origin from global cache-miss bursts."><div class="hdl-q-text">Q3. What is the purpose of an Origin Shield in a CDN?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-cdn-3" value="0"><span>Block users from downloading videos</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-cdn-3" value="1"><span>Add a mid-tier cache so 300 edge misses collapse into fewer origin fetches</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-cdn-3" value="2"><span>Encrypt DNS queries</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-cdn')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-cdn')">Reset</button><span class="hdl-score" id="hdlq-k-cdn-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>CDN</b> → Move cacheable content physically close to users (beat the speed of light).</li><li><b>Pull CDN</b> → Lazy fetch on miss; <b>Push CDN</b> → Upload proactively.</li><li><b>Immutable hashed assets</b> → Long TTL; <b>HTML & private APIs</b> → Short TTL or <code>private, no-store</code>.</li><li><b>Origin Shield</b> → Stops hundreds of edge PoPs from hammering your origin at once.</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-cdn">
       <label for="c-k-cdn">Mark "CDN (Content Delivery Network)" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-dist">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 9.2 of 8</span>
         <span class="lvl lvl-int">Intermediate</span>
@@ -4291,48 +4355,61 @@ DELETE /v1/orders/55</div>
       <h3>Distributed Cache Architecture</h3>
       <p class="part-sub">Scaling Redis beyond one machine's RAM using sharding and replication.</p>
     </div>
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>Imagine you're building an e-commerce application.</p><ul><li><b>10 lakh users</b> browsing every day.</li><li><b>5 lakh products</b> in the catalog.</li><li>Product details are frequently requested.</li></ul><p>You use Redis to cache product information. Initially, you run <b>one Redis server</b>.</p><p>Now imagine your Redis cache needs <b>200 GB of memory</b>, but your Redis machine has only <b>64 GB RAM</b>. What happens?</p><ul><li>Redis runs out of available memory and starts evicting hot items (or rejecting writes).</li><li>Cache performance degrades sharply as requests fall back to PostgreSQL.</li><li>You cannot keep adding RAM to one machine indefinitely (vertical scaling wall).</li><li>If that single machine goes down, your <b>entire cache</b> becomes unavailable.</li></ul><p>This is where <b>Distributed Cache</b> comes in.</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What is a Distributed Cache?</span></h4><p>A <b>Distributed Cache</b> stores cached data across <b>multiple Redis servers</b> instead of storing everything on one server.</p><div class="hdl-cmp"><div class="hdl-cmp-card bad"><div class="hdl-cmp-title">Single Redis Server (Bad at Scale)</div><div class="hdl-nodes"><div class="hdl-node hot"><strong>Redis Server</strong><span>200 GB needed</span><span class="hdl-badge hot">OOM / SPOF</span></div></div><div class="hdl-cmp-cap">One machine handling all cached data. Hits RAM limit and is a Single Point of Failure.</div></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">Distributed Redis Cluster (Good)</div><div class="hdl-nodes"><div class="hdl-node ok"><strong>Redis 1</strong><span>~67 GB</span></div><div class="hdl-node ok"><strong>Redis 2</strong><span>~67 GB</span></div><div class="hdl-node ok"><strong>Redis 3</strong><span>~67 GB</span></div></div><div class="hdl-cmp-cap">Illustrative distribution of 200 GB across 3 servers.</div></div></div><p>Now each server handles only a portion of the data. This process is called <b>Sharding</b>.</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>What is Sharding?</span></h4><p><b>Sharding</b> means splitting data into smaller portions and distributing those portions across multiple servers.</p><p>Suppose you have these product keys and three Redis servers:</p><pre class="hdl-pre"><code>product:101   product:102   product:103
+product:104   product:105   product:106
 
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text">A <b>Distributed Cache</b> spreads cached data across multiple cache servers (using Consistent Hashing or Hash Slots) so memory capacity and throughput scale horizontally.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>Instead of one giant bookshelf that can't fit in the room, you use 10 bookshelves labeled A–C, D–F, etc. — and keep a backup copy of each shelf in case one tips over.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      <p>Redis Cluster splits keys into <b>16,384 hash slots</b> across primary shards, each with a failover replica. For extreme <b>Hot Keys</b>, add a 5-second <b>L1 Local Cache</b> inside each app server's own RAM!</p>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>2-Tier Caching: L1 Local RAM (0.05 ms, 5s TTL) → L2 Redis Cluster (1 ms, 5m TTL) → L3 PostgreSQL (25 ms).</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Putting all 200 GB of cache on a single Redis node creates both a memory wall and a massive Single Point of Failure.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Scale cache horizontally with hash slots/consistent hashing, and use L1 local caching to shield Redis from hot keys.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is the trade-off of an L1 local cache?</summary><div class="ans">Different app servers may briefly hold slightly different values for a few seconds until the short L1 TTL expires.</div></details></div>
-
-    <div class="done-row">
+                 Redis Cluster
+                       |
+        +--------------+--------------+
+        |              |              |
+     Redis 1        Redis 2        Redis 3
+        |              |              |
+    101, 104       102, 105       103, 106</code></pre><p>When the application requests <code>product:104</code>, the cluster-aware client calculates which Redis server owns that key and sends the request directly there.</p><ul><li><b>More total memory:</b> 3 × 64 GB = 192 GB (or 4 × 64 GB = 256 GB).</li><li><b>Higher throughput:</b> reads and writes spread across multiple CPUs and NICs.</li><li><b>Horizontal scalability:</b> need more space? Add another shard.</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>What are Hash Slots in Redis Cluster?</span></h4><p>Now the question is: <b>How does Redis decide which server should store a particular key?</b></p><p>Redis Cluster uses <b>16,384 hash slots</b> (numbered <code>0</code> to <code>16383</code>):</p><pre class="hdl-pre"><code>Product Key (&quot;product:101&quot;)
+            |
+            v
+   Hash Function: CRC16(key) % 16384
+            |
+            v
+   Hash Slot (0 - 16383)
+            |
+            v
+   Redis Primary responsible for that slot</code></pre><p>For example, imagine the cluster has three primary nodes:</p><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Redis node</th><th>Assigned hash slots</th><th>Share of keys</th></tr></thead><tbody><tr><td><b>Redis 1</b></td><td><code>0 – 5460</code></td><td>~33.3%</td></tr><tr><td><b>Redis 2</b></td><td><code>5461 – 10922</code></td><td>~33.3%</td></tr><tr><td><b>Redis 3</b></td><td><code>10923 – 16383</code></td><td>~33.3%</td></tr></tbody></table></div><p>When you run <code>redis.set("product:101", productData)</code>, Redis calculates the hash slot for <code>product:101</code> and routes the command to the primary owning that slot.</p><div class="hdl-note info"><b>Important:</b> Redis Cluster uses <b>hash slots</b>, not traditional consistent hashing rings. Both approaches solve the broader problem of distributing keys across servers while minimizing data movement when nodes are added or removed. To co-locate related keys on one shard, use hash tags like <code>user:{42}:cart</code> and <code>user:{42}:profile</code>.</div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">5</span><span>What is Replication? (And Sharding vs Replication)</span></h4><p>Sharding solves the memory problem, but introduces another problem: <b>Suppose Redis 2 crashes.</b> What happens to all the data stored on Redis 2?</p><p>To solve this, we use <b>Replication</b> — maintaining a copy of data on another Redis server.</p><div class="hdl-nodes"><div class="hdl-node primary"><strong>Redis Primary 1</strong><span>Handles writes & serves reads</span><span class="hdl-badge info">Primary</span></div><div class="hdl-arrow-h">── Replication ──▶</div><div class="hdl-node ok"><strong>Redis Replica 1</strong><span>Maintains a copy of primary data</span><span class="hdl-badge ok">Replica</span></div></div><p>If the primary server fails:</p><ul><li>Redis Cluster detects the failure (via quorum gossip).</li><li>An eligible replica is automatically promoted to <b>primary</b>.</li><li>The cluster redirects requests to the new primary.</li></ul><p>This is called <b>Automatic Failover</b>.</p><div class="hdl-note"><b>Note:</b> Redis replication is <b>asynchronous by default</b>, so a small amount of recently written data can be lost during failover (you usually rebuild cache from PostgreSQL anyway).</div><div class="hdl-sub">Sharding vs Replication</div><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Sharding</th><th>Replication</th></tr></thead><tbody><tr><td>Splits data across nodes</td><td>Copies data to another node</td></tr><tr><td>Improves memory capacity</td><td>Improves availability</td></tr><tr><td>Helps scale throughput</td><td>Helps recover from failures</td></tr><tr><td>Fixes: "RAM is full"</td><td>Fixes: "Server crashed"</td></tr></tbody></table></div><p><b>Remember:</b> Sharding = Distribution. Replication = Backup copy.</p></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">6</span><span>What is a Hot Key?</span></h4><p>Now let's understand another performance problem.</p><p>Imagine your application has 10 lakh users and one product suddenly goes viral — for example, <code>product:iphone</code> during a flash sale. Thousands of users request this <b>exact same key</b> simultaneously.</p><p>Even though you have 10 Redis servers, this particular key hashes to <b>one slot</b> and therefore belongs to <b>only one primary shard</b>. That single Redis server receives a disproportionately high number of requests.</p><div class="hdl-nodes"><div class="hdl-node ok"><strong>Redis 1</strong><span>Normal load (~5k req/s)</span></div><div class="hdl-node hot"><strong>Redis 2</strong><span>Very high load (50k req/s)</span><span class="hdl-badge hot">HOT!</span></div><div class="hdl-node ok"><strong>Redis 3</strong><span>Normal load (~5k req/s)</span></div></div><p class="hdl-cmp-cap" style="text-align:center">One popular key (product:iphone) is overloading its assigned shard.</p><p>Adding more Redis servers <b>does not automatically solve this</b> because the same key still maps to the exact same hash slot!</p></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Solution: L1 Local Cache (Multi-Level L1 / L2 / L3 Caching)</span></h4><p>To shield Redis from repeated hot-key requests, we introduce a fast local cache layer inside every app server:</p><ul><li><b>L1 (Local Cache):</b> Application's own RAM (e.g., Java <b>Caffeine</b>, Guava, or Go ristretto).</li><li><b>L2 (Distributed Cache):</b> Shared <b>Redis Cluster</b>.</li><li><b>L3 (Database):</b> <b>PostgreSQL</b> permanent source of truth.</li></ul><div class="hdl-cmp"><div class="hdl-cmp-card bad"><div class="hdl-cmp-title">Without L1 Cache</div><pre class="hdl-pre"><code>1,000 Requests for product:iphone
+            |
+            v
+      Redis Cluster (1 shard!)
+            |
+            v
+      Return Product</code></pre><div class="hdl-cmp-cap">Redis receives all 1,000 requests over the network.</div></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">With L1 + L2 Cache</div><pre class="hdl-pre"><code>Application Server
+       |
+       v
+Check L1 Local Cache (RAM)
+   +---+---+
+   |       |
+  HIT     MISS
+   |       |
+ Return    v
+       Redis L2 Cluster
+           | (miss)
+           v
+       PostgreSQL (L3)</code></pre><div class="hdl-cmp-cap">Most requests return directly from app RAM. Redis gets far fewer hits.</div></div></div><div class="hdl-sub">L1 vs L2 vs L3</div><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Layer</th><th>Storage</th><th>Illustrative latency</th><th>Typical TTL</th><th>Shared across servers?</th></tr></thead><tbody><tr><td><b>L1</b></td><td>Application RAM (e.g., Caffeine)</td><td><code>0.05 ms</code></td><td><code>5 sec – 30 sec</code></td><td>No (per app instance)</td></tr><tr><td><b>L2</b></td><td>Redis Cluster (distributed)</td><td><code>1 ms</code></td><td><code>5 min – 1 hr</code></td><td>Yes (all app servers)</td></tr><tr><td><b>L3</b></td><td>PostgreSQL (disk + buffer pool)</td><td><code>25 ms</code></td><td>N/A (source of truth)</td><td>Yes</td></tr></tbody></table></div><p class="hdl-cmp-cap">These are illustrative numbers to build intuition, not guaranteed performance figures.</p><div class="hdl-note"><b>Important — L1 Staleness & Redis Pub/Sub Invalidation:</b> L1 cache exists separately inside every application instance. If a product's price changes on Server A, Servers B and C could serve a stale price until their L1 TTL expires. In production, combine a <b>short L1 TTL</b> (e.g., 5–30s) with <b>Redis Pub/Sub invalidation</b>: when a writer updates PostgreSQL and deletes/updates the key in L2 Redis, it publishes <code>INVALIDATE product:iphone</code> on a Redis Pub/Sub channel so every subscribed app server immediately evicts <code>product:iphone</code> from its local L1 RAM!</div></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Complete Real-World Architecture</span></h4><p>Let's combine sharding, hash slots, replication, L1 local cache, and Pub/Sub invalidation into one production-ready architecture:</p><div class="hdl-stack"><div class="hdl-layer l-top"><strong>Users (10 lakh+)</strong><span>Web & mobile requests</span></div><div class="hdl-arrow-v">↓ HTTPS</div><div class="hdl-layer l-mid"><strong>Load Balancer / API Gateway</strong><span>Routes requests evenly across stateless app instances</span></div><div class="hdl-arrow-v">↓</div><div class="hdl-layer l-cache"><strong>Application Servers (Stateless Fleet)</strong><span>Each server has its own L1 local cache (Caffeine, ~5s TTL) + subscribes to Redis Pub/Sub invalidation</span></div><div class="hdl-arrow-v">↓ L1 MISS (plus Pub/Sub INVALIDATE broadcast)</div><div class="hdl-layer l-cache"><strong>Redis Cluster (L2 Distributed Cache)</strong><span>Sharding + 16,384 Hash Slots + Primary/Replica Replication + Automatic Failover</span></div><div class="hdl-arrow-v">↓ L2 MISS</div><div class="hdl-layer l-db"><strong>PostgreSQL (L3 Database)</strong><span>Permanent source of truth</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">9</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-dist"><div class="hdl-q" data-ans="1" data-why="Sharding splits the 200 GB across multiple Redis servers so total memory scales horizontally."><div class="hdl-q-text">Q1. You have 200 GB of cache data, but one Redis server has only 64 GB RAM. What do you use?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-1" value="0"><span>Replication</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-1" value="1"><span>Sharding</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-1" value="2"><span>L1 caching only</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="A replica keeps a copy of the primary&#x27;s data and gets promoted to primary when the primary fails."><div class="hdl-q-text">Q2. Your Redis primary crashes. What helps your cluster recover automatically?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-2" value="0"><span>Hash slots</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-2" value="1"><span>Replication (with automatic failover)</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-2" value="2"><span>TTL</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="0" data-why="Because a hot key maps to one hash slot, adding Redis shards won&#x27;t help — an L1 local cache serves repeated reads directly from app RAM."><div class="hdl-q-text">Q3. One product key receives 50,000 requests per second on a single shard. What reduces Redis load best?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-3" value="0"><span>L1 local cache (inside each app server)</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-3" value="1"><span>More database indexes</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-3" value="2"><span>Increase TTL only</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="0" data-why="Redis Cluster computes CRC16(key) % 16384 to map each key to one of 16,384 hash slots owned by a primary shard."><div class="hdl-q-text">Q4. Redis Cluster distributes keys across primaries using which mechanism?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-4" value="0"><span>16,384 hash slots</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-4" value="1"><span>One database per user</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-dist-4" value="2"><span>Round-robin</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-dist')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-dist')">Reset</button><span class="hdl-score" id="hdlq-k-dist-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Sharding</b> → More memory and throughput.</li><li><b>Replication</b> → Fault tolerance and availability.</li><li><b>Hash Slots (16,384)</b> → Decide where keys go in Redis Cluster.</li><li><b>Hot Key</b> → One key gets too many requests on a single shard.</li><li><b>L1 Local Cache + Pub/Sub</b> → Protect Redis from repeated hot-key reads while bounding staleness.</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-dist">
       <label for="c-k-dist">Mark "Distributed Cache Architecture" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-inval">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 9.3 of 8</span>
         <span class="lvl lvl-int">Intermediate</span>
@@ -4340,48 +4417,37 @@ DELETE /v1/orders/55</div>
       <h3>Cache Invalidation</h3>
       <p class="part-sub">One of the two hardest problems in computer science: keeping cache fresh.</p>
     </div>
-
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text"><b>Cache Invalidation</b> is the process of removing or updating stale data in the cache when the underlying source of truth in the database changes.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>When a restaurant changes the price of a burger in the main kitchen, someone must immediately erase the old price from the chalkboard outside.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      <ol><li><b>TTL (Time To Live):</b> Automatic expiry after N seconds (always include as safety net!).</li><li><b>Explicit Delete on Write:</b> Update DB → <code>DEL key</code> in Redis.</li><li><b>CDC Event-Driven Invalidation:</b> Database WAL stream triggers cache deletion automatically.</li></ol>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>Combine <b>Explicit Delete on Write</b> (instant freshness) + <b>10-minute TTL</b> (safety net in case a delete call fails).</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Forgetting to invalidate a cache key after an admin updates a product price lets customers buy items at yesterday's discount.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Always pair explicit cache deletion on writes with a reasonable TTL as your safety net.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Should you delete cache BEFORE or AFTER updating the DB?</summary><div class="ans">Update the DB first, then delete the cache — deleting before risks another concurrent reader immediately repopulating the cache with the old DB value!</div></details></div>
-
-    <div class="done-row">
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>Suppose a seller changes a laptop's price in PostgreSQL from <b>₹80,000</b> to <b>₹65,000</b> for a Diwali sale.</p><p>PostgreSQL has the new price. But:</p><ul><li><b>L2 Redis Cluster</b> still has <code>product:501 = ₹80,000</code> (TTL 1 hour).</li><li><b>50 App Servers' L1 RAM caches</b> (Caffeine) also hold <code>₹80,000</code> (TTL 30 seconds).</li><li>Users see ₹80,000 on the product page and ₹65,000 at checkout — trust and revenue break!</li></ul><p>That is why Phil Karlton famously said: <i>"There are only two hard things in Computer Science: cache invalidation and naming things."</i></p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What is Cache Invalidation?</span></h4><p><b>Cache Invalidation</b> is the set of strategies used to remove or update stale cached entries when the underlying database changes.</p><div class="hdl-cmp"><div class="hdl-cmp-card bad"><div class="hdl-cmp-title">Update Cache on Write (Risky)</div><p>Write DB → <code>SET product:501 newVal</code>. Two concurrent writes can finish out of order in Redis, leaving <b>permanently stale data</b> until TTL expires.</p></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">Delete Cache on Write (Recommended)</div><p>Write DB → <code>DEL product:501</code>. The next reader misses, reads the fresh DB row, and repopulates cache. Simpler and avoids stale overwrite races!</p></div></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>The 4 Core Invalidation Strategies</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Strategy</th><th>How it works</th><th>Staleness window</th><th>Best for</th></tr></thead><tbody><tr><td><b>TTL Expiration</b></td><td>Every key expires automatically after N seconds.</td><td>Up to TTL</td><td>Simple data where brief staleness is fine (catalogs, counts).</td></tr><tr><td><b>Write-time Delete</b></td><td>App updates DB, then calls <code>DEL key</code> in Redis.</td><td>Milliseconds</td><td>Most CRUD APIs (profiles, products, configs).</td></tr><tr><td><b>CDC / Debezium</b></td><td>Reads DB write-ahead log (binlog/WAL) and deletes Redis keys reliably.</td><td>Sub-second</td><td>Multi-service architectures where many writers touch one table.</td></tr><tr><td><b>Key Versioning</b></td><td>Store key as <code>product:501:v4</code>; bump version on change.</td><td>Zero (new reads hit new key)</td><td>Immutable assets, CDN bundles, config snapshots.</td></tr></tbody></table></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>Multi-Level Invalidation: L1 RAM + L2 Redis via Pub/Sub</span></h4><p>Deleting a key in L2 Redis does <b>NOT</b> automatically clear L1 local RAM on your 50 app servers! Each server keeps its own in-process copy (e.g., Caffeine).</p><p>How do we invalidate L1 across ALL 50 app servers in ~1 millisecond?</p><pre class="hdl-pre"><code>1. App Server A updates price in PostgreSQL (L3)
+2. App Server A executes:  DEL product:501          (clears L2 Redis)
+3. App Server A executes:  PUBLISH cache:inv &quot;product:501&quot;
+                                |
+          +---------------------+---------------------+
+          |                     |                     |
+          v                     v                     v
+   App Server A           App Server B          App Server C
+   evicts L1 key          evicts L1 key         evicts L1 key</code></pre><div class="hdl-note info"><b>Important:</b> Redis Pub/Sub is <b>fire-and-forget</b>. If App Server C briefly disconnects and misses an invalidation message, its <b>short L1 TTL (e.g., 5–30 s)</b> acts as the safety net so it self-heals automatically!</div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">5</span><span>Negative Caching (Stopping Missing-Key Lookups)</span></h4><p>What if an attacker requests <code>GET /products/999999999</code> (an ID that does <b>not exist</b>) 10,000 times per second?</p><p>This is called <b>Cache Penetration</b>. Every request misses L1, misses L2 Redis, and hammers PostgreSQL — returning empty rows forever.</p><div class="hdl-cmp"><div class="hdl-cmp-card bad"><div class="hdl-cmp-title">Without Negative Caching</div><p>DB returns <code>NOT FOUND</code> → nothing saved in Redis → next request hits DB again!</p></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">With Negative Caching + Bloom Filter</div><p>Cache a tiny sentinel <code>"__NULL__"</code> with a <b>short TTL (30–60 s)</b>. Optionally put a <b>Bloom Filter</b> in front to reject impossible IDs in RAM before Redis/DB.</p></div></div><p>Remember: when a real record with that ID is later created, invalidate the <code>"__NULL__"</code> entry just like any other key!</p></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">6</span><span>The Classic Race: DB Commit vs Redis DEL</span></h4><p>Even <b>delete-on-write</b> has a subtle race condition if two requests overlap:</p><pre class="hdl-pre"><code>Writer:  1. UPDATE DB (price=65k)           4. DEL product:501 (L2)
+Reader:               2. Cache MISS -&gt; SELECT DB (sees old 80k!)
+                                       3. Wait...
+Writer:                                     4. DEL (no-op, empty)
+Reader:                                        5. SET product:501 = 80k (STALE!)</code></pre><p><b>Fixes:</b></p><ul><li><b>Always keep a TTL</b> as a safety net so a rare race eventually heals.</li><li><b>Delayed double-delete</b> (delete now, wait ~500 ms, delete again) for low-frequency critical keys.</li><li><b>CDC invalidation</b> (Debezium → Kafka → deleter) so invalidations are driven strictly by committed DB log order.</li></ul></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Cache Invalidation Decision Matrix</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Freshness needed</th><th>Best pattern</th></tr></thead><tbody><tr><td>Can tolerate 1–5 min stale (feeds, analytics)</td><td>TTL only (+ jitter)</td></tr><tr><td>Must update in <1 sec (product price, user profile)</td><td>DB update → Redis <code>DEL</code> → Pub/Sub L1 evict (+ short L1 TTL)</td></tr><tr><td>Multiple services mutate same DB table</td><td>CDC (Debezium) → Kafka → Redis <code>DEL</code> + Pub/Sub</td></tr><tr><td>Financial balance / inventory checkout</td><td>Don't trust cache! Read from Primary DB / strong lock.</td></tr></tbody></table></div></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Complete Real-World Architecture</span></h4><div class="hdl-stack"><div class="hdl-layer l-top"><strong>Write Request (Update Product #501)</strong><span>Hits any stateless App Server</span></div><div class="hdl-arrow-v">↓ 1. Commit</div><div class="hdl-layer l-db"><strong>PostgreSQL Commit + Outbox/CDC Log</strong><span>Single source of truth updated first</span></div><div class="hdl-arrow-v">↓ 2. Invalidate</div><div class="hdl-layer l-cache"><strong>Redis L2 DEL + Redis Pub/Sub Broadcast</strong><span>Deletes product:501 AND publishes INVALIDATE message</span></div><div class="hdl-arrow-v">↓ 3. Broadcast</div><div class="hdl-layer l-mid"><strong>All 50 App Servers Evict L1 RAM</strong><span>Caffeine local cache drops product:501 in ~1 ms (TTL = fallback)</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">9</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-inval"><div class="hdl-q" data-ans="1" data-why="If two writes race, the slower writer can overwrite Redis with older data; deleting forces the next reader to load the latest committed DB value."><div class="hdl-q-text">Q1. Why is deleting a key on write usually preferred over overwriting the cache value on write?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-inval-1" value="0"><span>DEL uses less CPU than GET</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-inval-1" value="1"><span>Deleting avoids concurrent out-of-order writes leaving stale data in cache</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-inval-1" value="2"><span>Redis cannot overwrite existing keys</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Redis Pub/Sub delivers near-instant invalidation to every instance, and a short L1 TTL covers any missed fire-and-forget messages."><div class="hdl-q-text">Q2. You run 50 app servers with local L1 Caffeine caches and a shared L2 Redis. After updating a price, how do all 50 servers drop the stale L1 copy quickly?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-inval-2" value="0"><span>Wait for a weekly cron job</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-inval-2" value="1"><span>Broadcast the key over Redis Pub/Sub so every server evicts its L1 entry, plus keep a short L1 TTL as fallback</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-inval-2" value="2"><span>Restart all 50 app servers</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Caching a short-lived NULL sentinel (or rejecting impossible keys with a Bloom Filter) stops repeated misses from reaching the DB."><div class="hdl-q-text">Q3. An attacker spams GET /users/nonexistent-id and every request hits PostgreSQL. What stops this Cache Penetration?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-inval-3" value="0"><span>Increase L2 TTL to 24 hours</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-inval-3" value="1"><span>Negative caching (store a short-TTL NULL marker) and/or a Bloom Filter</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-inval-3" value="2"><span>Disable connection pooling</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-inval')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-inval')">Reset</button><span class="hdl-score" id="hdlq-k-inval-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Delete on write</b> beats overwrite on write (fewer races).</li><li><b>L1 + L2</b> → Invalidate L2 with <code>DEL</code> + broadcast L1 eviction with <b>Redis Pub/Sub</b> + keep short L1 TTL.</li><li><b>Negative Caching + Bloom Filter</b> → Stop missing-key attacks (Cache Penetration).</li><li><b>Always set a TTL</b> — never trust invalidation alone without a safety net.</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-inval">
       <label for="c-k-inval">Mark "Cache Invalidation" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-stamp">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 9.4 of 8</span>
         <span class="lvl lvl-adv">Advanced</span>
@@ -4389,48 +4455,41 @@ DELETE /v1/orders/55</div>
       <h3>Cache Stampede (Thundering Herd)</h3>
       <p class="part-sub">When one popular key expires and 10,000 requests slam the database at the exact same millisecond.</p>
     </div>
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>Imagine <b>50,000 users</b> are browsing your homepage banner, cached under one key: <code>home:deals</code> (TTL = 5 minutes).</p><p>At <b>12:00:00.000</b>, the key expires.</p><ul><li>At <b>12:00:00.010</b>, 2,000 requests arrive in the same millisecond.</li><li>All 2,000 see a <b>Cache MISS</b>.</li><li>All 2,000 fire the exact same heavy JOIN query at PostgreSQL simultaneously!</li><li>PostgreSQL CPU jumps to 100%, queries time out, retries pile on — <b>total outage</b>.</li></ul><p>This is a <b>Cache Stampede</b> (also called the <b>Thundering Herd</b> problem).</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>The 3 Famous Cache Disasters Compared</span></h4><p>In HLD interviews, people often mix up three related cache failures. Keep them crystal clear:</p><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Disaster</th><th>What happens</th><th>Trigger</th><th>Primary Fix</th></tr></thead><tbody><tr><td><b>Cache Stampede</b> (Breakdown / Thundering Herd)</td><td><b>ONE hot key</b> expires → thousands hit DB for that same key.</td><td>Hot key TTL expires or evicted.</td><td><b>Singleflight</b> (request coalescing), mutex lock, or early refresh.</td></tr><tr><td><b>Cache Avalanche</b></td><td><b>THOUSANDS of keys</b> expire at the exact same second (or whole Redis crashes).</td><td>Batch warmup all with <code>TTL=3600s</code>; node outage.</td><td><b>TTL Jitter</b> (<code>3600 + rand(0..300)</code>) + HA Redis Cluster + L1 fallback.</td></tr><tr><td><b>Cache Penetration</b></td><td>Requests ask for <b>keys that don't exist</b> — always miss cache and hit DB.</td><td>Bots/bugs querying invalid IDs.</td><td><b>Negative Caching</b> (cache NULL for 60s) + <b>Bloom Filter</b>.</td></tr></tbody></table></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>Fix 1: Singleflight (Request Coalescing)</span></h4><p>When 2,000 requests miss on the same key inside one app server, <b>only 1 goroutine/thread</b> queries PostgreSQL. The other 1,999 wait on the same in-flight promise and share the single result!</p><pre class="hdl-pre"><code>2,000 concurrent MISSes for &quot;home:deals&quot;
+                 |
+                 v
+         [ Singleflight Gate ]
+          /        |        \
+   1 leader    1,999 waiters share the SAME response!
+       |
+       v
+  PostgreSQL (1 query instead of 2,000!)
+       |
+       v
+  SET Redis + reply to all 2,000 callers</code></pre><p><b>Bonus:</b> For multi-server fleets, combine in-process Singleflight with a short <b>Redis distributed lock</b> (<code>SET lock:home:deals 1 NX PX 3000</code>) so at most 1 request across the entire cluster hits PostgreSQL.</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>Fix 2: TTL Jitter (Stopping Cache Avalanche)</span></h4><p>Suppose at midnight your cron job loads 500,000 products into Redis with <code>TTL = 3600s</code>. Exactly at 1:00 AM, all 500,000 expire together — <b>Cache Avalanche!</b></p><pre class="hdl-pre"><code>BAD:  redis.set(key, val, ttl = 3600)                  // all expire at 1:00:00!
+GOOD: redis.set(key, val, ttl = 3600 + random(0, 300)) // spread across 1:00–1:05</code></pre><p>Adding just <b>±10–15% random jitter</b> flattens expiration spikes into a gentle, flat background line.</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">5</span><span>Fix 3: Stale-While-Revalidate (Never Block Users)</span></h4><p>Instead of hard-deleting a hot key right when it expires, keep two timestamps: a <b>soft TTL</b> (refresh target) and a <b>hard TTL</b> (actual delete).</p><pre class="hdl-pre"><code>Soft TTL: 5 min   |   Hard TTL: 15 min
 
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text">A <b>Cache Stampede</b> occurs when a heavily requested cache key expires (or the cache restarts empty), causing thousands of concurrent requests to miss simultaneously and overwhelm the database.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>The doors of a Black Friday store open and 5,000 shoppers all rush through one narrow checkout counter at the exact same second.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      <ol><li><b>Request Coalescing (Singleflight / Mutex Lock):</b> Only <b>1 request</b> queries the DB and refills the cache; the other 9,999 wait 20 ms and read the fresh cached result!</li><li><b>TTL Jitter:</b> Add random seconds to every TTL so 100,000 keys don't expire together.</li><li><b>Background Refresh:</b> Refresh hot keys asynchronously before they expire.</li></ol>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>If the homepage banner key expires during IPL cricket finals, Singleflight drops DB load from 50,000 identical queries/sec down to literally <b>1 query</b>!</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>A single hot key expiring without stampede protection can trigger a cascading outage that kills both the database and the app servers.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Defeat cache stampedes with Singleflight (mutex lock), TTL jitter, and proactive background refresh.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is Cache Penetration?</summary><div class="ans">When attackers query millions of non-existent IDs (`user:-999`), missing the cache every time and hitting the DB. Fix by caching `NULL` for 30s or using a Bloom Filter!</div></details></div>
-
-    <div class="done-row">
+Request at 5m 02s:
+  -&gt; Returns slightly stale value INSTANTLY (0ms DB wait!)
+  -&gt; Triggers ONE background async refresh to update Redis</code></pre><p>Users <b>never</b> experience a sudden latency cliff when a hot key expires.</p></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">6</span><span>Probabilistic Early Expiration (XFetch)</span></h4><p>What if you want to avoid even running a separate background scheduler? With <b>Probabilistic Early Expiration</b>, as a key approaches expiration, each read rolls a tiny weighted die:</p><ul><li>With 50 seconds left: 0.01% chance a caller proactively refreshes in the background.</li><li>With 5 seconds left: 10% chance a caller refreshes it early.</li><li>Result: the key is refreshed <b>before</b> it ever hits zero!</li></ul></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Also Remember: Circuit Breaker + L1 Fallback</span></h4><p>What if Redis itself restarts? That's a cluster-wide avalanche. Protect PostgreSQL by combining:</p><ul><li><b>L1 Local Cache (Caffeine)</b> serving stale items briefly when Redis is unreachable.</li><li><b>Rate limiter / Bulkhead</b> capping concurrent DB-fallback queries per service.</li><li><b>Circuit Breaker</b> returning degraded defaults instead of taking down PostgreSQL too.</li></ul></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Complete Stampede-Proof Read Path</span></h4><div class="hdl-stack"><div class="hdl-layer l-top"><strong>Burst of 50,000 req/s for Hot Key</strong><span>Normal flash-sale traffic</span></div><div class="hdl-arrow-v">↓</div><div class="hdl-layer l-cache"><strong>L1 Local Cache + Bloom Filter</strong><span>Absorbs hot reads + rejects nonexistent IDs (stops Penetration)</span></div><div class="hdl-arrow-v">↓ L1 MISS</div><div class="hdl-layer l-mid"><strong>Singleflight + Short Distributed Lock</strong><span>Collapses concurrent misses into 1 DB query (stops Stampede)</span></div><div class="hdl-arrow-v">↓ 1 Leader</div><div class="hdl-layer l-cache"><strong>L2 Redis Cluster (TTL + Random Jitter)</strong><span>Staggers expirations + SWR soft TTL (stops Avalanche)</span></div><div class="hdl-arrow-v">↓ L2 MISS</div><div class="hdl-layer l-db"><strong>PostgreSQL (Protected by Rate Limit)</strong><span>Receives 1 query instead of 50,000</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">9</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-stamp"><div class="hdl-q" data-ans="1" data-why="Simultaneous expiration of thousands of keys is a Cache Avalanche; adding random jitter spreads expirations smoothly over time."><div class="hdl-q-text">Q1. A cron job caches 200,000 products with an identical 1-hour TTL. At hour 1, DB CPU spikes to 100%. What is this and how do you fix it?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-stamp-1" value="0"><span>Cache Penetration — add a Bloom Filter</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-stamp-1" value="1"><span>Cache Avalanche — add random TTL jitter</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-stamp-1" value="2"><span>Hot Key — disable caching</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="0" data-why="Singleflight (or a Redis SET NX lock) lets one request rebuild the cache while others share the result."><div class="hdl-q-text">Q2. ONE viral homepage key expires and 3,000 concurrent requests hit the DB at once. What stops all 3,000 from querying PostgreSQL?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-stamp-2" value="0"><span>Singleflight / mutex lock (only 1 leader fetches from DB)</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-stamp-2" value="1"><span>Increasing max connections to 10,000</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-stamp-2" value="2"><span>Changing JSON to XML</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="SWR eliminates tail-latency spikes by serving slightly stale data while asynchronously repopulating Redis."><div class="hdl-q-text">Q3. What does Stale-While-Revalidate guarantee for users when a hot key reaches its soft TTL?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-stamp-3" value="0"><span>Users wait 10 seconds for a fresh DB read</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-stamp-3" value="1"><span>Users receive the slightly stale cached value immediately while one background refresh runs</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-stamp-3" value="2"><span>The app returns HTTP 503</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-stamp')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-stamp')">Reset</button><span class="hdl-score" id="hdlq-k-stamp-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Stampede (1 hot key expires)</b> → Singleflight + mutex lock + Stale-While-Revalidate.</li><li><b>Avalanche (many keys expire / Redis down)</b> → TTL jitter + HA Redis Cluster + L1 fallback.</li><li><b>Penetration (fake/missing keys)</b> → Negative Caching (short-TTL NULL) + Bloom Filter.</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-stamp">
       <label for="c-k-stamp">Mark "Cache Stampede (Thundering Herd)" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-warm">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 9.5 of 8</span>
         <span class="lvl lvl-int">Intermediate</span>
@@ -4438,48 +4497,27 @@ DELETE /v1/orders/55</div>
       <h3>Cache Warming</h3>
       <p class="part-sub">Pre-loading hot data into a brand-new cache before users arrive.</p>
     </div>
-
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text"><b>Cache Warming</b> is proactively populating a fresh or restarted cache with the most frequently accessed keys before routing live production traffic to it.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>Pre-heating an oven and chopping onions <i>before</i> opening the restaurant doors at 7 PM.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      <p>Run a background script that reads the top 10,000 hottest products/profiles from a read replica and loads them into Redis before a flash sale or new region launch.</p>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>Before Amazon Prime Day starts at midnight, teams warm caches with top-deal product pages so the first second of traffic enjoys a 99% cache hit rate.</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Pointing 100% of live traffic at a cold empty cache immediately causes a massive database overload.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Warm your cache before big launches, flash sales, or region failovers.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Should cache warming query the primary DB?</summary><div class="ans">Prefer querying a Read Replica at a controlled rate so warming itself doesn't slow down live traffic.</div></details></div>
-
-    <div class="done-row">
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>You just built a brand-new Redis Cluster for a big Flipkart/Amazon <b>flash sale at 12:00 PM</b>, or you just failed over to a fresh disaster-recovery region.</p><p>At 12:00 PM, Redis is <b>100% empty ("cold cache")</b>. One million users open the app at once.</p><ul><li>Cache hit rate starts at <b>0%</b>.</li><li>Every single request falls straight through to PostgreSQL.</li><li>Your database collapses before the cache even gets warm!</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What is Cache Warming?</span></h4><p><b>Cache Warming</b> means proactively pre-loading the hottest, most likely-to-be-requested data into cache <b>before</b> live traffic hits it.</p><div class="hdl-cmp"><div class="hdl-cmp-card bad"><div class="hdl-cmp-title">Cold Cache (Lazy Only)</div><p>Hit rate = 0% at launch. Traffic slams PostgreSQL during the first 10 minutes until Redis fills up.</p></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">Warmed Cache</div><p>Hit rate = 95%+ at second 0. Top 100k products, configs, and homepage data are already in Redis (and L1!).</p></div></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>What Should You Warm? (The 80/20 Rule)</span></h4><p>Never try to load the entire 5 TB database into RAM — that wastes money and evicts hot items. Warm only the <b>working set</b>:</p><ul><li><b>Top 5–20% hottest entities</b> (from yesterday's analytics logs or Redis hot-key tracking).</li><li><b>Global shared payloads</b> (homepage banners, feature flags, exchange rates, category trees).</li><li><b>Scheduled-event data</b> (ticket seat maps 30 min before booking opens).</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>4 Production Ways to Warm a Cache</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Approach</th><th>How it works</th><th>Best for</th></tr></thead><tbody><tr><td><b>Startup / Pre-event Job</b></td><td>Batch worker reads top-N rows from read replica and pipelines <code>SET</code> into Redis (with jittered TTL!).</td><td>Flash sales, product launches, scheduled resets.</td></tr><tr><td><b>Shadow / Traffic Replay</b></td><td>Mirror 10–100% of read requests from old cluster to new empty cluster without returning its responses.</td><td>Blue/green cache migration, new DR region.</td></tr><tr><td><b>CDC Stream Hydration</b></td><td>Kafka/Debezium replays recent mutations into the new Redis cluster.</td><td>Keeping a secondary cache warm continuously.</td></tr><tr><td><b>Lazy + Gradual Traffic Shift</b></td><td>Send 1% → 5% → 25% → 100% of traffic via canary/DNS weight so cache warms safely.</td><td>General cutovers without big-bang risk.</td></tr></tbody></table></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">5</span><span>Critical Step: Always Add TTL Jitter When Warming!</span></h4><p>The #1 mistake engineers make during cache warming is writing 100,000 keys with the exact same expiration:</p><pre class="hdl-pre"><code>for product in top_100k_products:
+    ttl = 3600 + random.randint(0, 600)   # Spread expiry over 10 min!
+    redis.setex(f&quot;product:{product.id}&quot;, ttl, serialize(product))</code></pre><div class="hdl-note"><b>Warning:</b> If your warming script sets a fixed <code>TTL = 3600</code> without jitter, you literally scheduled a <b>Cache Avalanche</b> exactly 1 hour later!</div></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">6</span><span>What Can Go Wrong During Warming?</span></h4><ul><li><b>Warming from the Primary DB:</b> Scanning millions of rows on your production primary starves live checkout queries — always read from a <b>Read Replica</b> or data warehouse!</li><li><b>Forgetting to pipeline:</b> 100,000 sequential <code>SET</code> calls take minutes over RTT; Redis <b>pipelining</b> batches 500–1,000 commands per round trip and finishes in seconds.</li><li><b>Cold L1 caches:</b> Remember each brand-new app pod starts with empty L1 RAM — warm L1 on pod startup or ramp traffic gradually via Kubernetes readiness probe.</li></ul></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Handling Multi-Region Failover Without a Cold Meltdown</span></h4><p>When Region A dies and traffic shifts to Region B:</p><ul><li>Pre-size Region B's Redis Cluster (never auto-scale from 1 node during an outage).</li><li>Continuously mirror top-N keys or run a fast warm-up job from Region B's read replica.</li><li>Keep a <b>rate limiter</b> protecting Region B's DB while cache hit rate climbs from 0% → 90%.</li></ul></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Complete Pre-Sale Cache Warming Pipeline</span></h4><div class="hdl-stack"><div class="hdl-layer l-top"><strong>Analytics / Hot-Key Logs</strong><span>Identifies top 100k products & featured SKUs</span></div><div class="hdl-arrow-v">↓</div><div class="hdl-layer l-mid"><strong>Warm-Up Worker Job (T − 30 min)</strong><span>Reads from Read Replica, serializes JSON/Protobuf, pipelines writes</span></div><div class="hdl-arrow-v">↓ Pipelined SETEX</div><div class="hdl-layer l-cache"><strong>Redis L2 Cluster (Jittered TTLs)</strong><span>95%+ hit rate ready before a single buyer clicks</span></div><div class="hdl-arrow-v">↓ Pre-warm top 1k</div><div class="hdl-layer l-db"><strong>App Fleet (Readiness Warm L1)</strong><span>Loads top 1,000 ultra-hot items into local RAM before joining LB</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">9</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-warm"><div class="hdl-q" data-ans="1" data-why="Warming from a read replica protects live write traffic on the primary DB."><div class="hdl-q-text">Q1. Your warming job loads 500,000 products into Redis right before a sale. Which database should it read from?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-warm-1" value="0"><span>The primary write database at full speed</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-warm-1" value="1"><span>A read replica (or offline snapshot) with rate limiting</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-warm-1" value="2"><span>User browsers</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Fixed TTLs during bulk warming create synchronized mass expiration — a classic Cache Avalanche."><div class="hdl-q-text">Q2. Why MUST a cache-warming script add random TTL jitter to pre-loaded keys?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-warm-2" value="0"><span>To make keys expire faster</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-warm-2" value="1"><span>To prevent all 500,000 keys from expiring at the exact same second (Cache Avalanche)</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-warm-2" value="2"><span>Redis rejects identical TTLs</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Pipelining eliminates per-command network RTT waiting, boosting write throughput by 10x+."><div class="hdl-q-text">Q3. How do you make a warming script insert 100,000 keys into Redis much faster?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-warm-3" value="0"><span>Open 100,000 separate TCP connections</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-warm-3" value="1"><span>Use Redis pipelining to batch commands per network round trip</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-warm-3" value="2"><span>Turn off RAM</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-warm')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-warm')">Reset</button><span class="hdl-score" id="hdlq-k-warm-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Warm the top 5–20%</b>, not the whole database.</li><li><b>Read from a Replica</b> + use <b>Redis pipelining</b>.</li><li><b>Always add TTL jitter</b> when warming so keys don't avalanche together.</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-warm">
       <label for="c-k-warm">Mark "Cache Warming" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-redis">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 9.6 of 8</span>
         <span class="lvl lvl-int">Intermediate</span>
@@ -4487,48 +4525,25 @@ DELETE /v1/orders/55</div>
       <h3>Redis in Practice</h3>
       <p class="part-sub">Much more than a simple key-value store — the Swiss Army knife of HLD.</p>
     </div>
-
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text"><b>Redis</b> is an ultra-fast, single-threaded, in-memory data structure store supporting Strings, Hashes, Lists, Sets, Sorted Sets, Streams, HyperLogLog, and Geospatial indexes.</p>
-    </div>
-
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>If Memcached is a plain locker, Redis is a smart workshop with built-in scoreboards, queues, maps, and atomic counters.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      <ul><li><b>Strings:</b> Caching JSON, atomic counters (<code>INCR</code>), rate limiting.</li><li><b>Sorted Sets (ZSET):</b> Live gaming leaderboards, top trending hashtags, delayed job queues.</li><li><b>Geo:</b> Finding nearby Uber drivers or restaurants!</li><li><b>HyperLogLog:</b> Counting millions of unique visitors using only <b>12 KB of RAM</b>!</li></ul>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>Because Redis processes commands on a single main thread, every single command is naturally atomic with zero lock contention — handling 100,000+ ops/sec per core!</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Running slow O(N) commands like `KEYS *` on a production Redis instance blocks the single thread and freezes every single user request!</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Use Redis for caching, sessions, rate limits, leaderboards (ZSET), and geo-queries — never run `KEYS *` in production.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>Can Redis survive a crash without losing data?</summary><div class="ans">Yes — via RDB (periodic snapshots) and AOF (Append-Only File logging every write).</div></details></div>
-
-    <div class="done-row">
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>Saying "I'll put Redis there" in an interview is only half an answer. Follow-up questions immediately hit:</p><ul><li>Why is Redis so fast (~100k+ ops/sec on a single core)?</li><li>Which <b>data structure</b> should you use for a leaderboard, rate limiter, or unique viewer counter?</li><li>What happens to your data if Redis restarts — does it vanish?</li><li>When do you choose <b>Redis Sentinel</b> vs <b>Redis Cluster</b>?</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>Why Is Redis So Fast?</span></h4><p>Redis achieves sub-millisecond latency for three reasons:</p><ul><li><b>In-memory:</b> Data lives in RAM (~100 ns access) instead of disk (~100 µs–10 ms).</li><li><b>Single-threaded command execution</b> (with I/O multiplexing via <code>epoll</code>): zero lock contention, zero context switching, and <b>atomic single commands</b> (like <code>INCR</code>, <code>SET NX</code>).</li><li><b>Optimized C data structures</b> (ziplist/listpack, skiplist, HyperLogLog, bitmaps).</li></ul><div class="hdl-note"><b>Careful!:</b> Because Redis runs commands on <b>one main thread</b>, one slow O(N) command like <code>KEYS *</code> on 10 million keys freezes the entire Redis server! Always use <code>SCAN</code> in production.</div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>Redis Data Structures You Must Know for HLD</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Structure</th><th>Key Commands</th><th>Killer Real-World Use Case</th></tr></thead><tbody><tr><td><b>String</b></td><td><code>GET/SET/INCR/SET NX</code></td><td>JSON cache, counters, distributed locks, rate limiters.</td></tr><tr><td><b>Hash</b></td><td><code>HGET/HSET/HINCRBY</code></td><td>User objects / product fields (update 1 field without rewriting whole JSON).</td></tr><tr><td><b>List</b></td><td><code>LPUSH/RPOP/LTRIM</code></td><td>Recent activity feed (capped list), simple FIFO queues.</td></tr><tr><td><b>Set</b></td><td><code>SADD/SISMEMBER/SINTER</code></td><td>Unique tags, mutual friends, online users.</td></tr><tr><td><b>Sorted Set (ZSET)</b></td><td><code>ZADD/ZREVRANGE/ZSCORE</code></td><td><b>Leaderboards</b>, sliding-window rate limiter, delayed job queues!</td></tr><tr><td><b>HyperLogLog</b></td><td><code>PFADD/PFCOUNT</code></td><td>Count billions of unique viewers in just <b>12 KB</b> (<1% error).</td></tr><tr><td><b>Bitmap / Bitfield</b></td><td><code>SETBIT/BITCOUNT</code></td><td>Daily active user flags (1 bit per user!).</td></tr><tr><td><b>Geo</b></td><td><code>GEOADD/GEOSEARCH</code></td><td>Nearby drivers / restaurants (geohash on top of Sorted Set).</td></tr><tr><td><b>Pub/Sub & Streams</b></td><td><code>PUBLISH/XADD/XREADGROUP</code></td><td><b>L1 cache invalidation</b> (Pub/Sub) vs durable event logs (Streams).</td></tr></tbody></table></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>Persistence: RDB vs AOF</span></h4><p>Even though Redis is in-memory, it can persist data to disk so restarts don't wipe everything:</p><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Feature</th><th>RDB (Snapshot)</th><th>AOF (Append-Only File)</th></tr></thead><tbody><tr><td>How it works</td><td>Saves point-in-time binary snapshot every N min/writes.</td><td>Logs every write command as it happens (like a WAL).</td></tr><tr><td>Max data loss</td><td>Minutes since last snapshot.</td><td>~1 second (<code>everysec</code>) or 0 (<code>always</code>, slower).</td></tr><tr><td>File size & restart speed</td><td>Compact, fast restart.</td><td>Larger file, slower replay (compacted by rewrite).</td></tr><tr><td>Best choice</td><td>Pure cache / quick backups.</td><td>Sessions, queues, counters — or enable <b>both</b> together!</td></tr></tbody></table></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">5</span><span>High Availability: Sentinel vs Cluster</span></h4><div class="hdl-cmp"><div class="hdl-cmp-card accent"><div class="hdl-cmp-title">Redis Sentinel (HA Only)</div><p>1 Primary + Replicas + Sentinel quorum monitoring failover.<br><b>Memory limit:</b> fits on 1 machine (e.g., &lt; 64 GB).<br><b>Good for:</b> simpler apps, full multi-key transactions.</p></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">Redis Cluster (HA + Sharding)</div><p>Multiple Primaries sharing <b>16,384 hash slots</b>, each with replicas.<br><b>Memory limit:</b> scales horizontally to terabytes.<br><b>Good for:</b> large L2 distributed caches & high write throughput.</p></div></div></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">6</span><span>Production Pitfalls (What Interviews Love to Ask)</span></h4><ul><li><b>Big keys:</b> A single 50 MB Hash or List blocks the event loop when deleted with <code>DEL</code> — use <code>UNLINK</code> (async background free) and split huge collections.</li><li><b>Wrong <code>maxmemory-policy</code>:</b> Pure cache should use <code>allkeys-lru</code> or <code>allkeys-lfu</code>; mixed cache + locks should use <code>volatile-lru</code> (never evict lock keys without TTL? Actually locks always have TTL — put locks on a <b>separate Redis instance</b> with <code>noeviction</code>!).</li><li><b><code>KEYS *</code> in production:</b> Blocks Redis for seconds → always use cursor-based <code>SCAN</code>.</li></ul></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Memory Optimization Checklist</span></h4><ul><li>Shorten huge key prefixes (<code>p:101</code> instead of <code>ecommerce_production_product_detail_cache_v2:101</code> across 100M keys saves gigabytes!).</li><li>Compress large JSON payloads (&gt;1 KB) with zstd/lz4 or use Protobuf.</li><li>Always run cache Redis and lock/session Redis as <b>separate clusters</b> so heavy cache eviction can never kick out locks or user sessions.</li></ul></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Production Redis Deployment Blueprint</span></h4><div class="hdl-stack"><div class="hdl-layer l-top"><strong>App Servers (Connection Pool + L1 Caffeine)</strong><span>Pipelined async client (Lettuce/go-redis)</span></div><div class="hdl-arrow-v">↓</div><div class="hdl-layer l-cache"><strong>L2 Cache Redis Cluster (allkeys-lfu)</strong><span>3+ Primaries (16,384 slots) + Replicas across AZs, RDB off or periodic</span></div><div class="hdl-arrow-v">Separate pool</div><div class="hdl-layer l-mid"><strong>Session / Lock Redis (noeviction + AOF)</strong><span>Isolated Sentinel/Cluster so locks & sessions are never evicted!</span></div><div class="hdl-arrow-v">Async broadcast</div><div class="hdl-layer l-db"><strong>Pub/Sub Channel (cache:inv)</strong><span>Broadcasts invalidation events to all App Server L1 caches</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">9</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-redis"><div class="hdl-q" data-ans="2" data-why="HyperLogLog (PFADD/PFCOUNT) estimates cardinality up to billions in ~12 KB with &lt;1% error."><div class="hdl-q-text">Q1. Which Redis data structure is best for counting approximate unique daily viewers across 100 million hits using only ~12 KB of RAM?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-redis-1" value="0"><span>Set</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-redis-1" value="1"><span>Sorted Set</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-redis-1" value="2"><span>HyperLogLog</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Because Redis command execution is single-threaded, O(N) blocking commands like KEYS * stall the entire server; use SCAN instead."><div class="hdl-q-text">Q2. Why should you NEVER run KEYS * on a large production Redis server?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-redis-2" value="0"><span>It deletes all keys</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-redis-2" value="1"><span>Redis executes commands on one main thread, so scanning millions of keys freezes all other clients</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-redis-2" value="2"><span>It disables replication</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="0" data-why="Sentinel handles failover for a single primary; Cluster adds horizontal sharding across 16,384 hash slots plus failover."><div class="hdl-q-text">Q3. When should you choose Redis Cluster over Redis Sentinel?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-redis-3" value="0"><span>When data no longer fits in one machine's RAM or write throughput exceeds one primary</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-redis-3" value="1"><span>When you only need 100 MB of cache</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-redis-3" value="2"><span>When you need SQL JOINs</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-redis')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-redis')">Reset</button><span class="hdl-score" id="hdlq-k-redis-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Fast</b> because: RAM + single-threaded event loop + lean data structures.</li><li><b>ZSET</b> = leaderboards/sliding window · <b>HyperLogLog</b> = unique counts (12 KB) · <b>Hash</b> = partial object updates.</li><li><b>Never run KEYS *</b> (use <code>SCAN</code>) and <b>separate cache Redis from lock/session Redis</b>.</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-redis">
       <label for="c-k-redis">Mark "Redis in Practice" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-lock">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 9.7 of 8</span>
         <span class="lvl lvl-adv">Advanced</span>
@@ -4536,48 +4551,39 @@ DELETE /v1/orders/55</div>
       <h3>Distributed Locks</h3>
       <p class="part-sub">Coordinating multiple servers so only one server runs a critical job at a time.</p>
     </div>
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>On a single server, Java <code>synchronized</code> or a mutex keeps two threads from running the same critical section at once.</p><p>In a microservices fleet with <b>20 servers</b>, memory isn't shared! Imagine:</p><ul><li>Only <b>1 seat (A12)</b> is left on BookMyShow.</li><li>User A's request lands on <b>Server 1</b>; User B's lands on <b>Server 2</b> at the exact same millisecond.</li><li>Both servers check "is A12 free?" → BOTH see YES → <b>double-booking!</b></li></ul><p>Or a scheduled billing cron runs on 3 pods at midnight and <b>charges every customer 3 times</b>.</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What is a Distributed Lock?</span></h4><p>A <b>Distributed Lock</b> uses a shared coordinator (like Redis, ZooKeeper, or etcd) so only <b>one server at a time</b> across an entire cluster can acquire exclusive permission to touch a resource.</p><div class="hdl-cmp"><div class="hdl-cmp-card bad"><div class="hdl-cmp-title">Without Distributed Lock</div><p>Server 1 & Server 2 both read "seat free" and both book seat A12. Duplicate charge / double booking!</p></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">With Distributed Lock</div><p>Server 1 acquires <code>lock:seat:A12</code>. Server 2 sees it taken and retries or returns "Seat already locked".</p></div></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>How to Implement a Safe Single-Instance Redis Lock</span></h4><p>There are <b>three mandatory rules</b> when acquiring & releasing a lock in Redis:</p><pre class="hdl-pre"><code># 1. ACQUIRE atomically: NX (only if not exists) + PX (lease TTL prevents deadlock if server crashes!)
+SET lock:seat:A12 &quot;unique-owner-token-uuid&quot; NX PX 10000
 
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text">A <b>Distributed Lock</b> is a shared synchronization primitive (in Redis, ZooKeeper, or etcd) that ensures only one machine across an entire cluster can access a shared resource at the same time.</p>
-    </div>
+# 2. DO WORK (quickly, within lease!)
 
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>One physical bathroom key hanging at a cafe counter — whoever holds the key has exclusive access, and if they accidentally leave with it, a spare timer unlocks it after 5 minutes.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      <div class="ascii">SET lock:seat_12A "owner_uuid_99" NX EX 30</div><p><code>NX</code> ensures atomic acquire; <code>EX 30</code> auto-expires if the server crashes; always verify your owner UUID in a Lua script before releasing!</p>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>Preventing two cron servers from billing the same subscription twice, or temporarily holding concert seat 12A for 5 minutes during checkout.</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>If Server A pauses for a 35-second GC pause, its 30s lock expires, Server B acquires the lock, and then Server A wakes up and writes stale data!</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Distributed locks MUST have a TTL and an owner token — and for strict correctness, pair them with fencing tokens.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>What is Redlock?</summary><div class="ans">Redis's multi-node distributed lock algorithm acquiring locks on a majority (e.g., 3 of 5) of independent Redis nodes.</div></details></div>
-
-    <div class="done-row">
+# 3. RELEASE safely via Lua script (check token FIRST so you never delete someone else&#x27;s lock!)
+if redis.call(&quot;GET&quot;, KEYS[1]) == ARGV[1] then
+  return redis.call(&quot;DEL&quot;, KEYS[1])
+else
+  return 0
+end</code></pre><ul><li><b>Always set TTL (<code>PX</code>):</b> If Server 1 crashes mid-request, the lock auto-expires instead of locking everyone out forever.</li><li><b>Always use a unique token + Lua delete:</b> If Server 1 paused past TTL and Server 2 grabbed the lock, a blind <code>DEL</code> from Server 1 would delete Server 2's lock!</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>Redis Lock vs Redlock vs ZooKeeper / etcd</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Mechanism</th><th>Consistency</th><th>Typical use case</th><th>Trade-off</th></tr></thead><tbody><tr><td><b>Single Redis <code>SET NX PX</code></b></td><td>Best-effort (async failover can lose lock)</td><td>Efficiency: avoid duplicate work, cron dedup, rate limiting.</td><td>Fast (~1 ms), simple, NOT safe for banking invariants alone.</td></tr><tr><td><b>Redlock (5 independent Redis nodes)</b></td><td>Majority quorum (3 of 5)</td><td>Debated middle ground; vulnerable to clock jumps & GC pauses.</td><td>Complex to operate correctly (Martin Kleppmann critique).</td></tr><tr><td><b>ZooKeeper / etcd (Raft/ZAB)</b></td><td>Strong linearizable consistency</td><td>Leader election, cluster config, critical correctness.</td><td>Higher latency (~5–20 ms), lower throughput than Redis.</td></tr><tr><td><b>Database row lock / unique constraint</b></td><td>ACID strong consistency</td><td><b>Final truth</b> for money, inventory, seat booking!</td><td>Zero extra infra — always combine with DB constraint!</td></tr></tbody></table></div></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">5</span><span>The GC Pause Trap (Why TTL Locks Aren't 100% Safe Alone!)</span></h4><p>Imagine Server 1 acquires a 10-second lock, then suffers a <b>15-second JVM Stop-the-World GC pause</b> right before writing to the database:</p><pre class="hdl-pre"><code>t=0s:  Server 1 acquires lock (TTL 10s)
+t=1s:  Server 1 starts GC PAUSE...
+t=10s: Lock expires automatically in Redis!
+t=11s: Server 2 acquires the SAME lock and writes to DB
+t=15s: Server 1 wakes up, STILL THINKS IT HOLDS THE LOCK, overwrites DB!</code></pre><p><b>How do you defeat this?</b> With <b>Fencing Tokens</b> (next topic 9.8!) and <b>database unique constraints</b> — never rely solely on a lease timer for correctness.</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">6</span><span>Lock Lease Renewal (Watchdog)</span></h4><p>For legitimate long tasks (e.g., 30-second video encode), clients like <b>Redisson</b> run a background <b>watchdog</b> that renews the lock TTL every <code>TTL / 3</code> seconds as long as the worker thread is still alive — preventing premature expiry without picking a huge static TTL.</p></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Efficiency vs Correctness Rule of Thumb</span></h4><ul><li><b>For Efficiency</b> (don't run the same report twice, avoid redundant cache rebuilds): Redis <code>SET NX PX</code> is awesome and fast.</li><li><b>For Correctness</b> (don't double-charge a card or double-book seat A12): ALWAYS enforce the rule with a <b>DB UNIQUE constraint / optimistic version / fencing token</b>.</li></ul></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Safe Distributed Locking Architecture</span></h4><div class="hdl-stack"><div class="hdl-layer l-top"><strong>20 Stateless App Servers</strong><span>Competing to process seat A12 / invoice #99</span></div><div class="hdl-arrow-v">↓ Acquire lock</div><div class="hdl-layer l-cache"><strong>Redis Lock Service (Isolated, noeviction)</strong><span>SET NX PX + unique token + Lua safe release</span></div><div class="hdl-arrow-v">↓ Grant</div><div class="hdl-layer l-mid"><strong>Monotonic Fencing Token / Watchdog</strong><span>Increments on every grant (token=33, token=34...)</span></div><div class="hdl-arrow-v">↓ Commit with guard</div><div class="hdl-layer l-db"><strong>PostgreSQL (Final Safety Guard)</strong><span>Rejects stale token (33 < 34) + UNIQUE constraint on (show_id, seat_id)</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">9</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-lock"><div class="hdl-q" data-ans="1" data-why="Checking the unique owner token atomically inside Lua guarantees you only delete the lock you actually hold."><div class="hdl-q-text">Q1. Why must you release a Redis lock using a Lua script that checks a unique owner token before calling DEL?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-lock-1" value="0"><span>Lua is faster than TCP</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-lock-1" value="1"><span>To avoid accidentally deleting another server's lock if your own lock expired during a pause</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-lock-1" value="2"><span>Redis forbids calling DEL from Java</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Without a lease expiration, a crashed lock holder never calls DEL, blocking all other workers indefinitely."><div class="hdl-q-text">Q2. What happens if you acquire a Redis lock without a TTL (PX/EX) and the server crashes?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-lock-2" value="0"><span>Redis auto-detects the crash in 1 ms</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-lock-2" value="1"><span>A deadlock: the lock stays stuck forever until manually deleted</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-lock-2" value="2"><span>The lock moves to a replica</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="Async failover or GC pauses can let two callers believe they hold a lock; the DB constraint/fencing token guarantees correctness."><div class="hdl-q-text">Q3. For preventing double-booking of a concert seat (correctness), what is the safest final guard?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-lock-3" value="0"><span>Redis lock alone with no DB constraint</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-lock-3" value="1"><span>A database UNIQUE constraint / fencing token combined with the lock</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-lock-3" value="2"><span>A longer client timeout</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-lock')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-lock')">Reset</button><span class="hdl-score" id="hdlq-k-lock-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Acquire:</b> <code>SET key uuid NX PX ttl</code> (atomic + lease).</li><li><b>Release:</b> Lua script checking <code>GET == uuid</code> before <code>DEL</code>.</li><li><b>Efficiency</b> → Redis lock. <b>Correctness</b> → Fencing tokens + DB <code>UNIQUE</code> constraints!</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-lock">
       <label for="c-k-lock">Mark "Distributed Locks" as mastered</label>
     </div>
-  </article>
+</article>
 
   <article class="topic" id="k-ver">
-    <div class="part">
+<div class="part">
       <div class="part-top">
         <span class="pn">Topic 9.8 of 8</span>
         <span class="lvl lvl-adv">Advanced</span>
@@ -4585,46 +4591,39 @@ DELETE /v1/orders/55</div>
       <h3>Fencing Tokens & Optimistic Locking</h3>
       <p class="part-sub">How databases protect against slow/paused servers holding expired locks.</p>
     </div>
+<div class="hdl-wrap">
+<div class="hdl-sec sec-prob"><h4 class="hdl-h"><span class="hdl-num">1</span><span>First, what problem are we solving?</span></h4><p>Two real-world concurrency bugs break naive distributed systems:</p><ul><li><b>Lost Update:</b> Alice and Bob open the same document (version 5). Alice saves her edit (overwrites to her copy). Bob clicks save 1 second later and <b>silently wipes out Alice's edit</b>!</li><li><b>Zombie Lock Holder:</b> Client 1 acquires a lock, freezes for 15s (GC pause / network stall), wakes up after its lock expired, and <b>overwrites Client 2's newer write</b>.</li></ul></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">2</span><span>What Are Fencing Tokens & Optimistic Locking?</span></h4><p>Both techniques reject stale writes at the <b>storage layer</b> using a monotonically increasing number:</p><div class="hdl-cmp"><div class="hdl-cmp-card accent"><div class="hdl-cmp-title">Fencing Token (Lock Guard)</div><p>The lock service hands out a strictly increasing number (<code>33</code>, <code>34</code>, <code>35</code>...) on every lock acquisition. Storage <b>rejects any write with a lower token</b> than the latest seen.</p></div><div class="hdl-cmp-card good"><div class="hdl-cmp-title">Optimistic Locking (CAS / Version)</div><p>Every row carries a <code>version</code> column (no lock held!). Updates only succeed if the version still matches what you read — otherwise <b>0 rows updated → retry</b>.</p></div></div></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">3</span><span>How Fencing Tokens Stop the Zombie Client</span></h4><pre class="hdl-pre"><code>t=0s:  Client 1 acquires lock -&gt; gets token = 33
+t=1s:  Client 1 freezes (GC pause!)
+t=10s: Lock expires!
+t=11s: Client 2 acquires lock -&gt; gets token = 34
+t=12s: Client 2 writes (token=34) -&gt; Storage accepts! (max_token = 34)
+t=15s: Client 1 wakes up, writes (token=33) -&gt; Storage REJECTS (33 &lt; 34)!</code></pre></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">4</span><span>How Optimistic Locking Works in SQL & HTTP</span></h4><p><b>In PostgreSQL (Compare-And-Swap):</b></p><pre class="hdl-pre"><code>-- 1. Read row (gets version = 5, stock = 1)
+SELECT stock, version FROM products WHERE id = 42;
 
-    <div class="def-card">
-      <div class="card-lbl">📖 Proper Definition</div>
-      <p class="def-text">A <b>Fencing Token</b> is a strictly increasing number issued with every lock acquisition; the storage layer rejects any write carrying an older token. <b>Optimistic Locking</b> uses a row <code>version</code> column to reject stale updates without holding locks.</p>
-    </div>
+-- 2. Conditional update (atomic!)
+UPDATE products
+SET stock = 0, version = version + 1
+WHERE id = 42 AND version = 5 AND stock &gt; 0;
 
-    <div class="analogy-box">
-      <div class="card-lbl">🍕 Everyday Example (Zero Tech Jargon)</div>
-      <p>Every new manager gets a higher badge number (#101, #102). If fired Manager #101 comes back late and tries to sign a check, the bank sees #102 already signed earlier and rejects #101.</p>
-    </div>
-
-    
-
-    <div class="teach-body">
-      <div class="ascii">UPDATE inventory SET stock = stock - 1, version = version + 1
-WHERE product_id = 42 AND version = 7;</div>
-    </div>
-
-    <div class="example-box">
-      <div class="card-lbl">💻 Real-World Worked Example</div>
-      <p>For 95% of web apps, SQL Optimistic Locking (<code>WHERE version = 7</code>) is cleaner, faster, and safer than managing external Redis distributed locks.</p>
-    </div>
-
-    <div class="break-box">
-      <div class="card-lbl">⚠️ What Breaks If You Ignore It</div>
-      <p>Relying on a Redis lock alone without fencing tokens or DB constraints can still allow a paused zombie process to overwrite newer data.</p>
-    </div>
-
-    <div class="rule-box">
-      <div class="card-lbl">🎯 One-Line Memory Rule</div>
-      <p>Locks coordinate politely; Fencing Tokens and DB Optimistic Locking enforce correctness at the storage layer.</p>
-    </div>
-
-    <div class="qa-wrap"><h4 class="subh">Check Your Understanding</h4><details class="qa"><summary>When is Optimistic Locking better than Pessimistic Locking?</summary><div class="ans">When conflicts are rare. Pessimistic locking (`SELECT FOR UPDATE`) is better when thousands of users fight over the exact same hot row.</div></details></div>
-
-    <div class="done-row">
+-- Check rows_affected:
+--   1 row  -&gt; YOU WON! Proceed to payment.
+--   0 rows -&gt; Someone else modified it first! Re-read &amp; retry (or return 409 Conflict).</code></pre><p><b>In HTTP APIs (ETags):</b> Return <code>ETag: "v5"</code> on <code>GET</code>; client sends <code>If-Match: "v5"</code> on <code>PUT</code>; server returns <code>412 Precondition Failed</code> if another client updated it first.</p></div>
+<div class="hdl-sec"><h4 class="hdl-h"><span class="hdl-num">5</span><span>Optimistic vs Pessimistic Locking</span></h4><div class="hdl-tbl-wrap"><table class="hdl-tbl"><thead><tr><th>Dimension</th><th>Optimistic Locking (version)</th><th>Pessimistic Locking (SELECT FOR UPDATE)</th></tr></thead><tbody><tr><td>Assumes contention is…</td><td><b>Low</b> (conflicts are rare)</td><td><b>High</b> (hot row updated constantly)</td></tr><tr><td>Holds DB locks during think-time?</td><td><b>No</b> — high read concurrency</td><td><b>Yes</b> — blocks other writers</td></tr><tr><td>On conflict</td><td>Retry loop (reads fresh version)</td><td>Waits in queue until lock releases</td></tr><tr><td>Best for</td><td>User profiles, wiki edits, general inventory</td><td>Flash-sale single SKU, ledger balances, seat reservation</td></tr></tbody></table></div></div>
+<div class="hdl-sec sec-warn"><h4 class="hdl-h"><span class="hdl-num">6</span><span>What Breaks If You Ignore Fencing Tokens?</span></h4><ul><li><b>Silent data corruption:</b> A stalled worker overwrites newer data with stale state — no exception thrown, nearly impossible to debug.</li><li><b>Infinite retry storms:</b> Under 100× contention on one flash-sale item, optimistic locking fails 99% of requests and hammers the DB with retries — switch hot items to <b>pessimistic locking</b> or <b>atomic conditional SQL</b> (<code>SET stock = stock - 1 WHERE stock &gt; 0</code>) or a queue!</li></ul></div>
+<div class="hdl-sec sec-sol"><h4 class="hdl-h"><span class="hdl-num">7</span><span>Bonus: Conditional Update Without a Version Column</span></h4><p>For counters and inventory, you don't even need a round-trip read + version check — let the DB execute it atomically in one statement:</p><pre class="hdl-pre"><code>UPDATE inventory
+SET qty = qty - 1
+WHERE sku_id = 99 AND qty &gt;= 1;   -- Fails cleanly (0 rows) if sold out!</code></pre></div>
+<div class="hdl-sec sec-arch"><h4 class="hdl-h"><span class="hdl-num">8</span><span>Complete End-to-End Write Safety Stack</span></h4><div class="hdl-stack"><div class="hdl-layer l-top"><strong>Client Request (with ETag / Idempotency-Key)</strong><span>Safe against double-clicks and stale forms</span></div><div class="hdl-arrow-v">↓</div><div class="hdl-layer l-mid"><strong>Coordinator (etcd / ZooKeeper / Redis)</strong><span>Issues lock + strictly increasing Fencing Token (if needed)</span></div><div class="hdl-arrow-v">↓ Rejects stale writes</div><div class="hdl-layer l-db"><strong>PostgreSQL Storage Guard</strong><span>Checks token >= last_token OR WHERE version = expected_version</span></div></div></div>
+<div class="hdl-sec sec-quiz"><h4 class="hdl-h"><span class="hdl-num">9</span><span>Interview Questions — Test Your Understanding</span></h4><div class="hdl-quiz" id="hdlq-k-ver"><div class="hdl-q" data-ans="1" data-why="Because storage remembers the highest token seen (42), any stale write carrying an older token (41) is rejected."><div class="hdl-q-text">Q1. Client 1 holds a lock with fencing token 41, pauses, and its lock expires. Client 2 gets token 42 and writes. Client 1 wakes up and tries to write with token 41. What happens?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-ver-1" value="0"><span>Client 1 overwrites Client 2</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-ver-1" value="1"><span>Storage rejects token 41 because 41 < 42</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-ver-1" value="2"><span>Both writes merge automatically</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="High contention causes constant version mismatches and retries; queuing or pessimistic locks serialize writes cleanly."><div class="hdl-q-text">Q2. When does Optimistic Locking perform WORSE than Pessimistic Locking / Queuing?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-ver-2" value="0"><span>When 99% of requests only read data</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-ver-2" value="1"><span>Under extreme write contention on the exact same row (retry storm)</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-ver-2" value="2"><span>On user profile edits</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-q" data-ans="1" data-why="The server returns an ETag version and clients send If-Match on updates; mismatches return 412 Precondition Failed."><div class="hdl-q-text">Q3. Which HTTP headers implement Optimistic Locking for REST APIs?</div><div class="hdl-opts"><label class="hdl-opt"><input type="radio" name="hdlq-k-ver-3" value="0"><span>Cookie & Set-Cookie</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-ver-3" value="1"><span>ETag & If-Match</span></label><label class="hdl-opt"><input type="radio" name="hdlq-k-ver-3" value="2"><span>Accept & Content-Type</span></label></div><div class="hdl-q-fb"></div></div><div class="hdl-quiz-bar"><button type="button" class="hdl-submit" onclick="hldCheckQuiz('hdlq-k-ver')">Submit answers</button><button type="button" class="hdl-reset" onclick="hldResetQuiz('hdlq-k-ver')">Reset</button><span class="hdl-score" id="hdlq-k-ver-score"></span></div></div><div class="hdl-memory"><div class="hdl-memory-title">🎯 Final Memory Rule</div><ul><li><b>Fencing Token</b> → Monotonic ID from lock service; storage rejects stale tokens.</li><li><b>Optimistic Locking</b> → <code>WHERE version = N</code> (best for low contention).</li><li><b>Pessimistic / Queue</b> → Best for extreme hot-row contention (flash sales).</li></ul></div></div>
+</div>
+<div class="done-row">
       <input type="checkbox" id="c-k-ver">
       <label for="c-k-ver">Mark "Fencing Tokens & Optimistic Locking" as mastered</label>
     </div>
-  </article>
+</article>
 
 </section>
 
@@ -11723,6 +11722,64 @@ function quizReset(){
   document.getElementById('qz-status').innerHTML = 'Quiz reset! Pick the best architectural choice above.';
 }
 quizRender();
+
+/* ===== HLD Multi-Question Lesson Quiz Engine ===== */
+function hldCheckQuiz(quizId){
+  const box = document.getElementById(quizId);
+  if(!box) return;
+  const qs = box.querySelectorAll('.hdl-q');
+  let right = 0, answered = 0;
+  qs.forEach(q => {
+    const ans = Number(q.dataset.ans);
+    const why = q.dataset.why || '';
+    const opts = q.querySelectorAll('.hdl-opt');
+    opts.forEach(o => o.classList.remove('is-right', 'is-wrong'));
+    q.classList.remove('correct', 'wrong');
+    const picked = q.querySelector('input[type=radio]:checked');
+    const fb = q.querySelector('.hdl-q-fb');
+    if(!picked){
+      if(fb){
+        fb.innerHTML = 'Pick an option above to check this question.';
+        fb.classList.add('show');
+      }
+      return;
+    }
+    answered++;
+    const idx = Number(picked.value);
+    opts[ans].classList.add('is-right');
+    if(idx === ans){
+      right++;
+      q.classList.add('correct');
+      if(fb){ fb.innerHTML = '✅ <b>Correct!</b> ' + why; fb.classList.add('show'); }
+    } else {
+      opts[idx].classList.add('is-wrong');
+      q.classList.add('wrong');
+      if(fb){ fb.innerHTML = '❌ <b>Not quite.</b> ' + why; fb.classList.add('show'); }
+    }
+  });
+  const sc = document.getElementById(quizId + '-score');
+  if(sc){
+    if(answered < qs.length){
+      sc.textContent = `Score: ${right} / ${qs.length} (${qs.length - answered} unanswered)`;
+    } else {
+      sc.textContent = `Score: ${right} / ${qs.length}` + (right === qs.length ? ' — Perfect! 🎉' : '');
+    }
+  }
+}
+function hldResetQuiz(quizId){
+  const box = document.getElementById(quizId);
+  if(!box) return;
+  box.querySelectorAll('.hdl-q').forEach(q => {
+    q.classList.remove('correct', 'wrong');
+    q.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+    q.querySelectorAll('.hdl-opt').forEach(o => o.classList.remove('is-right', 'is-wrong'));
+    const fb = q.querySelector('.hdl-q-fb');
+    if(fb){ fb.classList.remove('show'); fb.innerHTML = ''; }
+  });
+  const sc = document.getElementById(quizId + '-score');
+  if(sc) sc.textContent = '';
+}
+
 </script>
 <script src="auth-sync.js?v=2"></script>
 </body>
