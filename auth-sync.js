@@ -1,5 +1,5 @@
 // Unified Firebase Google Sign-In, Analytics, Cloud Firestore Progress Sync
-// + Course-Wise Daily Topic Target & Streak Calendar across all 13 courses
+// + Course-Wise Daily Topic Target & Streak Calendar across all 9 active courses
 (function () {
   'use strict';
 
@@ -17,21 +17,15 @@
   const FB_CDN = 'https://www.gstatic.com/firebasejs/' + FB_VER;
 
   const COURSES = [
-    { href: 'english-v2.html',     key: 'sd-course-v2-progress',  icon: '🚀', short: 'HLD v2',         title: 'HLD v2 — Tutor Edition',          group: 'v2', total: 176 },
-    { href: 'lld-v2.html',         key: 'lld-course-v2-progress', icon: '📐', short: 'LLD v2',         title: 'LLD v2 — Tutor Edition',          group: 'v2', total: 56 },
-    { href: 'java-oops-v2.html',   key: 'joop-v2-progress',       icon: '☕', short: 'Java OOP v2',    title: 'Java OOP v2 — Tutor Edition',     group: 'v2', total: 20 },
-    { href: 'java-spring-v2.html', key: 'jsb-v2-progress',        icon: '🌱', short: 'Spring Boot v2', title: 'Java + Spring Boot v2',           group: 'v2', total: 30 },
-    { href: 'dsa-v2.html',         key: 'dsa-v2-progress',        icon: '🧠', short: 'DSA v2 (C++)',   title: 'DSA v2 — Full C++ Sheet',         group: 'v2', total: 604 },
-    { href: 'ai-v2.html',          key: 'ai-v2-progress',         icon: '🤖', short: 'AI v2',          title: 'AI Engineering v2 — Scratch→Int', group: 'v2', total: 38 },
-    { href: 'hld-interviews-v2.html', key: 'hld-iv-v2-progress',  icon: '🎯', short: 'HLD Interviews v2', title: 'HLD Interviews v2 — Interactive', group: 'v2', total: 18 },
-    { href: 'docker-v2.html',      key: 'docker-v2-progress',     icon: '🐳', short: 'Docker v2',      title: 'Docker v2 — Basic to Advanced',   group: 'v2', total: 30 },
-    { href: 'english.html',        key: 'sd-course-progress',     icon: '🇬🇧', short: 'HLD v1',        title: 'HLD English (v1)',                group: 'v1', total: 128 },
-    { href: 'hinglish.html',       key: 'sd-course-progress-hi',  icon: '🇮🇳', short: 'HLD Hinglish',  title: 'HLD Hinglish (v1)',               group: 'v1', total: 90 },
-    { href: 'lld.html',            key: 'lld-progress',           icon: '📐', short: 'LLD v1',         title: 'LLD & Design Patterns (v1)',      group: 'v1', total: 26 },
-    { href: 'java-oops.html',      key: 'java-oops-progress',     icon: '☕', short: 'Java OOP v1',    title: 'Java OOP (v1)',                   group: 'v1', total: 13 },
-    { href: 'java-interview.html', key: 'javaint-progress',       icon: '⚡', short: 'Java Int v1',    title: 'Java + Spring Boot — Interview',  group: 'v1', total: 20 },
-    { href: 'hld-interviews.html', key: 'hld-iv-progress',        icon: '🎯', short: 'HLD Int v1',     title: 'HLD Interview Questions (v1)',    group: 'v1', total: 24 },
-    { href: 'lld-interviews.html', key: 'lld-iv-progress',        icon: '🧩', short: 'LLD Int v1',     title: 'LLD Interview Questions (v1)',    group: 'v1', total: 20 },
+    { href: 'english-v2.html',        key: 'sd-course-v2-progress',  icon: '🚀', short: 'HLD v2',           title: 'HLD v2 — Tutor Edition',              group: 'v2', total: 176 },
+    { href: 'lld-v2.html',            key: 'lld-course-v2-progress', icon: '📐', short: 'LLD v2',           title: 'LLD v2 — Tutor Edition',              group: 'v2', total: 56 },
+    { href: 'concept-coding-lld.html',key: 'cc-lld-progress',        icon: '🎬', short: 'CC LLD (48)',      title: 'Concept && Coding — LLD Playlist',    group: 'v2', total: 48 },
+    { href: 'java-oops-v2.html',      key: 'joop-v2-progress',       icon: '☕', short: 'Java OOP v2',      title: 'Java OOP v2 — Tutor Edition',         group: 'v2', total: 20 },
+    { href: 'java-spring-v2.html',    key: 'jsb-v2-progress',        icon: '🌱', short: 'Spring Boot v2',   title: 'Java + Spring Boot v2',               group: 'v2', total: 30 },
+    { href: 'dsa-v2.html',            key: 'dsa-v2-progress',        icon: '🧠', short: 'DSA v2 (C++)',     title: 'DSA v2 — Full C++ Sheet',             group: 'v2', total: 604 },
+    { href: 'ai-v2.html',             key: 'ai-v2-progress',         icon: '🤖', short: 'AI v2',            title: 'AI Engineering v2 — Scratch→Int',     group: 'v2', total: 38 },
+    { href: 'hld-interviews-v2.html', key: 'hld-iv-v2-progress',     icon: '🎯', short: 'HLD Interviews v2',title: 'HLD Interviews v2 — Interactive',     group: 'v2', total: 18 },
+    { href: 'docker-v2.html',         key: 'docker-v2-progress',     icon: '🐳', short: 'Docker v2',        title: 'Docker v2 — Basic to Advanced',       group: 'v2', total: 30 },
   ];
 
   const V2_COURSES = COURSES.filter((c) => c.group === 'v2');
