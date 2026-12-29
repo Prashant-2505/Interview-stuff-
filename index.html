@@ -247,76 +247,62 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.8vw,48px);letter-spacing:-1px;
   <div class="hero">
     <span class="tag">Interactive Learning Hub</span>
     <h1>System Design, Java, DSA &amp; AI Mastery</h1>
-    <p class="sub">Sign in with Google to unlock all <b style="color:var(--ink)">15 courses</b>. Check off topics in any course to auto-track your <b style="color:var(--ink)">Daily Target Calendar</b> and sync progress across devices.</p>
+    <p class="sub">Sign in with Google to unlock all <b style="color:var(--ink)">9 active courses</b> (all v1 pages removed). Check off topics in any course to auto-track your <b style="color:var(--ink)">Daily Target Calendar</b> and sync progress across devices.</p>
     <div class="stats">
-      <div class="stat"><b>15</b><span>Courses</span></div>
-      <div class="stat"><b>1,293</b><span>Topics</span></div>
-      <div class="stat"><b>714+</b><span>Interactive Labs</span></div>
+      <div class="stat"><b>9</b><span>Courses</span></div>
+      <div class="stat"><b>1,020</b><span>Topics</span></div>
+      <div class="stat"><b>880+</b><span>Interactive Labs &amp; Animations</span></div>
       <div class="stat"><b>Synced</b><span>Login Gated</span></div>
     </div>
   </div>
-
-  <div class="pick">Choose a Resource Collection</div>
-
-  <!-- 2 Clickable Parent Resource Cards -->
-  <div class="parent-grid">
-    <button type="button" class="parent-card v2" id="btn-v2" onclick="toggleVersion('v2')">
-      <div class="pc-top">
-        <span class="pc-icon">🚀</span>
-        <span class="pc-pill v2">8 Courses · Recommended</span>
-      </div>
-      <h2>V2 Resources</h2>
-      <p>Zero-to-Master Tutor Editions — HLD, LLD, Java, Spring Boot, Complete C++ DSA Sheet &amp; AI (Scratch to Intermediate) with 672+ interactive labs &amp; dry runs.</p>
-      <div class="sd-card-prog" id="v2-prog"></div>
-      <div class="pc-cta">
-        <span id="v2-cta-text">Click to view V2 courses</span>
-        <span class="pc-chev">▼</span>
-      </div>
-    </button>
-
-    <button type="button" class="parent-card v1" id="btn-v1" onclick="toggleVersion('v1')">
-      <div class="pc-top">
-        <span class="pc-icon">📚</span>
-        <span class="pc-pill v1">7 Courses · Classic</span>
-      </div>
-      <h2>V1 Resources</h2>
-      <p>Original v1 reference courses, Hinglish HLD edition, and standalone HLD, LLD, and Java interview question banks.</p>
-      <div class="sd-card-prog" id="v1-prog"></div>
-      <div class="pc-cta">
-        <span id="v1-cta-text">Click to view V1 courses</span>
-        <span class="pc-chev">▼</span>
-      </div>
-    </button>
   </div>
 
-  <!-- ================= V2 COURSES PANEL (Opens on Click) ================= -->
-  <section class="version-panel hidden" id="panel-v2">
+  <div class="pick">All Active Courses</div>
+
+  <section class="version-panel" id="panel-v2" style="margin-top:0">
     <div class="vp-head">
-      <h3>🚀 V2 Resources — Tutor Editions</h3>
-      <button type="button" class="vp-close" onclick="toggleVersion('v2')">Hide ✕</button>
+      <h3>🚀 Complete Interview Mastery Collection (v2 + Playlist Notes)</h3>
+      <span class="pc-pill v2">9 Courses · 1,020 Topics</span>
     </div>
+    <div class="sd-card-prog" id="v2-prog" style="margin-bottom:14px"></div>
     <div class="cards">
       <a class="card" href="english-v2.html">
         <span class="flag">🚀</span>
         <h3>HLD v2 — Tutor Edition</h3>
-        <p>The complete Zero-to-Master HLD Bible — all 176 topics, Big-Tech war stories, capacity calculator, decision quiz, and 158 interactive animations.</p>
-        <span class="badge full">👑 Complete · 18 chapters · 176 topics · 158 animations</span>
+        <p>The complete Zero-to-Master HLD Bible — 158 animated plain-English lessons, real-world examples, 632 graded MCQs, Big-Tech war stories, capacity calculator &amp; interview quotes.</p>
+        <span class="badge full">👑 Complete · 18 chapters · 158 animations · 632 MCQs</span>
         <div class="go">Start learning →</div>
+      </a>
+
+      <a class="card" href="concept-coding-lld.html">
+        <span class="flag">🎬</span>
+        <h3>Concept &amp;&amp; Coding — LLD Playlist</h3>
+        <p>Simple plain-English notes for all 48 lectures of Shrayansh Jain's LLD playlist — Proxy, SOLID, Strategy, Observer, Parking Lot, BookMyShow, ATM, Splitwise, Payment Gateway &amp; more with Java 21 code and animations.</p>
+        <span class="badge full">✨ New · 48 lectures · Java 21 · 48 animations</span>
+        <div class="go">Open playlist notes →</div>
       </a>
 
       <a class="card" href="lld-v2.html">
         <span class="flag">📐</span>
         <h3>LLD v2 — Tutor Edition</h3>
-        <p>Zero-to-Master LLD in plain English — OOP, SOLID, all GoF Design Patterns, concurrency, 12 full blueprints, 16 interactive animations, and 50 step-by-step Java 21 interactive lessons with analogies, worked examples, cheat sheets &amp; quizzes.</p>
-        <span class="badge full">✨ Complete · 11 chapters · 56 topics · 16 animations</span>
+        <p>Zero-to-Master Low-Level Design — 50 deep Java 21 lessons covering OOP, SOLID, Design Patterns, Concurrency, and full interview case studies.</p>
+        <span class="badge full">👑 Complete · 11 chapters · 50 Java 21 lessons</span>
         <div class="go">Start learning →</div>
+      </a>
+
+      <a class="card" href="hld-interviews-v2.html">
+        <span class="flag">🎯</span>
+        <h3>HLD Interviews v2 — Interactive Deep-Dive Edition</h3>
+        <p>18 flagship Big-Tech design interviews (WhatsApp, Uber, Instagram, Stripe, BookMyShow, Hotstar Live, Flash Sale, Dropbox, Distributed Cache, Spotify, Swiggy, Booking.com &amp; Job Scheduler) with 36 playable animations.</p>
+        <span class="badge full">🔥 Complete · 18 systems · 36 playable animations</span>
+        <div class="go">Practice interviews →</div>
       </a>
 
       <a class="card" href="java-oops-v2.html">
         <span class="flag">☕</span>
         <h3>Java OOP v2 — Tutor Edition</h3>
-        <p>Java OOP from zero to master — Stack vs Heap, all 4 pillars, equals/hashCode contract, immutability, SOLID, Records &amp; Sealed classes, and 4 interactive labs.</p>
-        <span class="badge full">✨ Complete · 8 chapters · 20 topics · 4 animations</span>
+        <p>Core OOP from zero in Java — Pillars, Object contract, Immutability, Composition, Generics, and clean interview-ready code examples.</p>
+        <span class="badge full">✓ Complete · 20 topics · Java</span>
         <div class="go">Start learning →</div>
       </a>
 
@@ -324,7 +310,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.8vw,48px);letter-spacing:-1px;
         <span class="flag">🌱</span>
         <h3>Java + Spring Boot v2 — Tutor &amp; Interview Edition</h3>
         <p>Core Java, Collections, Streams, JVM/GC, Concurrency, Virtual Threads, Spring Boot, JPA N+1, @Transactional traps, 11 interactive labs &amp; Top 30 Interview Q&amp;A.</p>
-        <span class="badge full">🔥 Complete · 9 chapters · 30 topics · 11 labs · Top 30 Q&amp;A</span>
+        <span class="badge full">🔥 Complete · 9 chapters · 30 topics · 11 labs</span>
         <div class="go">Start learning →</div>
       </a>
 
@@ -332,97 +318,24 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.8vw,48px);letter-spacing:-1px;
         <span class="flag">🧠</span>
         <h3>DSA v2 — Complete C++ Sheet (Striver A2Z + AlgoMaster 300)</h3>
         <p>All problems from Striver A2Z + AlgoMaster 300 + Blind 75 deduplicated into 604 unique problems sorted Easy → Hard — 100% C++17/20 code and 604 animated dry runs.</p>
-        <span class="badge full">🔥 Complete · 18 patterns · 604 problems · C++ · 604 dry runs</span>
+        <span class="badge full">🔥 Complete · 18 patterns · 604 problems · C++</span>
         <div class="go">Start practicing →</div>
       </a>
 
       <a class="card" href="ai-v2.html">
         <span class="flag">🤖</span>
         <h3>AI Engineering &amp; ML v2 — Scratch to Intermediate</h3>
-        <p>From zero to production AI — Math intuition, Classical ML, Neural Nets, Transformers, Post-Training, Hybrid RAG, Agents &amp; MCP, Evals, 6 interactive labs, best free internet courses &amp; Top 25 Q&amp;A.</p>
-        <span class="badge full">✨ New · 11 chapters · 38 topics · 6 labs · Top 25 Q&amp;A</span>
+        <p>Math intuition, Classical ML, Neural Nets, Transformers, Post-Training, Hybrid RAG, Agents &amp; MCP, Evals, 6 interactive labs &amp; Top 25 Q&amp;A.</p>
+        <span class="badge full">✨ New · 11 chapters · 38 topics · 6 labs</span>
         <div class="go">Start learning AI →</div>
-      </a>
-
-      <a class="card" href="hld-interviews-v2.html">
-        <span class="flag">🎯</span>
-        <h3>HLD Interviews v2 — Interactive Deep-Dive Edition</h3>
-        <p>18 flagship Big-Tech design interviews (WhatsApp, Uber, Instagram, Stripe, BookMyShow, Hotstar Live, Flash Sale, Dropbox, Distributed Cache, Spotify, Swiggy, Booking.com &amp; Job Scheduler) with Candidate↔Interviewer discussions, BOTE math, APIs, schemas &amp; 36 playable animations.</p>
-        <span class="badge full">🔥 Complete · 18 systems · 36 playable animations · Quick Revision</span>
-        <div class="go">Practice interviews →</div>
       </a>
 
       <a class="card" href="docker-v2.html">
         <span class="flag">🐳</span>
         <h3>Docker v2 — Basic to Advanced Tutor Edition</h3>
-        <p>From zero to production containers — VMs vs Containers, CLI lifecycle, Dockerfile caching, Multi-Stage Builds, OverlayFS &amp; Volumes, Bridge DNS Networking, Docker Compose, Linux Namespaces/cgroups, Security, Buildx &amp; Top 20 Q&amp;A.</p>
-        <span class="badge full">✨ New · 10 chapters · 30 topics · 6 labs · Top 20 Q&amp;A</span>
+        <p>VMs vs Containers, CLI lifecycle, Dockerfile caching, Multi-Stage Builds, OverlayFS &amp; Volumes, Bridge DNS Networking, Docker Compose, Namespaces/cgroups &amp; Security.</p>
+        <span class="badge full">✨ New · 10 chapters · 30 topics · 6 labs</span>
         <div class="go">Start learning Docker →</div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ================= V1 COURSES PANEL (Opens on Click) ================= -->
-  <section class="version-panel hidden" id="panel-v1">
-    <div class="vp-head">
-      <h3>📚 V1 Resources — Classic Courses &amp; Interview Banks</h3>
-      <button type="button" class="vp-close" onclick="toggleVersion('v1')">Hide ✕</button>
-    </div>
-    <div class="cards">
-      <a class="card" href="english.html">
-        <span class="flag">🇬🇧</span>
-        <h3>HLD English (v1)</h3>
-        <p>The original complete HLD course — plain English, one worked example per concept.</p>
-        <span class="badge full">✓ All 15 chapters ready</span>
-        <div class="go">Start reading →</div>
-      </a>
-
-      <a class="card" href="hinglish.html">
-        <span class="flag">🇮🇳</span>
-        <h3>HLD Hinglish (v1)</h3>
-        <p>Wahi course, bilkul simple Hinglish mein — jaise koi dost samjha raha ho.</p>
-        <span class="badge full">✓ Saare 12 chapters ready</span>
-        <div class="go">Padhna shuru karo →</div>
-      </a>
-
-      <a class="card" href="lld.html">
-        <span class="flag">📐</span>
-        <h3>LLD &amp; Design Patterns (v1)</h3>
-        <p>Low-Level Design — relationships, design principles, SOLID, patterns.</p>
-        <span class="badge partial">6 chapters · 26 topics</span>
-        <div class="go">Start reading →</div>
-      </a>
-
-      <a class="card" href="java-oops.html">
-        <span class="flag">☕</span>
-        <h3>Java OOP (v1)</h3>
-        <p>OOP from zero — the four pillars, Object methods, immutability, good design.</p>
-        <span class="badge">7 chapters · 13 topics</span>
-        <div class="go">Start reading →</div>
-      </a>
-
-      <a class="card" href="java-interview.html">
-        <span class="flag">⚡</span>
-        <h3>Java + Spring Boot — Interview (v1)</h3>
-        <p>Core Java, collections, multithreading, concurrency and Spring Boot — only the things interviews ask about.</p>
-        <span class="badge partial">4 chapters · 20 topics</span>
-        <div class="go">Start reading →</div>
-      </a>
-
-      <a class="card" href="hld-interviews.html">
-        <span class="flag">🎯</span>
-        <h3>HLD Interview Questions (v1)</h3>
-        <p>24 real HLD questions. 14 full designs with scale math, APIs, schemas, DB choices and architecture diagrams.</p>
-        <span class="badge">3 rounds · 24 questions</span>
-        <div class="go">Start reading →</div>
-      </a>
-
-      <a class="card" href="lld-interviews.html">
-        <span class="flag">🧩</span>
-        <h3>LLD Interview Questions (v1)</h3>
-        <p>20 real low-level design questions — object design, patterns, concurrency and how to run the 45 minutes.</p>
-        <span class="badge">4 rounds · 20 questions</span>
-        <div class="go">Start reading →</div>
       </a>
     </div>
   </section>
@@ -446,7 +359,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.8vw,48px);letter-spacing:-1px;
     <div class="cal-kpis">
       <div class="cal-kpi">
         <span class="ck-lbl">🎯 Today's Courses Hit</span>
-        <span class="ck-val" id="cal-courses-hit">0 / 6</span>
+        <span class="ck-val" id="cal-courses-hit">0 / 9</span>
       </div>
       <div class="cal-kpi">
         <span class="ck-lbl">🔥 Current Streak</span>
@@ -463,7 +376,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.8vw,48px);letter-spacing:-1px;
       <div class="cal-panel">
         <div class="cal-panel-head">
           <h3 id="cal-sel-title">Today</h3>
-          <span class="cd-pill miss" id="cal-sel-badge">0/6 courses done</span>
+          <span class="cd-pill miss" id="cal-sel-badge">0/9 courses done</span>
         </div>
         <div class="cw-list" id="cal-course-list"></div>
         <div class="cw-hint">Tip: Uncheck a course on the left to pause it from today's streak requirement. Click any course name to jump in and mark topics done.</div>
@@ -495,7 +408,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,5.8vw,48px);letter-spacing:-1px;
   </section>
 
   <p class="note">
-    Click <b>V2 Resources</b> or <b>V1 Resources</b> above to explore courses. Progress &amp; daily calendar sync automatically with your Google account — manage sync or sign out via <b>Profile</b> (top right).
+    Pick any course above to start learning. Progress &amp; daily calendar sync automatically with your Google account — manage sync or sign out via <b>Profile</b> (top right).
   </p>
 
 </div>
@@ -556,6 +469,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeProfileDrawer();
 });
 </script>
-<script src="auth-sync.js?v=2"></script>
+<script src="quick-nav.js?v=1"></script>
+<script src="auth-sync.js?v=3"></script>
 </body>
 </html>
